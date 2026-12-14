@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WAM 记忆探索汇报</title>
+<meta name="claude:search" content="一页中文研究汇报网站，讲机器人世界-动作模型（WAM）里真正起作用的表征。读者可以切换闭眼比例和模型、拖动滑块查看干扰与门控实验、浏览文献分布和参考文献。白底衬线排版，蓝橙紫三色图示，像学术项目主页。">
+<meta name="description" content="WAM 表征探索阶段汇报：三条实测事实、两个研究方向、近两个月 1237 篇文献分布。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--surface:#f6f5f2;--surface-2:#efede8;--ink:#14171b;--text:#2c2f33;--muted:#64696e;--line:#e1e0db;--line-strong:#c9c7c0;
+--blue:#2a6db0;--blue-wash:#ecf3fa;--orange:#c25a2c;--orange-wash:#fbf0e9;--violet:#8a3fa0;--violet-wash:#f5ecf7;--bad:#c23b3b;--good:#1f7a3e;--good-wash:#e9f4ec;--bad-wash:#fbeaea;
+--nav:rgba(255,255,255,.9);--shadow:0 6px 20px rgba(11,11,11,.12);
+--serif:'Source Serif 4','Noto Serif SC',Georgia,serif;--sans:Inter,'Noto Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--w-prose:720px;--w-mid:920px;--w-wide:1140px;--gutter:clamp(16px,4vw,32px)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1011;--surface:#1a1b1c;--surface-2:#222325;--ink:#f3f2ec;--text:#d6d6d1;--muted:#a0a39f;--line:#303336;--line-strong:#474a4d;
+--blue:#5b97d9;--blue-wash:#16263a;--orange:#d4703a;--orange-wash:#33241b;--violet:#ad66c2;--violet-wash:#2a1d30;--bad:#e06464;--good:#4cb874;--good-wash:#17291d;--bad-wash:#331a1a;--nav:rgba(15,16,17,.88);--shadow:0 6px 20px rgba(0,0,0,.5)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1011;--surface:#1a1b1c;--surface-2:#222325;--ink:#f3f2ec;--text:#d6d6d1;--muted:#a0a39f;--line:#303336;--line-strong:#474a4d;
+--blue:#5b97d9;--blue-wash:#16263a;--orange:#d4703a;--orange-wash:#33241b;--violet:#ad66c2;--violet-wash:#2a1d30;--bad:#e06464;--good:#4cb874;--good-wash:#17291d;--bad-wash:#331a1a;--nav:rgba(15,16,17,.88);--shadow:0 6px 20px rgba(0,0,0,.5)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.8 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+button,input{font:inherit}button{cursor:pointer;color:var(--ink)}
+svg{max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+h1,h2,h3,strong,b{color:var(--ink)}
+p{margin:0 0 1.1em}
+h2{font:600 clamp(26px,3vw,36px)/1.25 var(--serif);letter-spacing:-.01em;margin:0 0 22px;text-wrap:balance}
+h3{font:600 19px/1.4 var(--serif);margin:0 0 10px}
+code{font:.82em var(--mono);background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.fine{font:13px/1.65 var(--sans);color:var(--muted)}
+.cite{font:500 .78em var(--sans);text-decoration:none;white-space:nowrap}.cite::before{content:"["}.cite::after{content:"]"}
+.skip{position:absolute;top:-60px;left:12px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:6px}.skip:focus{top:8px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:calc(var(--w-wide) + 2*var(--gutter));height:56px;padding:0 var(--gutter);margin:auto;display:flex;align-items:center;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font:600 15px/1 var(--sans);text-decoration:none;white-space:nowrap;flex:none}
+.brand svg{flex:none}
+nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;font:500 13px/1.2 var(--sans);color:var(--muted);text-decoration:none;padding:8px 9px;border-radius:6px;white-space:nowrap;position:relative}
+nav a:hover{color:var(--ink);background:var(--surface)}
+nav a[aria-current=true]{color:var(--ink)}nav a[aria-current=true]::after{content:"";position:absolute;left:9px;right:9px;bottom:-1px;height:2px;border-radius:1px;background:var(--ink)}
+#progress{height:2px;position:absolute;bottom:-1px;left:0;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+/* columns */
+.col{padding-inline:var(--gutter)}
+.col>*{max-width:var(--w-prose);margin-left:auto;margin-right:auto}
+.col>.l-mid{max-width:var(--w-mid)}
+.col>.l-wide{max-width:var(--w-wide)}
+/* hero */
+.hero{text-align:center;padding:56px 0 0}
+.kicker{font:500 13px/1.6 var(--sans);color:var(--muted);margin:0 var(--gutter)}
+.kicker i{font-style:normal;padding:0 .5em;opacity:.6}
+.hero h1{font:700 clamp(32px,5vw,54px)/1.15 var(--serif);letter-spacing:-.02em;margin:18px auto 14px;max-width:960px;padding:0 var(--gutter);text-wrap:balance}
+.subtitle{font:400 clamp(17px,2vw,22px)/1.6 var(--serif);font-style:italic;color:var(--text);margin:0 auto 16px;max-width:800px;padding:0 var(--gutter);text-wrap:balance}
+.byline{font:13px/1.8 var(--sans);color:var(--muted);margin:0 var(--gutter)}.byline i{font-style:normal;padding:0 8px}
+.hero-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:24px var(--gutter) 36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:9px 18px;border:1px solid var(--line-strong);border-radius:30px;text-decoration:none;font:500 14px/1.4 var(--sans);color:var(--ink);background:transparent}
+.btn:hover{background:var(--surface)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.primary:hover{opacity:.88}
+/* figures */
+.fig{margin:30px auto 34px;text-align:left}
+.fig-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-block:1px solid var(--line);font:500 13px/1.5 var(--sans);color:var(--ink)}
+.tag{font:500 11.5px/1.4 var(--sans);color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:4px 10px;white-space:nowrap}
+figcaption{font:13.5px/1.7 var(--sans);color:var(--muted);padding:14px 2px 0}
+figcaption b{font-weight:600;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-right:1px solid var(--line);background:transparent;padding:8px 13px;text-align:left;font:12px/1.3 var(--sans);color:var(--muted);min-height:44px}
+.seg button:last-child{border-right:0}
+.seg button b{display:block;font:600 13px/1.3 var(--sans);color:var(--ink)}
+.seg button span{font-size:11.5px}
+.seg button[aria-pressed=true]{background:var(--ink)}.seg button[aria-pressed=true] b,.seg button[aria-pressed=true] span{color:var(--bg)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);align-items:center}
+.controls .lbl{font:600 12px var(--sans);color:var(--muted);margin-right:-4px}
+/* widget layout */
+.widget{display:grid;grid-template-columns:minmax(0,1fr) 310px;border-bottom:1px solid var(--line)}
+.widget .stage{background:var(--surface);display:flex;align-items:center;padding:10px}
+.widget .stage svg{display:block;width:100%;height:auto}
+.side{padding:20px;border-left:1px solid var(--line);font-family:var(--sans)}
+.side h3{font:600 19px/1.35 var(--serif);margin:0 0 8px}
+.side p{font:13.5px/1.7 var(--sans);color:var(--text)}
+.side label{display:block;font:500 13px/1.5 var(--sans);color:var(--ink);margin-top:12px}
+.side output{float:right;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;accent-color:var(--violet);margin:10px 0 6px;height:28px}
+.big{font:600 44px/1 var(--sans);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.big small{font:500 14px var(--sans);color:var(--muted);letter-spacing:0;margin-left:6px}
+.readout{margin-top:14px;width:100%;border-collapse:collapse;font:12.5px/1.45 var(--sans)}
+.readout th,.readout td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout th:first-child,.readout td:first-child{text-align:left;white-space:normal}
+.readout thead th{font-weight:500;color:var(--muted);font-size:11.5px}
+.readout tr.hl td{color:var(--ink);font-weight:600;background:var(--violet-wash)}
+.mbar{display:inline-block;height:8px;border-radius:2px;background:var(--line-strong);vertical-align:middle;margin-left:6px}
+tr.hl .mbar{background:var(--violet)}
+/* svg text */
+.t-lab{font:500 12.5px var(--sans);fill:var(--text)}
+.t-sm{font:11.5px var(--sans);fill:var(--muted)}
+.t-strong{font:600 13px var(--sans);fill:var(--ink)}
+/* prose blocks */
+.intro{padding-top:44px}
+.section{padding-top:86px}
+.eyebrow{display:flex;align-items:baseline;gap:10px;margin:0 auto 10px;font:600 13px/1.2 var(--sans);color:var(--text)}
+.eyebrow .num{color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font:600 11.5px/1 var(--sans);padding:5px 9px;border-radius:20px;border:1px solid currentColor;white-space:nowrap}
+.chip.wam{color:var(--blue)}.chip.mem{color:var(--orange)}.chip.rep{color:var(--violet)}.chip.jepa{color:var(--good)}
+.subhead{font:600 21px/1.4 var(--serif);margin:40px auto 12px}
+.callout{background:var(--surface);border-left:2px solid var(--rule,var(--line-strong));border-radius:0 10px 10px 0;padding:18px 22px;margin-top:26px;margin-bottom:26px;font:15px/1.7 var(--sans);color:var(--text)}
+.callout p:last-child{margin-bottom:0}
+.callout-label{font:600 12px/1.4 var(--sans)!important;color:var(--muted)!important;margin:0 0 8px!important}
+.callout--tldr{--rule:var(--ink);background:none;border-radius:0;padding:2px 0 2px 24px;font:19px/1.7 var(--serif);color:var(--ink)}
+.callout--key{--rule:var(--blue)}.callout--key p:not(.callout-label){font:17px/1.7 var(--serif);color:var(--ink)}
+.callout--insight{--rule:var(--violet);background:var(--violet-wash)}.callout--insight p:not(.callout-label){font:17px/1.7 var(--serif);color:var(--ink)}
+.callout--warn{--rule:var(--orange)}.callout--warn p:not(.callout-label){font:16px/1.7 var(--serif)}
+.callout--life{--rule:var(--good)}.callout--life p:not(.callout-label){font:16px/1.7 var(--serif)}
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:34px;margin-bottom:6px}
+.stat-row>div{border-top:1px solid var(--ink);padding-top:14px}
+.stat-row strong{display:block;font:600 28px/1.15 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat-row strong small{font:500 14px var(--sans);color:var(--muted);letter-spacing:0;padding:0 2px}
+.stat-row span{display:block;font:12.5px/1.6 var(--sans);color:var(--muted);margin-top:8px}
+.eq{margin:20px auto 22px;padding:18px 16px;border-radius:10px;background:var(--surface);overflow-x:auto;text-align:center;color:var(--ink)}
+.katex{font-size:1.04em}
+.eq .katex{font-size:1.12em}
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;margin-bottom:28px}
+.triad>div{border-top:2px solid var(--ink);padding-top:12px}
+.triad h3{font-size:17px;margin:6px 0 8px}
+.triad p{font:14px/1.7 var(--sans);margin:0}
+.triad .k{font:600 12px var(--sans);color:var(--muted)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px auto 28px}
+.duo>div{border:1px solid var(--line);border-top:3px solid var(--c,var(--ink));border-radius:8px;padding:16px 18px;font:14px/1.7 var(--sans)}
+.duo h3{font-size:16px;margin:0 0 6px;font-family:var(--sans)}
+.duo .pass{--c:var(--good)}.duo .fail{--c:var(--bad)}
+.duo ul{margin:0;padding-left:18px}.duo li{margin:0 0 5px}
+/* tables */
+.table-wrap{overflow-x:auto;margin-top:26px;margin-bottom:26px}
+.tbl{border-collapse:collapse;width:100%;font:14px/1.55 var(--sans)}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+.tbl thead th{font:600 12px/1.4 var(--sans);color:var(--muted);border-bottom:1px solid var(--line-strong)}
+.tbl tbody th{font-weight:600;color:var(--ink)}
+.tbl tr.claim th,.tbl tr.claim td{background:var(--violet-wash);color:var(--ink)}
+/* journey */
+.journey{display:grid;grid-template-columns:250px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.j-list{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.j-list button{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:11px 14px;font:12px/1.4 var(--sans);color:var(--muted);display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;min-height:44px}
+.j-list button b{display:block;font:600 13.5px/1.35 var(--sans);color:var(--ink)}
+.j-list button i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 var(--sans);border:1.5px solid var(--c);color:var(--c);margin-top:2px}
+.j-list button[aria-selected=true]{background:var(--blue-wash);box-shadow:inset 3px 0 var(--blue)}
+.st-done{--c:var(--ink)}.st-drop{--c:var(--bad)}.st-pause{--c:var(--muted)}.st-ok{--c:var(--good)}.st-new{--c:var(--violet)}
+.j-panel{padding:22px 24px;font:15px/1.75 var(--sans)}
+.j-panel h3{font:600 22px/1.35 var(--serif);margin:6px 0 12px}
+.j-panel dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 14px;margin:0}
+.j-panel dt{font:600 12.5px/1.75 var(--sans);color:var(--muted)}
+.j-panel dd{margin:0}
+.verdict{display:inline-block;font:600 12px/1 var(--sans);padding:6px 10px;border-radius:20px;color:var(--c);border:1px solid var(--c)}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:18px auto 0;font-family:var(--sans)}
+.funnel div{padding:12px 14px;border-top:3px solid var(--c);background:var(--surface)}
+.funnel div+div{border-left:1px solid var(--bg)}
+.funnel b{display:block;font:600 24px/1.1 var(--sans);color:var(--ink)}
+.funnel span{font-size:12.5px;color:var(--muted)}
+/* bars (HTML) */
+.hbars{padding:18px 16px;font-family:var(--sans)}
+.hrow{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;margin:0 0 9px;font-size:13px}
+.hrow .nm{color:var(--ink);line-height:1.35}
+.hrow .nm small{display:block;color:var(--muted);font-size:11.5px}
+.hrow .tr{height:16px;background:var(--surface);border-radius:3px;position:relative;overflow:hidden}
+.hrow .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--c,var(--blue));transition:width .35s}
+.hrow .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.stack{display:flex;height:22px;border-radius:4px;overflow:hidden}
+.stack i{display:block;height:100%;font:600 11px/22px var(--sans);color:#fff;text-align:center;font-style:normal;overflow:hidden;white-space:nowrap}
+/* dumbbell */
+.db{padding:20px 16px 12px;font-family:var(--sans)}
+.db-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 14px}
+.db-name{font:500 13.5px/1.35 var(--sans);color:var(--ink)}.db-name small{display:block;color:var(--muted);font-size:11.5px}
+.db-track{position:relative;height:30px;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/10% 100%;border-left:1px solid var(--line-strong)}
+.db-line{position:absolute;top:14px;height:2px;background:var(--bad)}
+.db-dot{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--bg)}
+.db-dot.id{background:var(--blue)}.db-dot.ood{background:var(--bad)}
+.db-val{position:absolute;top:-6px;font:600 11.5px var(--sans);color:var(--ink);transform:translateX(-50%);white-space:nowrap}
+.db-axis{display:flex;justify-content:space-between;margin-left:184px;font:11px var(--sans);color:var(--muted)}
+.db-band{position:absolute;top:0;bottom:0;background:var(--blue-wash)}
+/* heat table */
+.heat{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:3px;padding:16px;font-family:var(--sans);font-size:13px}
+.heat div{padding:10px 6px;text-align:center;border-radius:4px}
+.heat .h{background:none;color:var(--muted);font-size:12px;font-weight:500;padding:4px}
+.heat .r{text-align:left;color:var(--ink);font-weight:500;background:none}
+.heat .c{font-weight:600;font-variant-numeric:tabular-nums}
+.heat .c small{display:block;font-weight:400;font-size:11px;opacity:.85}
+/* position grid */
+.pgrid{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:0;font-family:var(--sans);font-size:13px;border-bottom:1px solid var(--line)}
+.pgrid>div{padding:12px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.pgrid .ph{font:600 12.5px var(--sans);color:var(--muted);background:var(--surface)}
+.pgrid .pr{font-weight:600;color:var(--ink);border-left:0}
+.pgrid .pr small{display:block;font-weight:400;color:var(--muted)}
+.pgrid .ours{background:var(--violet-wash)}
+.pchip{display:inline-block;margin:0 6px 6px 0;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:12.5px}
+.pchip:hover{border-color:var(--ink)}
+.pchip.me{border-color:var(--violet);color:var(--violet);font-weight:600}
+.empty{color:var(--muted);font-style:italic;font-size:12.5px}
+/* week chart */
+.weeks{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;height:240px;padding:20px 16px 0}
+.wk{display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:pointer;border-radius:4px 4px 0 0}
+.wk .b{background:var(--c,var(--blue));border-radius:4px 4px 0 0;transition:height .35s;position:relative}
+.wk .b em{position:absolute;top:-19px;left:0;right:0;text-align:center;font:600 11.5px var(--sans);font-style:normal;color:var(--ink)}
+.wk.on .b{outline:2px solid var(--ink);outline-offset:1px}
+.wlabels{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;padding:6px 16px 0;font:11px var(--sans);color:var(--muted);text-align:center}
+.wdots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;padding:4px 16px 12px;text-align:center;line-height:8px}
+.wdots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--violet);margin:1px}
+.wnote{padding:12px 16px;border-top:1px solid var(--line);font:13.5px/1.7 var(--sans);min-height:70px}
+.lit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+/* refs */
+.refs{font:14px/1.65 var(--sans);padding-left:0;list-style:none;counter-reset:r}
+.refs li{counter-increment:r;position:relative;padding-left:40px;margin:0 0 9px;color:var(--text)}
+.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.refs li:target{background:var(--violet-wash);border-radius:4px}
+.refs .grp{font:600 13px var(--sans);color:var(--muted);margin:22px 0 10px;padding:0;counter-increment:none}
+.refs .grp::before{content:none}
+.recap{counter-reset:k;list-style:none;padding:0;margin:0}
+.recap li{counter-increment:k;position:relative;padding-left:34px;margin:0 0 12px;font:16.5px/1.7 var(--serif);color:var(--ink)}
+.recap li::before{content:counter(k);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font:600 11px/1 var(--sans)}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:28px var(--gutter) 40px;font:13px/1.7 var(--sans);color:var(--muted)}
+footer .in{max-width:var(--w-wide);margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tip{position:fixed;z-index:120;pointer-events:none;max-width:300px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:8px;padding:8px 10px;font:12.5px/1.55 var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--sans);color:var(--muted);padding:10px 16px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px}
+@media(max-width:880px){
+ .widget,.journey{grid-template-columns:minmax(0,1fr)}
+ .side{border-left:0;border-top:1px solid var(--line)}
+ .j-list{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+ .j-list button{flex:none;width:190px;border-bottom:0;border-right:1px solid var(--line)}
+ .j-list button[aria-selected=true]{box-shadow:inset 0 -3px var(--blue)}
+ .stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .triad,.duo,.lit-grid{grid-template-columns:minmax(0,1fr)}
+ .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .brand span{display:none}
+ .hrow{grid-template-columns:96px minmax(0,1fr) 52px;gap:8px}
+ .db-row{grid-template-columns:minmax(0,1fr)}.db-axis{margin-left:0}
+ .heat{grid-template-columns:78px repeat(4,minmax(0,1fr));padding:10px 6px;font-size:12px}
+ .heat .c small{display:none}
+ .pgrid{grid-template-columns:86px repeat(2,minmax(0,1fr));font-size:12px}
+ .j-panel dl{grid-template-columns:minmax(0,1fr)}.j-panel dt{margin-top:6px}
+ .weeks{gap:3px;padding-inline:8px}.wlabels,.wdots{gap:3px;padding-inline:8px;font-size:10px}
+ .tbl{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+ <div class="nav-inner">
+  <a class="brand" href="#top" aria-label="回到顶部"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="13" r="3.2" fill="#2a6db0"/><path d="M14 17 Q17 8 21 13" fill="none" stroke="#c25a2c" stroke-width="2" stroke-linecap="round"/></svg><span>WAM 记忆</span></a>
+  <nav aria-label="章节">
+   <a href="#journey">探索路线</a><a href="#f1">发现①</a><a href="#f2">发现②</a><a href="#f3">发现③</a><a href="#why">战场</a><a href="#d1">方向一</a><a href="#d2">方向二</a><a href="#map">定位</a><a href="#lit">文献分布</a><a href="#refs">参考</a>
+  </nav>
+ </div>
+ <div id="progress"></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+ <p class="kicker">阶段汇报<i>/</i>World Action Models 的表征与记忆<i>/</i>2026 年 12 月 14 日</p>
+ <h1>机器人缺的不是把未来画得更准，而是记住看不见的世界</h1>
+ <p class="subtitle">这种记忆不会从“一直睁眼看”的训练里自己长出来，要靠“少看”和“分叉相减”把它逼出来。</p>
+ <p class="byline">Chuan project<i>·</i>目标 ICML 2027（偏理论 + 受控实证）<i>·</i>4×RTX 5090</p>
+ <div class="hero-actions">
+  <a class="btn primary" href="#journey">从探索路线读起 ↓</a>
+  <a class="btn" href="#f3">核心发现：闭眼实验</a>
+  <a class="btn" href="#d1">两个研究方向</a>
+  <a class="btn" href="#lit">文献分布</a>
+ </div>
+
+ <div class="col"><figure class="fig l-wide" id="hero-fig">
+  <div class="fig-bar"><span>图 1　同一个任务，只给 10%～20% 的画面，四种模型谁还能做对？</span><span class="tag">可交互 · 成功率为实测，时间轴为示意</span></div>
+  <div class="controls">
+   <span class="lbl">模型</span>
+   <div class="seg" id="seg-model">
+    <button data-v="M1" aria-pressed="false"><b>一直睁眼</b><span>常规策略</span></button>
+    <button data-v="M2" aria-pressed="false"><b>存整张图</b><span>25,088 维</span></button>
+    <button data-v="M3" aria-pressed="false"><b>脑补画面</b><span>潜空间 WM</span></button>
+    <button data-v="M4" aria-pressed="true"><b>副驾驶</b><span>128 维记忆</span></button>
+   </div>
+   <span class="lbl">看画面的频率</span>
+   <div class="seg" id="seg-cond">
+    <button data-v="C0" aria-pressed="false"><b>全程睁眼</b><span>每 0.4 s</span></button>
+    <button data-v="C1" aria-pressed="false"><b>80% 闭眼</b><span>每 2 s</span></button>
+    <button data-v="C2" aria-pressed="true"><b>90% 闭眼</b><span>每 4 s</span></button>
+    <button data-v="C3" aria-pressed="false"><b>睡醒跳步</b><span>跳 112 步</span></button>
+   </div>
+  </div>
+  <div class="widget">
+   <div class="stage"><svg id="hero-svg" viewBox="0 0 800 250" role="img" aria-label="时间轴示意：上排是每一步是否看到画面，下排是模型脑中保存的东西"></svg></div>
+   <div class="side">
+    <div class="big" id="hero-big">72.5%<small>成功率</small></div>
+    <p class="fine" id="hero-ci" style="margin-top:6px">95% 区间 61.9–81.1</p>
+    <h3 id="hero-h">副驾驶记忆</h3>
+    <p id="hero-p"></p>
+    <table class="readout" id="hero-tab"><thead><tr><th>同条件下</th><th>成功率</th><th>睁眼次数</th></tr></thead><tbody></tbody></table>
+   </div>
+  </div>
+  <figcaption><b>图 1.</b> <code>libero_10</code> 五个多阶段任务、共 1,360 个闭环回合。上排蓝格是“这一步看到了画面”，灰框是“闭眼”。下排是模型脑子里留下的东西：常规策略闭眼就一片空白；“存整张图”留着过期的画面；“脑补”在想象中越画越飘；“副驾驶”只维护一条低维的进度线（橙色），睁眼时对一次表。切到“睡醒跳步”可以看到它的短板：对表只纠正了一小部分。</figcaption>
+ </figure></div>
+</section>
+
+<section class="col intro" id="tldr">
+ <div class="callout callout--tldr"><p><b>一段话：</b>这一阶段先把 Fast-WAM 在本机复现到 LIBERO 96.75%（论文 97.6%），再用一串小而快的受控实验追问“WAM 里到底是哪种表征在起作用”。得到三条事实：<b>预测得准不等于控制得好</b>；<b>干扰伤不伤，看它是否落在表征的主方向上</b>；<b>一直睁眼训练出来的策略不会记事</b>。前沿也指向同一处：近两个月 1,237 篇相关论文里，“换预测目标”已经很挤，卡住大家的是长程记忆。所以下一步走两个方向：<b>闭眼盲推、睁眼对表</b>的低维记忆；以及用仿真里<b>“同一画面、不同过去”</b>的精确分叉，事先判断哪种训练目标能帮记忆。</p></div>
+ <div class="stat-row">
+  <div><strong>96.75<small>%</small></strong><span>Fast-WAM LIBERO 本机复现（论文 97.6%）</span></div>
+  <div><strong>52.7<small>%</small></strong><span>隐空间预测误差落在静止背景上</span></div>
+  <div><strong>0 → 72.5<small>%</small></strong><span>90% 闭眼时：常规策略 vs 128 维副驾驶</span></div>
+  <div><strong>1,237</strong><span>近两个月检索到的相关 arXiv 论文</span></div>
+ </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="col section" id="journey">
+ <p class="eyebrow"><span class="num">00</span>探索路线</p>
+ <h2>九次尝试，三次放弃，留下三条站得住的事实</h2>
+ <p>我们没有一开始就选定方向，而是按“先查新、再用最便宜的实验判生死”的规则往前走。每一步都写下“什么结果算失败”，失败就换路。下面按时间顺序列出每次尝试：问了什么、怎么测、结果如何、最后的判决。</p>
+ <div class="funnel l-mid">
+  <div style="--c:var(--ink)"><b>9</b><span>次尝试（含复现）</span></div>
+  <div style="--c:var(--bad)"><b>3</b><span>被撞车或被否证，放弃</span></div>
+  <div style="--c:var(--good)"><b>3</b><span>条已测事实</span></div>
+  <div style="--c:var(--violet)"><b>2</b><span>个下一步方向</span></div>
+ </div>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 2　探索时间线（点左侧切换）</span><span class="tag">可交互 · 方向键也可切换</span></div>
+  <div class="journey">
+   <div class="j-list" role="tablist" id="j-list"></div>
+   <div class="j-panel" id="j-panel" role="tabpanel"></div>
+  </div>
+  <figcaption><b>图 2.</b> 圆圈颜色是判决：黑=完成，红=放弃，灰=暂停，绿=成立，紫=转成方向。<b>放弃的尝试同样有价值</b>：APA 被否证时方向是反的，这个反常直接引出了发现②的“混叠”假说。</figcaption>
+ </figure>
+</section>
+
+<!-- F1 -->
+<section class="col section" id="f1">
+ <p class="eyebrow"><span class="num">01</span>发现① · 预测得准 ≠ 控制得好 <span class="chip wam">WAM</span></p>
+ <h2>模型把力气花在了把背景画准上，而背景对动作没用</h2>
+ <div class="callout callout--life"><p class="callout-label">生活例子</p><p>学开车的人如果一直盯着路边的树画得像不像，车照样会撞。决定方向盘的是前车和车道线，不是树叶。</p></div>
+ <p>Fast-WAM 每次决策前会“想象”接下来几十步的画面。我们在仿真里从完全相同的状态出发做<b>影子推演</b>（让真实环境也跑同样的动作，拿到想象的标准答案），在 <code>libero_10</code> 的 100 个回合里一共比对了 2,866 次想象。</p>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 3　误差落在哪：像素空间 vs 模型真正用的隐空间</span>
+   <div class="seg seg-sm" id="seg-space"><button data-v="px" aria-pressed="true"><b>像素空间</b></button><button data-v="lat" aria-pressed="false"><b>VAE 隐空间</b></button></div></div>
+  <div class="widget">
+   <div class="stage"><svg id="err-svg" viewBox="0 0 640 330" role="img" aria-label="桌面场景网格，颜色越深表示预测误差越大"></svg></div>
+   <div class="side" id="err-side"></div>
+  </div>
+  <figcaption><b>图 3.</b> 左图是示意的桌面场景（颜色深浅=误差大小），右侧数字为实测。像素层面，任务物体只占画面 13.5%，却占了 60.7% 的误差，模型确实在被操作的物体上画得最差；换到隐空间，<b>52.7% 的误差跑到了静止背景上</b>。同样格子大小下对比，背景份额从像素的 30% 涨到隐空间的 54%，所以约 2/3 的“注意力被稀释”来自隐空间本身，1/3 来自格子粗。</figcaption>
+ </figure>
+ <div class="triad">
+  <div><span class="k">i · 想象里有多少真实运动</span><h3>物体最差</h3><p>32 步内真实运动被想象解释的比例：夹爪 0.69、机械臂 0.52、主视角任务物体 <b>0.35</b>、腕部视角任务物体 0.21–0.28。</p></div>
+  <div><span class="k">ii · 能否提前预警失败</span><h3>不能</h3><p>用前 5–15 次规划的想象质量预测这一回合会不会失败，AUC 只有 0.44–0.61，接近瞎猜；整回合 AUC 高是因为失败之后才变差。</p></div>
+  <div><span class="k">iii · 卡住时在想什么</span><h3>仍在“想象运动”</h3><p>约 73% 的失败是机械臂早早停住耗到步数上限；卡住时 77–89% 的规划仍在想象自己在动。</p></div>
+ </div>
+ <p><b>旁证（E1，初步）：</b>原始 Wan2.2 视频 DiT 中间层读出动作的能力 0.467，已和 DINOv2/v3 的 0.45 差不多，远高于 VAE 隐空间的 0.18；Fast-WAM 微调后升到 0.755，但<b>没有</b>变得“更像 DINO”，空间结构反而系统性偏离（尚未排除训练集泄漏）。零训练检验还否定了“预测目标里装的动作信息越多越好”。</p>
+ <div class="callout callout--insight"><p class="callout-label">本质</p><p>未来画面里真正携带动作信息的只是很小一块“动作足迹”，其余都是背景的惯性延续。所以多篇论文（AGRA <a class="cite" href="#ref-8">8</a>、RAS-WAM <a class="cite" href="#ref-7">7</a>、OneWM <a class="cite" href="#ref-6">6</a>）反复发现“视频预测更准、策略却不变好”。“区域加权损失”这条路已被 RAS-WAM 发表，实验 0 就此结项。</p></div>
+</section>
+
+<!-- F2 -->
+<section class="col section" id="f2">
+ <p class="eyebrow"><span class="num">02</span>发现② · 主方向混叠 <span class="chip rep">Representation</span></p>
+ <h2>干扰伤不伤，看它落在哪个方向，不看它是不是“没见过”</h2>
+ <div class="callout callout--life"><p class="callout-label">生活例子</p><p>一份文件里改错一个标题（主方向），比改错一百个页脚（尾部）严重得多，尽管页脚的改动“更陌生”。</p></div>
+ <p>有两种解释可以说明视觉干扰为什么会害策略。<b>“没见过”假说</b>：干扰把特征推到训练时没见过的方向，所以越陌生越伤。<b>“混叠”假说</b>：干扰混进了承载任务信号的主方向，策略分不清“东西动了”还是“光线变了”。我们在冻结 DINOv3 特征上训练小策略，把<b>同样大小</b>的扰动分别加进三段方向，预注册判决条件后跑了 2,000 个闭环回合。</p>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 4　同样大小的扰动，加在主段 / 中段 / 尾段</span><span class="tag">可交互 · 实测（LIBERO-Goal 闭环）</span></div>
+  <div class="widget">
+   <div class="stage"><svg id="spec-svg" viewBox="0 0 640 300" role="img" aria-label="特征谱与三段方向的闭环成功率"></svg></div>
+   <div class="side">
+    <label for="spec-s">扰动幅度 s（相对自然变化）<output id="spec-out">0.60</output></label>
+    <input type="range" id="spec-s" min="0" max="3" step="1" value="3">
+    <table class="readout" id="spec-tab"><thead><tr><th>扰动加在</th><th>维数</th><th>成功率</th></tr></thead><tbody></tbody></table>
+    <p class="widget-note fine" id="spec-note" style="margin-top:12px"></p>
+   </div>
+  </div>
+  <figcaption><b>图 4.</b> 主段只有 12 个方向（却承载前 50% 的方差），尾段有 18,668 个方向（最后 1% 方差）。不加扰动时成功率 88.2%。s=0.60 时，主段扰动把成功率打到 <b>23.5%</b>，尾段还能保住 66.0%；95% 置信区间完全分开。</figcaption>
+ </figure>
+ <div class="lit-grid l-wide">
+  <figure class="fig">
+   <div class="fig-bar"><span>图 5　越训练越怕“尾部”</span><span class="tag">实测 · 开环</span></div>
+   <svg id="bias-svg" viewBox="0 0 520 260" style="width:100%;height:auto;display:block;background:var(--surface)" role="img" aria-label="尾段与主段敏感度之比随训练步数上升"></svg>
+   <figcaption><b>图 5.</b> 纵轴是“尾段敏感度 / 主段敏感度”。三种幅度、五个检查点上 12 次相邻变化全部单调上升：越过验证集最优（2.5k 步）后继续训练，干净精度不再涨，尾段脆弱度却放大 3–10 倍。这就是梯度下降的谱偏置。</figcaption>
+  </figure>
+  <figure class="fig">
+   <div class="fig-bar"><span>图 6　真实干扰的能量落在哪一段</span><span class="tag">实测 · DINOv3</span></div>
+   <div class="hbars" id="i4"></div>
+   <div class="legend"><span><i style="background:var(--violet)"></i>主段</span><span><i style="background:var(--blue)"></i>中段</span><span><i style="background:var(--line-strong)"></i>尾段</span></div>
+   <figcaption><b>图 6.</b> DINOv3 把 94%–98% 的背景、光照、相机干扰能量挡在主段之外。好表征保护策略的方式<b>不是让干扰变小</b>，而是把它推到与状态主方向正交的子空间里。</figcaption>
+  </figure>
+ </div>
+ <div class="callout callout--insight"><p class="callout-label">本质</p><p>“混叠”假说成立、“没见过”假说被否证。策略必须对主段保持高增益（那里写着机械臂在哪、要去哪），所以鲁棒性只能来自“干扰别进主段”。这一条直接通向方向二：用分叉相减，把干扰从记忆里剔掉。</p></div>
+</section>
+
+<!-- F3 -->
+<section class="col section" id="f3">
+ <p class="eyebrow"><span class="num">03</span>发现③ · 一直睁眼学不会记事 <span class="chip mem">Memory</span> <span class="chip wam">WAM</span></p>
+ <h2>只要每一步都能看画面，模型就只学“看一眼就反应”</h2>
+ <div class="callout callout--life"><p class="callout-label">生活例子（来自我们自己的观察）</p><p>坐副驾驶去常去的小馆子，闭着眼也大概知道到哪了，睁眼不到半秒就知道下一步怎么走，脑子里却没有一张地图。人靠“闭眼时按身体感觉往前推，睁眼一瞥校准”来记路。</p></div>
+ <p>我们按这个直觉做了一个 20 分钟级的原型：一个只有 <b>128 维</b>的记忆向量（比单帧特征小 196 倍），训练时故意让它八九成时间闭眼，闭眼时靠动作和本体状态往前推。下表是 4 个模型 × 4 种看画面频率的全部结果（每格 80 回合）。</p>
+ <figure class="fig l-mid">
+  <div class="fig-bar"><span>图 7　全部闭环结果</span><span class="tag">实测 · 1,360 回合</span></div>
+  <div class="heat" id="heat"></div>
+  <figcaption><b>图 7.</b> 颜色越深成功率越高，小字是 95% 区间。常规策略 90% 闭眼时 <b>0/80</b>；副驾驶在 80%/90% 闭眼下拿到全场最高的 75.0%/72.5%，90% 闭眼时每回合平均只睁眼 4.4 次，视觉编码器调用省掉 89.7%。</figcaption>
+ </figure>
+ <p><b>但有两个反常，它们是这次最有价值的发现：</b>① 副驾驶在<b>全程睁眼时反而最差</b>（59.5%）；② “睡醒后跳过一段再睁眼”只有 45%，低于把记忆直接硬替换的脑补模型（76.2%）。门控探针显示病因相同：更新门没学会“该换时一下子换”，而是退化成每次固定吸收约 17% 新信息的平滑平均（γ≈0.17）。</p>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 8　为什么一个固定的 γ 两头都做不好</span><span class="tag">可交互 · 解析公式</span></div>
+  <div class="controls">
+   <div class="seg" id="seg-gate"><button data-v="soft" aria-pressed="true"><b>软门控</b><span>固定 γ（现状）</span></button><button data-v="hard" aria-pressed="false"><b>惊奇度驱动的 0/1 门</b><span>方向一要做的</span></button></div>
+  </div>
+  <div class="widget">
+   <div class="stage"><svg id="gate-svg" viewBox="0 0 640 300" role="img" aria-label="门控更新率与两种需求的关系曲线"></svg></div>
+   <div class="side">
+    <label for="gate-g">每次睁眼吸收的新信息 γ<output id="gate-out">0.17</output></label>
+    <input type="range" id="gate-g" min="0.02" max="1" step="0.01" value="0.17">
+    <table class="readout" id="gate-tab"><tbody></tbody></table>
+    <p class="fine" id="gate-note" style="margin-top:12px"></p>
+   </div>
+  </div>
+  <figcaption><b>图 8.</b> 蓝线：任务进入新阶段后，睁眼 k 次时记忆里“新阶段”的占比 1−(1−γ)<sup>k</sup>，跳步时只有一次机会，所以要 γ 大。橙线：阶段没变、一直睁眼时，k 次小覆盖后旧的跨阶段信息还剩 (1−γ)<sup>k</sup>，要 γ 小。γ=0.17 时一次睁眼只换掉 17%（新旧约 83:17 混成一个不存在的“幽灵阶段”）；44 次睁眼后旧信息只剩约万分之三。<b>没有一个固定 γ 能同时满足两头</b>，只有由“意外程度”决定的离散 0/1 门可以。</figcaption>
+ </figure>
+ <figure class="fig l-mid">
+  <div class="fig-bar"><span>图 9　分任务看：80% 闭眼时谁在哪类任务上赢</span><span class="tag">实测</span></div>
+  <div class="hbars" id="tasks"></div>
+  <div class="legend"><span><i style="background:var(--line-strong)"></i>一直睁眼</span><span><i style="background:var(--blue)"></i>存整张图</span><span><i style="background:var(--good)"></i>脑补画面</span><span><i style="background:var(--orange)"></i>副驾驶</span></div>
+  <figcaption><b>图 9.</b> 副驾驶在“顺序计数”（两个摩卡壶依次上炉，75.0% vs 存整张图 31.3%）和“东西被挡住”（碗放进抽屉，87.5%）上最稳；在“双小目标精细定位”上不如脑补（43.8% vs 60.0%）。这正是它预言中的失败区：需要同时记很多物体的精确位置时，低维相位不够用。</figcaption>
+ </figure>
+ <div class="callout callout--insight"><p class="callout-label">本阶段唯一的核心 Insight</p><p>记忆不会自发长出来，模型只会抄最近的路。示教里超过 95% 的步只看当前帧就能猜出动作和近未来，这是偷懒的根源（SANA-Robot <a class="cite" href="#ref-16">16</a> 也发现当前帧一旦与目标双向耦合，记忆成功率从 48.8% 掉到 9.1%）。要让模型记事，必须在训练里制造“不记就做不对”的处境：<b>要么让它看不到（闭眼），要么让当前画面完全一样、只有过去不同（分叉）</b>。下面两个方向就是这两种逼法。</p></div>
+</section>
+
+<!-- WHY -->
+<section class="col section" id="why">
+ <p class="eyebrow"><span class="num">04</span>为什么选长程记忆这块战场</p>
+ <h2>单步桌面任务已经做满，长程记忆上有两堵公开的墙</h2>
+ <p>公开榜 RoboMME <a class="cite" href="#ref-25">25</a> 的 Standard Track 有 800 回合的 <code>test</code>，以及新发布的 320 回合外推集 <code>ood_test</code>（次数、交换顺序、序列长度外推）。本地已克隆基准代码。</p>
+ <figure class="fig l-mid">
+  <div class="fig-bar"><span>图 10　RoboMME：分布内成功率（蓝）→ 外推成功率（红）</span><span class="tag">公开榜数据 · 悬停看说明</span></div>
+  <div class="db" id="robomme"></div>
+  <div class="db-axis"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
+  <figcaption><b>图 10.</b> <b>能力墙</b>：WAM 与压缩记忆方法集中在 33.5%–71.3%（浅蓝带），落后于原生视频 VLA 的 87.8%。<b>外推墙</b>：连第一名也从 87.8% 跌到 35.0%，<code>PickXtimes</code>、<code>StopCube</code>、<code>PatternLock</code>、<code>VideoRepick</code> 四个任务全部 0/20。它们的共同点是要<b>数数、记进度</b>，正好是“一直睁眼看画面”学不到的。</figcaption>
+ </figure>
+</section>
+
+<!-- D1 -->
+<section class="col section" id="d1">
+ <p class="eyebrow"><span class="num">05</span>方向一 · 闭眼盲推 + 睁眼对表 <span class="chip mem">Memory</span> <span class="chip jepa">JEPA</span></p>
+ <h2>大部分时间只靠动作推着一个很小的“进度”，只在需要时看一眼</h2>
+ <p><b>一句话：</b>让机器人像副驾驶一样，闭眼时用动作和本体感觉推进一个低维进度状态 <span class="tex">b_t</span>；睁眼时先预测“应该看到什么”，再用<b>意外程度</b>决定是不改，还是一步跳到新阶段；不确定度攒高时主动申请睁眼。</p>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 11　一次决策里的信息流</span>
+   <div class="seg seg-sm" id="seg-pipe"><button data-v="soft" aria-pressed="false"><b>原型（软门控）</b></button><button data-v="ours" aria-pressed="true"><b>方向一</b></button></div></div>
+  <div class="widget">
+   <div class="stage"><svg id="pipe-svg" viewBox="0 0 720 300" role="img" aria-label="闭眼盲推与睁眼对表的模块图"></svg></div>
+   <div class="side"><h3 id="pipe-h">悬停或点一个模块</h3><p id="pipe-p">每个方框都可以悬停或点击，查看它做什么、和现有做法有什么不同。</p></div>
+  </div>
+  <figcaption><b>图 11.</b> 橙色是记忆通路（闭眼时也在跑），蓝色是视觉通路（只在睁眼时跑），紫色是我们改动的地方。切到“原型”可以看到现在的软门控：每次睁眼都按固定比例混合，没有“主动睁眼”。</figcaption>
+ </figure>
+ <div class="eq" data-tex="\gamma_t=\mathbb{1}\Big[\underbrace{\mathrm{surprise}(o_t\mid b_{t^-})}_{\text{看到的和预期差多远}}>\underbrace{\tau\big(\Sigma_{\text{blind}}(\Delta t)\big)}_{\text{闭眼越久，阈值越宽}}\Big],\qquad b_{t^+}=\gamma_t\,\mathrm{snap}(o_t)+(1-\gamma_t)\,b_{t^-}">γ_t = 1[surprise(o_t | b_t−) > τ(Σ_blind(Δt))]，b_t+ = γ_t·snap(o_t) + (1−γ_t)·b_t−</div>
+ <div class="callout"><p class="callout-label">这样读公式</p><p>γ 只能取 0 或 1。没意外（0）：记忆一个字不改，当前画面只用来做手上的精细动作；意外够大（1）：整段替换成从画面读出的新阶段，不做线性平均，所以不会出现“幽灵阶段”。闭眼越久，本来就该预期更大的偏差，阈值随之放宽。</p></div>
+ <p>现有三派做法各有问题：<b>脑补派</b>（Fast-WAM <a class="cite" href="#ref-1">1</a>、LingBot-VA <a class="cite" href="#ref-2">2</a>）看不见时把画面一帧帧画出来，算力大、遮挡后会漂；<b>建图派</b>（StateWAM <a class="cite" href="#ref-26">26</a>、LingBot-Map 2.0 <a class="cite" href="#ref-28">28</a> 式 3D 记忆）存整张地图，但大部分内容和下次睁眼看到的重复，也存不下“做到第几遍”这种不在几何里的信息；<b>滑窗/压缩派</b>（MemoryWAM <a class="cite" href="#ref-15">15</a>、SANA-Robot <a class="cite" href="#ref-16">16</a>、CodecMem <a class="cite" href="#ref-17">17</a>、MemE-WAM <a class="cite" href="#ref-18">18</a>）训练时始终睁眼，会被当前帧捷径冲刷。</p>
+ <div class="duo l-mid">
+  <div class="pass"><h3>预言成立时</h3><ul><li>计数、重复、遮挡后再回来、被打断或代做一步的任务（RoboMME <code>ood_test</code> 四个全零任务），硬重置显著优于软门控和全睁眼；</li><li>全睁眼不再掉点（修掉 59.5% 的反常）；</li><li>跳步测试从 45% 回到不低于硬替换基线的 76%。</li></ul></div>
+  <div class="fail"><h3>必然失败时（会主动展示）</h3><ul><li>闭眼期间有人暗中调换两个外观相同的物体（人闭眼也猜不出）；</li><li>需要同时记住很多物体的精确位置（双小目标任务只有 43.8%）。</li><li>这两类需要显式物体追踪，不是相位记忆能解决的。</li></ul></div>
+ </div>
+ <div class="callout callout--key"><p class="callout-label">最小判决实验（逐级上，前一级能回答就不进下一级）</p><p>① 冻结 DINOv3 特征 + 小模型，离线检查门控是否真的变成 0/1；② LIBERO 上用配对种子做小样本闭环（软门控 vs 硬重置 vs 全睁眼）；③ 把“随机闭眼 + 硬对表”作为即插即用的训练规则，嫁接到四类不同记忆架构，跑 RoboMME <code>test</code> + <code>ood_test</code>。<b>LingBot-Map 2.0 作为建图派强对照必须跑。</b></p></div>
+ <div class="callout callout--warn"><p class="callout-label">为什么别人不易做出 · 撞车核对</p><p>主流在往“更密的视频、更长的上下文”堆，“少看反而更好”是反直觉方向；软门控退化成 γ≈0.17 这个病因，是我们用探针和预注册跳步测试才抓到的；跳步测试依赖我们修好的仿真状态精确恢复。相邻工作：Hy-Embodied-Apexio <a class="cite" href="#ref-23">23</a> 用预测偏差唤醒重规划但感知始终在线；Tripwire <a class="cite" href="#ref-24">24</a> 是智能体层的中断程序；“Imagination Needs the Right History” <a class="cite" href="#ref-22">22</a> 发现每次只给一帧时 WAM 的优势消失，反过来支持我们的问题；RoboRAM <a class="cite" href="#ref-19">19</a> 用伪时间轴指针搜索解决跳步，比我们重得多。<b>待补：</b>“观测随机丢帧”作为数据增强早已存在，需再查，确认“低维无地图状态 + 离散惊奇重置 + 主动睁眼”的区别站得住。</p></div>
+</section>
+
+<!-- D2 -->
+<section class="col section" id="d2">
+ <p class="eyebrow"><span class="num">06</span>方向二 · 同一画面、不同过去 <span class="chip rep">Representation</span> <span class="chip jepa">JEPA</span> <span class="chip wam">WAM</span></p>
+ <h2>用分叉直接测量：每种训练目标往记忆里灌了多少有用信息</h2>
+ <p>MemE-WAM <a class="cite" href="#ref-18">18</a> 加“潜转移监督”有效，SANA-Robot <a class="cite" href="#ref-16">16</a> 去掉当前帧双向耦合有效，ResWAM <a class="cite" href="#ref-9">9</a>、M-WAM <a class="cite" href="#ref-32">32</a> 各说自己的预测目标更好，但<b>没有人能事先说出哪种目标会帮记忆</b>，都是做完才知道。</p>
+ <p>第一性原理：一个训练目标 <span class="tex">Y</span> 能教会记忆的，只有“光看当前画面猜不出、必须靠过去才知道”的那部分信息：</p>
+ <div class="eq" data-tex="\text{记忆可学的信号}\;=\;I\big(Y;\,h_{&lt;t}\,\big|\,o_t\big)">记忆可学的信号 = I(Y; h_&lt;t | o_t)</div>
+ <p>示教里超过 95% 的步，近未来几乎完全由当前帧决定，这个量接近 0，监督只会加固“看当前帧”的捷径。平时这个量算不出来，因为过去和当前画面总是纠缠在一起。<b>分叉让它可测</b>：从同一个仿真状态恢复，只改很久以前的一件事，两条分支在当前帧完全相同，目标的差异就只能来自过去。</p>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 12　“同一画面、不同过去”的分叉对</span><span class="tag">示意</span></div>
+  <div style="background:var(--surface);padding:10px"><svg id="fork-svg" viewBox="0 0 900 250" style="width:100%;height:auto;display:block" role="img" aria-label="两条轨迹从同一状态出发，在过去分开，关门后当前画面完全相同，未来再次分开"></svg></div>
+  <figcaption><b>图 12.</b> 碗放进中层还是底层抽屉，关门后两条分支的画面像素差严格为 0。之后“去拿碗”的动作和未来画面不同，这个差别<b>只能</b>来自记忆。这类精确配对需要完整恢复仿真状态，我们修掉了两个坑：开分割会让 robosuite 把 site 缩没、改变 RGB；reset 会用全局随机数重摆固定物体。</figcaption>
+ </figure>
+ <div class="lit-grid l-wide">
+  <figure class="fig">
+   <div class="fig-bar"><span>图 13　预测视界 L 的相变</span><span class="tag">实测</span></div>
+   <div class="hbars" id="horizon"></div>
+   <figcaption><b>图 13.</b> 上：受控环境中，静止抽屉地标在 L=1/3/6 几乎读不出，跨过可达视界 L=10 才跃升。下：真实 MuJoCo + 冻结 DINOv3，遮挡记忆随视界 4→24 从 0.646 涨到 0.862，同时背景光照干扰降到 0。</figcaption>
+  </figure>
+  <figure class="fig">
+   <div class="fig-bar"><span>图 14　真分叉不可替代</span><span class="tag">实测</span></div>
+   <div class="hbars" id="leak"></div>
+   <figcaption><b>图 14.</b> 用离线无分叉数据学一个“基线”再相减，背景干扰泄漏 0.693；真分叉只有 0.007，相差约 100 倍。附带收获：两个外观完全不同、零配对训练的视角，表征之间只差<b>一个正交旋转</b>（单旋转对齐 0.564 ≈ 任意线性映射 0.562）；零样本换视角伸手从原始 DINOv3 的 −0.755 翻正到 +0.252。</figcaption>
+  </figure>
+ </div>
+ <div class="duo l-mid">
+  <div class="pass"><h3>预言成立时</h3><ul><li>“分叉对上目标的分支差异有多大”事先排出的顺序，与闭环记忆任务成功率的顺序一致。</li></ul></div>
+  <div class="fail"><h3>预言失败区</h3><ul><li>标准 LIBERO 这类几乎不需要记忆的任务上，各目标的差别应消失；</li><li>没有分叉的离线数据上处方失效（已观测到 0.693 泄漏）。</li></ul></div>
+ </div>
+ <div class="callout callout--warn"><p class="callout-label">为什么别人不易做出 · 撞车核对</p><p>需要“完全相同的当前帧 + 不同的过去”这种精确配对反事实，Counterfactual WM <a class="cite" href="#ref-35">35</a> 已证明只靠真实记录的数据做不到。已被占的：Fork-JEPA <a class="cite" href="#ref-34">34</a> 分叉的是<b>动作</b>、用于规划；OPIE <a class="cite" href="#ref-36">36</a> 用分支差修生成器；ViCoL <a class="cite" href="#ref-37">37</a> 用跨视角不变的动作后果监督策略。<b>还空着的是：分叉“过去”而不是“动作”，以及“哪种目标帮记忆”的事前判据。</b>跨视角单旋转对齐与 ViCoL 相邻，只作附带结果。</p></div>
+ <p><b>两个方向的关系：</b>方向一回答“记忆该长什么样”（低维、无地图、离散对表），方向二回答“什么训练信号能把记忆逼出来”。可以独立推进，最后合成一个故事：用方向二的判据挑训练目标，用方向一的机制做记忆算子，一起打 RoboMME 外推墙。</p>
+</section>
+
+<!-- MAP -->
+<section class="col section" id="map">
+ <p class="eyebrow"><span class="num">07</span>我们在前沿中的位置</p>
+ <h2>按“记忆长什么样”和“训练时看多少”两条轴排开</h2>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 15　定位图（点名字跳到参考文献）</span><span class="tag">2026-10～12 前沿</span></div>
+  <div class="pgrid" id="pgrid"></div>
+  <figcaption><b>图 15.</b> 几乎所有记忆工作都挤在左列“训练时一直睁眼”。右列“间歇闭眼”只有我们的原型，以及作为负面证据的分析工作。注意：观测随机丢帧作为数据增强可能早已存在，这一格的新颖性还需要补查。</figcaption>
+ </figure>
+ <div class="table-wrap l-wide">
+  <table class="tbl">
+   <thead><tr><th>我们曾考虑的想法</th><th>已发表的工作</th><th>还剩什么真问题</th></tr></thead>
+   <tbody>
+    <tr><th>预测 Δo 而不是整帧</th><td>ResWAM <a class="cite" href="#ref-9">9</a></td><td>残差没有重新归一化，和流匹配的噪声日程混在一起</td></tr>
+    <tr><th>区域加权 / 容量竞争理论</th><td>RAS-WAM <a class="cite" href="#ref-7">7</a></td><td>只有小网络模拟，没有定理</td></tr>
+    <tr><th>训练前离线诊断量（旧 APA）</th><td>S² <a class="cite" href="#ref-11">11</a>、Nuisance Orthogonality <a class="cite" href="#ref-10">10</a></td><td>已放弃</td></tr>
+    <tr><th>预测冻结特征而不生成</th><td>JAM <a class="cite" href="#ref-4">4</a>、VR4WAM <a class="cite" href="#ref-5">5</a>、FAR <a class="cite" href="#ref-3">3</a></td><td>JAM 中“随机锚与 VAE 排序反转”没有机理</td></tr>
+    <tr><th>动作条件化“解释掉”策略信号</th><td>OneWM <a class="cite" href="#ref-6">6</a></td><td>OneWM 自己的消融呈倒 U（59.27→38.01）</td></tr>
+    <tr><th>同一状态分叉辨识动作效果</th><td>Fork-JEPA <a class="cite" href="#ref-34">34</a>、Counterfactual WM <a class="cite" href="#ref-35">35</a></td><td>分叉“过去”做策略侧记忆审计仍空白</td></tr>
+    <tr><th>3D 射线遮挡追踪</th><td>Detecting Invisible People <a class="cite" href="#ref-42">42</a>、TCOW <a class="cite" href="#ref-43">43</a>、SparTrack3D <a class="cite" href="#ref-44">44</a></td><td>不能当创新；问题是控制是否真的需要显式地图</td></tr>
+    <tr class="claim"><th>无地图低维盲推 + 离散惊奇对表</th><td>（本页方向一）</td><td>需补查“观测随机丢帧”类工作</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<!-- LIT -->
+<section class="col section" id="lit">
+ <p class="eyebrow"><span class="num">08</span>参考文献分布</p>
+ <h2>两个月 1,237 篇：11 月中旬后翻倍，记忆类论文涨到三倍</h2>
+ <p>领域更新极快，本地 PDF 与笔记必然落后，所以判断新颖性前先查 arXiv。检索池是 2026-10-13 到 12-13 的 arXiv API 结果，按关键词打分后人工精读；去水规则只把一线团队、有清晰物理/数学归纳偏置或大规模受控实证的工作收入主表。</p>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 16　每周新论文数（紫点 = 本页引用的论文）</span>
+   <div class="seg seg-sm" id="seg-topic"><button data-v="all" aria-pressed="true"><b>全部</b></button><button data-v="wam" aria-pressed="false"><b>WAM</b></button><button data-v="mem" aria-pressed="false"><b>记忆</b></button><button data-v="geo" aria-pressed="false"><b>3D/4D</b></button></div></div>
+  <div class="weeks" id="weeks"></div>
+  <div class="wlabels" id="wlabels"></div>
+  <div class="wdots" id="wdots"></div>
+  <div class="wnote" id="wnote"></div>
+  <figcaption><b>图 16.</b> 点任意一周查看那周本页引用了哪些论文。前五周每周约 80–105 篇，第六周起跳到 187–244 篇；“记忆”关键词的论文从每周约 11 篇涨到 36 篇。我们引用的论文也集中在最近四周。</figcaption>
+ </figure>
+ <div class="lit-grid l-wide">
+  <figure class="fig">
+   <div class="fig-bar"><span>图 17　检索池按主题（一篇可属多类）</span><span class="tag">关键词匹配</span></div>
+   <div class="hbars" id="topics"></div>
+   <div style="padding:0 16px 14px"><p class="fine" style="margin:0 0 6px">按 arXiv 主类</p><div class="stack" id="cats"></div></div>
+  </figure>
+  <figure class="fig">
+   <div class="fig-bar"><span>图 18　本地精读库与本页引用</span><span class="tag">52 篇 PDF · 47 条引用</span></div>
+   <div class="hbars" id="lib"></div>
+   <div class="hbars" id="refgroups" style="border-top:1px solid var(--line)"></div>
+  </figure>
+ </div>
+</section>
+
+<!-- LIMITS -->
+<section class="col section" id="limits">
+ <p class="eyebrow"><span class="num">09</span>诚实的短板与复述</p>
+ <h2>哪些还不够硬</h2>
+ <ul style="font:15.5px/1.8 var(--sans)">
+  <li>E1（视频 DiT 中间层 ≈ DINO）还没排除训练集泄漏，只算初步。</li>
+  <li>副驾驶原型是 20 分钟级快速版本，5 个任务、每格 80 回合，置信区间宽（72.5% 的 95% 区间是 61.9–81.1）。</li>
+  <li>动作对比表征的真实 MuJoCo 阶段只有 450 回合，跨视角对齐（0.165）远不如受控环境（0.564）。</li>
+  <li>RoboTwin 只跑完 2 个任务（place_dual_shoes 83 vs 论文 94；stack_blocks_three 95 vs 95），还没在 RoboMME 上跑任何东西。</li>
+ </ul>
+ <h3 class="subhead">五句话复述</h3>
+ <ol class="recap">
+  <li>预测得准 ≠ 控制得好：误差一半以上落在背景上，想象质量预测不了失败。</li>
+  <li>干扰伤不伤，看它落不落在主方向，不看它是不是没见过。</li>
+  <li>一直睁眼训练教不会记事；八九成时间闭眼的 128 维小记忆反而更强。</li>
+  <li>方向一：闭眼按动作推进度，睁眼按意外程度决定“不改”还是“一步跳过去”。</li>
+  <li>方向二：用“同一画面、不同过去”的分叉，事先算出哪种训练目标能帮记忆。</li>
+ </ol>
+</section>
+
+<!-- REFS -->
+<section class="col section" id="refs">
+ <p class="eyebrow"><span class="num">—</span>参考文献</p>
+ <h2>来源</h2>
+ <p class="fine">自有实验记录：实验 0 区域误差、谱位置因果干预、副驾驶闭眼原型、动作对比表征与分叉、E1 逐层可读性、Fast-WAM 复现与评测日志（均在本地工作区 <code>notes/</code> 与 <code>FastWAM_repro/</code>）。</p>
+ <ol class="refs" id="reflist"></ol>
+</section>
+</main>
+
+<footer><div class="in"><span><b style="color:var(--ink)">WAM 记忆</b>　·　所有数字来自本地实测或精读过的论文正文</span><a href="#top">回到顶部 ↑</a></div></footer>
+<div class="tip" id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function seg(id,cb){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)});}
+function pressed(id){return $(id).querySelector('[aria-pressed=true]').dataset.v}
+
+/* ---------- refs */
+const REFS=[
+['g','WAM 核心与表征机理'],
+['Fast-WAM','2603.16666'],['LingBot-VA','2601.21998'],['A Simple WAM (FAR)','2612.07966'],['JAM: Just Action Models','2610.37219'],['VR4WAM: Visual Representations for WAM','2612.12528'],['OneWM: Unified Causal Training','2610.21095'],['RAS-WAM: Region-Aware Supervision','2612.18449'],['AGRA: Action-Grounded REPA','2606.12217'],['ResWAM: What Changes','2611.19559'],['Nuisance Orthogonality: Representation Priors for WAM','2610.29168'],['Sensorimotor Alignment (S²)','2610.31670'],['REPA: Representation Alignment','2410.06940'],['iREPA: Spatial vs Global','2512.10794'],['RAE: Representation Autoencoders','2510.11690'],
+['g','长程记忆 WAM 与持久状态'],
+['MemoryWAM','2606.20562'],['SANA-Robot','2611.28943'],['CodecMem: Adaptive Visual Memory','2612.04174'],['MemE-WAM: Latent Transition Memory','2612.03426'],['RoboRAM: Random-Access Memory','2611.39179'],['PAST-WM','2612.06840'],['EM-WAM','2611.35690'],['Imagination Needs the Right History','2611.37173'],['Hy-Embodied-Apexio-1.0','2612.13810'],['Tripwire (TRIP)','2611.27182'],['RoboMME：长程记忆操作基准，Standard Track test + ood_test 公开榜',''],['StateWAM','2612.11841'],
+['g','3D / 4D 几何与运动表征'],
+['LingBot-Map','2604.14141'],['LingBot-Map 2.0','2611.36099'],['π⁴: 4D Geometry and Motion','2611.23144'],['Latent Attention Models (LAM)','2612.15965'],['UniFlowWAM','2610.30991'],['M-WAM','2611.37674'],['FoveaWAM','2611.31705'],
+['g','分叉、反事实与可辨识性'],
+['Fork-JEPA: Two Actions from One State','2611.28350'],['Counterfactual World Models','2611.24778'],['OPIE: Repairing Consequence Identity in WAM','2611.39268'],['ViCoL: The Camera Changes the Image, Not the Physics','2612.05956'],['Proving and Improving PRH with JEPAs','2610.39302'],['Platonic Reasoning','2611.41696'],['Same-State Pairs Make One JEPA Proof of PRH Vacuous','2611.16182'],['When Does LeJEPA Learn a World Model?','2605.26379'],
+['g','跨领域：视觉追踪、认知神经科学与效率'],
+['Khurana, Dave, Ramanan. Detecting Invisible People. ICCV 2021',''],['Van Hoorick, Tokmakov, Vondrick et al. TCOW: Tracking through Containers and Occluders in the Wild. CVPR 2023',''],['SparTrack3D','2612.01257'],['McNaughton et al. Path integration and the neural basis of the "cognitive map". Nature Reviews Neuroscience 2006',''],['Warren et al. Wormholes in virtual space: From cognitive maps to cognitive graphs. Cognition 2017',''],['Cache or Denoise Less?（Fast-WAM 少步去噪）','2611.19709']];
+let n=0;
+$('#reflist').innerHTML=REFS.map(r=>{if(r[0]==='g')return `<li class="grp">${esc(r[1])}</li>`;n++;return `<li id="ref-${n}">${r[1]?`<a href="https://arxiv.org/abs/${r[1]}">${esc(r[0])}</a>, arXiv:${r[1]}`:esc(r[0])}</li>`}).join('');
+const refIdx={};{let k=0;REFS.forEach(r=>{if(r[0]!=='g'){k++;refIdx[r[0].split(/[:：(（ ]/)[0]]=k}})}
+
+/* ---------- tooltip */
+const tip=$('#tip');
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}tip.textContent=t.dataset.tip;tip.hidden=false});
+document.addEventListener('mousemove',e=>{if(tip.hidden)return;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'});
+
+/* ---------- nav progress */
+const links=$$('nav a'), secs=links.map(a=>$(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;$('#progress').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`;let cur=null;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.setAttribute('aria-current',i===cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- KaTeX */
+function tex(){if(!window.katex)return;$$('.eq[data-tex]').forEach(el=>{try{katex.render(el.dataset.tex.replace(/&lt;/g,'<'),el,{displayMode:true,throwOnError:false})}catch(e){}});$$('.tex').forEach(el=>{try{katex.render(el.textContent,el,{throwOnError:false})}catch(e){}})}
+tex();
+
+/* ---------- HERO */
+const HD={
+ M1:{n:'一直睁眼（常规策略）',d:'每一步都看画面训练出来的常规策略（3.35M 参数）。它从没被逼着记东西：一闭眼，脑子里就什么都没有。',r:{C0:[70.5,'59.6–79.5',43.0],C1:[16.7,'10.0–26.5',11.5],C2:[0,'0.0–4.6',6.0],C3:[30.0,'21.1–40.8','—']}},
+ M2:{n:'存整张特征图',d:'间歇闭眼训练，闭眼时一直留着上次看到的整张 25,088 维特征图。能撑住，但图是过期的，分不清“第几遍”。',r:{C0:[71.2,'60.5–80.0',43.5],C1:[61.3,'50.3–71.2',9.1],C2:[62.0,'51.0–71.9',4.7],C3:[63.7,'52.8–73.4','—']}},
+ M3:{n:'脑补画面（潜空间世界模型）',d:'间歇闭眼训练，闭眼时用世界模型在特征空间里一帧帧“脑补”看不见的画面，睁眼时直接用真画面替换脑补。',r:{C0:[62.5,'51.5–72.3',44.6],C1:[65.4,'54.3–75.0',8.8],C2:[65.0,'54.1–74.5',4.6],C3:[76.2,'65.9–84.2','—']}},
+ M4:{n:'副驾驶记忆（128 维）',d:'只存一个 128 维向量，比单帧特征小 196 倍。闭眼时不看任何图像，靠动作和本体状态往前推；睁眼时一瞥对表。',r:{C0:[59.5,'48.5–69.6',44.0],C1:[75.0,'64.5–83.2',8.3],C2:[72.5,'61.9–81.1',4.4],C3:[45.0,'34.6–55.9','—']}}};
+const CN={C0:'全程睁眼',C1:'80% 闭眼',C2:'90% 闭眼',C3:'睡醒跳步'};
+const N=44;
+function pat(c,i){if(c==='C0')return 'o';if(c==='C1')return i%5===0?'o':'c';if(c==='C2')return i%10===0?'o':'c';if(i===0)return 'o';if(i<22)return 's';return (i-22)%5===0?'o':'c'}
+function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+function drawHero(){
+ const m=pressed('#seg-model'),c=pressed('#seg-cond'),svg=$('#hero-svg');svg.innerHTML='';
+ const B=css('--blue'),BW=css('--blue-wash'),O=css('--orange'),L=css('--line-strong'),MU=css('--muted'),S=css('--bg');
+ const x0=96,w=(790-x0)/N,y1=34,y2=108,hh=26;
+ const defs=el('defs',{});const p=el('pattern',{id:'hatch',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});p.append(el('line',{x1:0,y1:0,x2:0,y2:6,stroke:L,'stroke-width':2}));defs.append(p);svg.append(defs);
+ svg.append(el('text',{x:8,y:y1+17,class:'t-strong'},'看到的画面'));
+ svg.append(el('text',{x:8,y:y2+17,class:'t-strong'},'脑中的记忆'));
+ svg.append(el('text',{x:8,y:y2+34,class:'t-sm'},HD[m].n.split('（')[0]));
+ let last=0,since=0;const truth=[],est=[];let e=0;
+ for(let i=0;i<N;i++){
+  const s=pat(c,i),x=x0+i*w;
+  if(s==='o')svg.append(el('rect',{x:x+1,y:y1,width:w-2,height:hh,rx:2,fill:B}));
+  else if(s==='s')svg.append(el('rect',{x:x+1,y:y1,width:w-2,height:hh,rx:2,fill:'url(#hatch)'}));
+  else svg.append(el('rect',{x:x+1.5,y:y1+.5,width:w-3,height:hh-1,rx:2,fill:'none',stroke:L}));
+  if(s==='o'){last=i;since=0}else since++;
+  if(m==='M1'){if(s==='o')svg.append(el('rect',{x:x+1,y:y2,width:w-2,height:hh,rx:2,fill:B}));else svg.append(el('rect',{x:x+1.5,y:y2+.5,width:w-3,height:hh-1,rx:2,fill:'none',stroke:L,'stroke-dasharray':'2 2'}));}
+  if(m==='M2'){svg.append(el('rect',{x:x+1,y:y2,width:w-2,height:hh,rx:2,fill:s==='o'?B:BW,stroke:s==='o'?'none':B,'stroke-width':.6}));}
+  if(m==='M3'){const op=s==='o'?1:Math.max(.12,1-since*.09);svg.append(el('rect',{x:x+1,y:y2,width:w-2,height:hh,rx:2,fill:B,'fill-opacity':op,stroke:s==='o'?'none':B,'stroke-dasharray':'2 2'}));}
+  const t=(i+1)/N;truth.push(t);
+  if(m==='M4'){if(i===0)e=t;else if(s==='s')e=e;else if(s==='o')e=(c==='C3'&&i===22)?e+.17*(t-e):t;else e=e+(t-truth[i-1])*(0.55+0.25*Math.sin(i*1.7));est.push(e)}
+ }
+ if(m==='M4'){const yb=y2+70,ht=-80;const pt=a=>a.map((v,i)=>`${x0+(i+.5)*w},${yb+ht*v}`).join(' ');
+  svg.append(el('polyline',{points:pt(truth),fill:'none',stroke:MU,'stroke-width':1,'stroke-dasharray':'3 3'}));
+  svg.append(el('polyline',{points:pt(est),fill:'none',stroke:O,'stroke-width':2.4,'stroke-linejoin':'round'}));
+  est.forEach((v,i)=>{if(pat(c,i)==='o')svg.append(el('circle',{cx:x0+(i+.5)*w,cy:yb+ht*v,r:3.2,fill:O,stroke:S,'stroke-width':1.2}))});
+  svg.append(el('text',{x:790,y:yb+ht*truth[N-1]-8,class:'t-sm','text-anchor':'end'},'虚线 = 真实进度'));
+ }
+ const msg={M1:'闭眼 = 空白',M2:'浅蓝 = 过期的旧图',M3:'渐淡 = 脑补越画越飘',M4:'橙线 = 低维进度，圆点 = 睁眼对表'}[m];
+ svg.append(el('text',{x:x0,y:236,class:'t-sm'},msg));
+ if(c==='C3')svg.append(el('text',{x:x0+11*w,y:y1-8,class:'t-sm','text-anchor':'middle'},'睡着：跳过 112 步'));
+ svg.append(el('text',{x:790,y:y1-8,class:'t-sm','text-anchor':'end'},'时间 →'));
+ const r=HD[m].r[c];
+ $('#hero-big').innerHTML=`${r[0].toFixed(1)}%<small>成功率</small>`;
+ $('#hero-ci').textContent=`${CN[c]} · 95% 区间 ${r[1]}`+(m==='M4'&&c==='C3'?' · 关掉对表反而 57.5%':'');
+ $('#hero-h').textContent=HD[m].n;$('#hero-p').textContent=HD[m].d;
+ $('#hero-tab tbody').innerHTML=Object.keys(HD).map(k=>{const q=HD[k].r[c];return `<tr class="${k===m?'hl':''}"><td>${HD[k].n.split('（')[0]}</td><td>${q[0].toFixed(1)}%<span class="mbar" style="width:${q[0]*.5}px"></span></td><td>${q[2]}</td></tr>`}).join('');
+}
+seg('#seg-model',drawHero);seg('#seg-cond',drawHero);drawHero();
+
+/* ---------- JOURNEY */
+const J=[
+ {t:'复现 Fast-WAM',s:'done',v:'完成',q:'先有一个能跑、能改、能精确测量的基线。',m:'本机 4×RTX 5090 复现 LIBERO 与 RoboTwin 评测；比较三种推理噪声策略。',r:'LIBERO 96.75%（论文 97.6%，差约 2σ）。噪声策略不影响成功率（96.70 / 96.80 / 96.70）。约 73% 的失败是机械臂早早停住、耗到步数上限。',o:'成为后续所有实验的底座。'},
+ {t:'旧方向 A：Δ 目标 + 容量竞争理论',s:'drop',v:'放弃 · 撞车',q:'预测变化量 Δo 能否避开背景稀释？能否给出线性-高斯下的容量竞争定理？',m:'写了定理草稿，然后对照 2026-10～12 的新论文查新。',r:'主要组件已被 ResWAM、RAS-WAM、S² 等发表；旧定理 4 的预言与 OneWM 的实测相反。',o:'旧提案归档，只保留推导草稿，不再作为方向依据。'},
+ {t:'APA 零训练预检验',s:'drop',v:'放弃 · 否证',q:'能否在训练前用一个离线量预言哪种表征抗干扰？',m:'5 个编码器（Wan VAE、FLUX.1、CLIP-L、DINOv3、LingBot-Map 2.0）× 4 类仿真视觉干扰，对照 VR4WAM 表 1。',r:'P1 勉强（ρ=−0.28, p=0.15），P2 不成立，v2/v3 也被否证；但 v3 的方向是反的。',o:'反常本身成了线索：重建型 latent 的干扰沿数据主方向走 → 引出“混叠”假说（发现②）。'},
+ {t:'E1：视频 DiT 逐层可读性',s:'pause',v:'初步 · E2 暂停',q:'视频生成预训练到底给了动作什么？是不是“隐式 REPA”？',m:'同一 checkpoint 上三方对照：动作注意力 × 线性探针 × 与 SSL 特征的对齐度。',r:'原始 Wan2.2 中间层 0.467 ≈ DINO 0.45 ≫ VAE 0.18；微调后 0.755，但没有更像 DINO。',o:'独有测量保留；E2 的 2×2 拆分已被 JAM 覆盖，暂停。'},
+ {t:'JAM 目标的零训练检验',s:'drop',v:'否证',q:'“预测目标里含的动作信息越多越好”成立吗？',m:'1,600 个 LIBERO 9 帧窗口，量超出当前帧可读部分的末端位移。',r:'预训练 Wan 锚 0.309 > VAE 0.240 = 随机锚 0.240，和 JAM 的效果排序相反；与排序一致的是“持续性”。',o:'假设被否；动作足迹里有与线性部分同样大的状态×动作交互项。'},
+ {t:'实验 0：想象误差落在哪',s:'done',v:'结项 → 发现①',q:'Fast-WAM 想象的未来，错在哪里？错误能预警失败吗？',m:'libero_10 100 回合、2,866 次精确影子推演，与原评测逐回合一致。',r:'隐空间 52.7% 误差落在静止背景；想象质量预测不了失败（AUC 0.44–0.61）。',o:'区域加权已被 RAS-WAM 发表，结项；顺带修好了分叉底座的两个坑。'},
+ {t:'谱位置因果干预',s:'ok',v:'成立 → 发现②',q:'干扰伤策略，是因为“没见过”，还是因为“混进主方向”？',m:'冻结 DINOv3 PCA，预注册 I1–I4，固定扰动范数，闭环 2,000 回合。',r:'主段（12 维）s=0.60 时 23.5%，尾段（18,668 维）66.0%；谱偏置 15/15 单调成立。',o:'混叠假说成立，“没见过”假说被否证。'},
+ {t:'副驾驶闭眼原型',s:'new',v:'成立 → 方向一',q:'不看地图、只靠低维盲推，能记住任务进度吗？',m:'libero_10 五个多阶段任务，4 模型 × 4 种看画面频率，1,360 闭环回合。',r:'90% 闭眼：常规策略 0.0%，128 维副驾驶 72.5%；两个反常都指向软门控坍缩（γ≈0.17）。',o:'下一步：惊奇度驱动的离散硬重置 + 主动睁眼。'},
+ {t:'动作对比表征与分叉',s:'new',v:'成立 → 方向二',q:'能否用“同状态分叉相减”把干扰从记忆里剔掉？',m:'受控双抽屉真遮挡 + 真实 MuJoCo LIBERO-10（像素与冻结 DINOv3 两个阶段）。',r:'真分叉泄漏 0.007 vs 离线无分叉 0.693；视界有相变；跨视角只差一个正交旋转。',o:'转成“同一画面、不同过去”的训练目标审计。'}];
+const SC={done:'st-done',drop:'st-drop',pause:'st-pause',ok:'st-ok',new:'st-new'};
+$('#j-list').innerHTML=J.map((j,i)=>`<button role="tab" id="jt${i}" aria-selected="${i===0}" class="${SC[j.s]}" data-i="${i}"><i>${i+1}</i><span><b>${j.t}</b>${j.v}</span></button>`).join('');
+function showJ(i){$$('#j-list button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const j=J[i];
+ $('#j-panel').innerHTML=`<span class="verdict ${SC[j.s]}">${j.v}</span><h3>${i+1} · ${j.t}</h3><dl><dt>问题</dt><dd>${j.q}</dd><dt>做法</dt><dd>${j.m}</dd><dt>结果</dt><dd>${j.r}</dd><dt>去向</dt><dd><b>${j.o}</b></dd></dl>`}
+$('#j-list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showJ(+b.dataset.i)});
+$('#j-list').addEventListener('keydown',e=>{const cur=$$('#j-list button').findIndex(b=>b.getAttribute('aria-selected')==='true');let k=cur;if(e.key==='ArrowDown'||e.key==='ArrowRight')k=Math.min(J.length-1,cur+1);else if(e.key==='ArrowUp'||e.key==='ArrowLeft')k=Math.max(0,cur-1);else return;e.preventDefault();showJ(k);$('#jt'+k).focus()});
+showJ(0);
+
+/* ---------- F1 error grid */
+function drawErr(){
+ const mode=pressed('#seg-space'),svg=$('#err-svg');svg.innerHTML='';
+ const cols=20,rows=11,cw=30,ch=26,ox=20,oy=16;const B=css('--orange'),BG=css('--bg');
+ const obj=(c,r)=>(c>=11&&c<=13&&r>=6&&r<=8)||(c>=15&&c<=16&&r>=7&&r<=8);
+ const arm=(c,r)=>(c>=8&&c<=9&&r<=5)||(c>=9&&c<=11&&r>=4&&r<=5);
+ const table=(c,r)=>r>=6;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  const n=(Math.sin(c*12.9898+r*78.233)*43758.5453)%1,nz=Math.abs(n);
+  let v;
+  if(mode==='px'){v=obj(c,r)?.85+.15*nz:arm(c,r)?.45+.2*nz:.06+.08*nz}
+  else{const bc=Math.floor(c/2)*2,br=Math.floor(r/2)*2;const o=[0,1].some(a=>[0,1].some(b=>obj(bc+a,br+b)));const am=[0,1].some(a=>[0,1].some(b=>arm(bc+a,br+b)));const n2=Math.abs((Math.sin(bc*12.9898+br*78.233)*43758.5453)%1);v=o?.6+.15*n2:am?.4+.1*n2:.28+.22*n2}
+  svg.append(el('rect',{x:ox+c*cw,y:oy+r*ch,width:cw-1,height:ch-1,fill:B,'fill-opacity':v.toFixed(2)}));
+ }
+ // outlines
+ svg.append(el('rect',{x:ox+11*cw,y:oy+6*ch,width:3*cw,height:3*ch,fill:'none',stroke:css('--ink'),'stroke-width':1.5}));
+ svg.append(el('rect',{x:ox+15*cw,y:oy+7*ch,width:2*cw,height:2*ch,fill:'none',stroke:css('--ink'),'stroke-width':1.5}));
+ svg.append(el('text',{x:ox+12.5*cw,y:oy+9*ch+16,class:'t-lab','text-anchor':'middle'},'任务物体'));
+ svg.append(el('text',{x:ox+8.5*cw,y:oy-4+ch*0+12,class:'t-lab','text-anchor':'middle'},'机械臂'));
+ svg.append(el('text',{x:ox+3*cw,y:oy+2*ch,class:'t-lab'},'静止背景'));
+ svg.append(el('text',{x:ox,y:322,class:'t-sm'},mode==='px'?'像素空间：误差集中在被操作的物体上':'隐空间：格子变粗，误差摊到大片背景上'));
+ const rows2=mode==='px'?[['任务物体的面积',13.5,'--line-strong'],['任务物体的误差份额',60.7,'--orange'],['背景误差份额（同粒度）',30,'--blue']]:[['背景的面积',67.8,'--line-strong'],['背景的误差份额',52.7,'--orange'],['背景误差份额（同粒度）',54,'--blue']];
+ $('#err-side').innerHTML=`<h3>${mode==='px'?'像素空间':'VAE 隐空间'}</h3><p>${mode==='px'?'误差主要在被操作的物体上：物体画得最差，这本身合理。':'模型真正计算用的空间里，一半以上的误差在没用的背景上。'}</p>`+rows2.map(r=>`<div class="hrow" style="grid-template-columns:minmax(0,1fr) 54px;gap:8px;margin-top:12px"><span class="nm">${r[0]}</span><span class="v">${r[1]}%</span></div><div class="hrow" style="grid-template-columns:minmax(0,1fr);margin-top:-4px"><span class="tr"><i style="width:${r[1]}%;--c:var(${r[2]})"></i></span></div>`).join('');
+}
+seg('#seg-space',drawErr);drawErr();
+
+/* ---------- F2 spectral */
+const SS=[0,.15,.30,.60],SUC={0:[88.2,88.2,88.2],.15:[87.5,88.0,87.5],.3:[70.0,88.0,85.5],.6:[23.5,62.0,66.0]},CI={.15:['82.2–91.4','82.8–91.8','82.2–91.4'],.3:['63.3–75.9','82.8–91.8','80.0–89.7'],.6:['18.2–29.8','55.1–68.4','59.2–72.2']};
+function drawSpec(){
+ const s=SS[+$('#spec-s').value],svg=$('#spec-svg');svg.innerHTML='';$('#spec-out').textContent=s.toFixed(2);
+ const V=css('--violet'),B=css('--blue'),G=css('--line-strong'),MU=css('--muted'),INK=css('--ink');
+ const ox=50,W=570,top=20,h=110,lx=d=>ox+W*Math.log10(d)/Math.log10(25088);
+ svg.append(el('text',{x:ox,y:14,class:'t-sm'},'特征谱：每个方向的方差（对数轴，示意）'));
+ const bands=[[1,12,V,'主段 12 维'],[13,6420,B,'中段 6,408 维'],[6421,25088,G,'尾段 18,668 维']];
+ bands.forEach(b=>svg.append(el('rect',{x:lx(b[0]),y:top,width:lx(b[1])-lx(b[0]),height:h,fill:b[2],'fill-opacity':.14})));
+ let d='';for(let i=0;i<=120;i++){const dd=Math.pow(25088,i/120),y=top+8+(h-12)*(1-Math.exp(-Math.log10(dd)*.75));d+=(i?'L':'M')+lx(dd).toFixed(1)+','+y.toFixed(1)}
+ svg.append(el('path',{d,fill:'none',stroke:INK,'stroke-width':1.6}));
+ bands.forEach(b=>svg.append(el('text',{x:(lx(b[0])+lx(b[1]))/2,y:top+h+16,class:'t-lab','text-anchor':'middle',fill:b[2]},b[3])));
+ // bars
+ const by=175,bh=95,bw=110;const vals=SUC[s];
+ svg.append(el('text',{x:ox,y:by-8,class:'t-sm'},'把扰动加在这一段后的闭环成功率'));
+ const cy=by+bh*(1-88.2/100);svg.append(el('line',{x1:ox,x2:ox+W,y1:cy,y2:cy,stroke:MU,'stroke-dasharray':'4 3'}));
+ svg.append(el('text',{x:ox+W,y:cy-4,class:'t-sm','text-anchor':'end'},'不加扰动 88.2%'));
+ vals.forEach((v,i)=>{const x=ox+60+i*180,y=by+bh*(1-v/100);svg.append(el('rect',{x,y,width:bw,height:by+bh-y,fill:bands[i][2],rx:3}));svg.append(el('text',{x:x+bw/2,y:y-5,class:'t-strong','text-anchor':'middle'},v.toFixed(1)+'%'))});
+ svg.append(el('line',{x1:ox,x2:ox+W,y1:by+bh,y2:by+bh,stroke:G}));
+ const names=['主段','中段','尾段'],dims=['12','6,408','18,668'];
+ $('#spec-tab tbody').innerHTML=names.map((nm,i)=>`<tr class="${s>0&&i===0?'hl':''}"><td>${nm}</td><td>${dims[i]}</td><td>${vals[i].toFixed(1)}%</td></tr>`).join('');
+ $('#spec-note').textContent=s===0?'拖动滑块施加扰动。':s===.15?'s=0.15：开环动作偏移不到 1%，闭环重规划完全吸收，三段都没掉。':s===.3?'s=0.30：只有主段显著掉点（−18.2 个百分点），区间与另外两段完全不重叠。':'s=0.60：主段灾难性崩溃（−64.7 个百分点），破坏力约为中/尾段的 2.7 倍。'+' 95% 区间：'+CI[s].join(' / ');
+}
+$('#spec-s').addEventListener('input',drawSpec);drawSpec();
+
+/* bias line */
+(function(){const svg=$('#bias-svg');const X=['1k','2.5k','5k','10k','20k'],D=[[.0385,.1755,.3754,.4837,.5048],[.0478,.1781,.3631,.4500,.4771],[.0655,.1562,.2612,.3091,.3291]],C=['--blue','--violet','--orange'],L=['s=0.15','s=0.30','s=0.60'];
+ const ox=50,oy=220,W=390,H=180,xs=i=>ox+i*W/4,ys=v=>oy-v/.55*H;
+ for(let g=0;g<=5;g++){const v=g*.1;svg.append(el('line',{x1:ox,x2:ox+W,y1:ys(v),y2:ys(v),stroke:css('--line')}));svg.append(el('text',{x:ox-8,y:ys(v)+4,class:'t-sm','text-anchor':'end'},v.toFixed(1)))}
+ X.forEach((x,i)=>svg.append(el('text',{x:xs(i),y:oy+18,class:'t-sm','text-anchor':'middle'},x+' 步')));
+ svg.append(el('line',{x1:xs(1),x2:xs(1),y1:ys(.55),y2:oy,stroke:css('--good'),'stroke-dasharray':'3 3'}));
+ svg.append(el('text',{x:xs(1)+5,y:ys(.53),class:'t-sm'},'验证集最优'));
+ D.forEach((d,k)=>{svg.append(el('polyline',{points:d.map((v,i)=>`${xs(i)},${ys(v)}`).join(' '),fill:'none',stroke:css(C[k]),'stroke-width':2.2}));d.forEach((v,i)=>svg.append(el('circle',{cx:xs(i),cy:ys(v),r:3.5,fill:css(C[k])})));svg.append(el('text',{x:xs(4)+8,y:ys(d[4])+4+(k===1?4:k===0?-4:0),class:'t-lab',fill:css(C[k])},L[k]))});
+ svg.append(el('text',{x:ox,y:16,class:'t-sm'},'尾段 / 主段 敏感度之比'));})();
+
+/* I4 */
+$('#i4').innerHTML=[['背景替换',2.2,69.8,28.1],['光照变化',5.9,73.0,21.1],['相机视角偏移',5.8,62.4,31.9],['像素噪声',14.4,71.7,13.9]].map(r=>`<div class="hrow" style="grid-template-columns:96px minmax(0,1fr)"><span class="nm">${r[0]}<small>主段 ${r[1]}%</small></span><span class="stack"><i style="width:${r[1]}%;background:var(--violet)" data-tip="主段 ${r[1]}%"></i><i style="width:${r[2]}%;background:var(--blue)" data-tip="中段 ${r[2]}%">${r[2]}%</i><i style="width:${r[3]}%;background:var(--line-strong);color:var(--ink)" data-tip="尾段 ${r[3]}%">${r[3]}%</i></span></div>`).join('');
+
+/* ---------- F3 heat */
+(function(){const conds=['C0','C1','C2','C3'];let h=`<div class="h"></div>`+['全程睁眼','80% 闭眼','90% 闭眼','睡醒跳步'].map(x=>`<div class="h">${x}</div>`).join('');
+ Object.keys(HD).forEach(k=>{h+=`<div class="r">${HD[k].n.split('（')[0]}</div>`+conds.map(c=>{const v=HD[k].r[c][0];const a=(v/100*.85+.05).toFixed(2);const dark=v>55;return `<div class="c" style="background:color-mix(in srgb,var(--orange) ${Math.round(a*100)}%,var(--bg));color:${dark?'#fff':'var(--ink)'}">${v.toFixed(1)}%<small>${HD[k].r[c][1]}</small></div>`}).join('')});
+ $('#heat').innerHTML=h})();
+
+/* gate */
+function drawGate(){
+ const mode=pressed('#seg-gate'),g=+$('#gate-g').value,svg=$('#gate-svg');svg.innerHTML='';$('#gate-out').textContent=g.toFixed(2);
+ $('#gate-g').disabled=mode==='hard';
+ const ox=50,oy=250,W=560,H=210,K=44,xs=k=>ox+k*W/K,ys=v=>oy-v*H;
+ for(let i=0;i<=4;i++){const v=i/4;svg.append(el('line',{x1:ox,x2:ox+W,y1:ys(v),y2:ys(v),stroke:css('--line')}));svg.append(el('text',{x:ox-8,y:ys(v)+4,class:'t-sm','text-anchor':'end'},Math.round(v*100)+'%'))}
+ [0,1,10,20,30,44].forEach(k=>svg.append(el('text',{x:xs(k),y:oy+18,class:'t-sm','text-anchor':'middle'},k)));
+ svg.append(el('text',{x:ox+W,y:oy+34,class:'t-sm','text-anchor':'end'},'睁眼次数 k'));
+ const A=[],Bv=[];for(let k=0;k<=K;k++){A.push(mode==='hard'?(k>=1?1:0):1-Math.pow(1-g,k));Bv.push(mode==='hard'?1:Math.pow(1-g,k))}
+ const pl=(a,c)=>svg.append(el('polyline',{points:a.map((v,k)=>`${xs(k)},${ys(v)}`).join(' '),fill:'none',stroke:css(c),'stroke-width':2.4}));
+ pl(A,'--blue');pl(Bv,'--orange');
+ svg.append(el('circle',{cx:xs(1),cy:ys(A[1]),r:6,fill:'none',stroke:css('--blue'),'stroke-width':2}));
+ svg.append(el('circle',{cx:xs(44),cy:ys(Bv[44]),r:6,fill:'none',stroke:css('--orange'),'stroke-width':2}));
+ svg.append(el('text',{x:xs(1)+14,y:ys(A[1])+(A[1]>.85?18:-14),class:'t-lab',fill:css('--blue')},'跳步：一次睁眼后的新阶段占比'));
+ svg.append(el('text',{x:xs(44)-6,y:ys(Bv[44])+(Bv[44]>.85?16:-10),class:'t-lab','text-anchor':'end',fill:css('--orange')},'一直睁眼：44 次后旧信息还剩'));
+ const a1=A[1],b44=Bv[44];
+ $('#gate-tab tbody').innerHTML=`<tr><td>跳步后一次睁眼，新阶段占比</td><td>${(a1*100).toFixed(1)}%</td></tr><tr><td>一直睁眼 44 次后，旧信息保留</td><td>${b44<.001?(b44*100).toFixed(3):(b44*100).toFixed(1)}%</td></tr><tr class="hl"><td>两头都 ≥ 80%？</td><td>${a1>=.8&&b44>=.8?'是':'否'}</td></tr>`;
+ $('#gate-note').textContent=mode==='hard'?'离散门：没意外时 γ=0，记忆一点不动；意外够大时 γ=1，一次就换到新阶段。两条线同时贴住 100%。':(g<.3?'γ 小：保得住旧信息的上限更高，但跳步时一次只能换掉一小部分，新旧混成“幽灵阶段”。原型里学出来的就是 γ≈0.17。':g>.7?'γ 大：跳步一次就能换过来，但一直睁眼时旧的跨阶段信息几次就被冲光。':'中间的 γ 两头都不及格。');
+}
+seg('#seg-gate',drawGate);$('#gate-g').addEventListener('input',drawGate);drawGate();
+
+/* tasks */
+$('#tasks').innerHTML=[['开炉子 → 放摩卡壶','跨技能切换',[12.5,87.5,75.0,93.8]],['开抽屉 → 放碗 → 关抽屉','碗被挡住',[73.3,62.5,46.7,87.5]],['两个杯子放左右两盘','双小目标精细定位',[0,43.8,60.0,43.8]],['两个摩卡壶依次上炉','顺序计数',[0,31.3,62.5,75.0]],['开微波炉 → 放杯 → 关门','容器三阶段',[0,81.3,81.3,75.0]]].map(t=>`<div style="margin:0 0 14px"><div class="nm" style="font:500 13.5px var(--sans);color:var(--ink);margin-bottom:4px">${t[0]} <span class="fine">· ${t[1]}</span></div>`+t[2].map((v,i)=>`<div class="hrow" style="grid-template-columns:minmax(0,1fr) 52px;margin:0 0 3px"><span class="tr" style="height:11px"><i style="width:${v}%;--c:var(${['--line-strong','--blue','--good','--orange'][i]})" data-tip="${['一直睁眼','存整张图','脑补画面','副驾驶'][i]}：${v}%"></i></span><span class="v" style="font-size:12px">${v.toFixed(1)}%</span></div>`).join('')+`</div>`).join('');
+
+/* ---------- RoboMME */
+const RM=[['SimpleMemVLA','原生视频 VLA',87.8,35.0],['CodecMem','运动补偿残差记忆',71.3,null],['MemE-WAM','压缩记忆 + 潜转移',69.5,null],['PonderPounce-WM','世界模型',67.4,31.2],['T²Mem','压缩记忆',56.8,null],['FrameSamp+Modulator','感知缓冲 VLA',44.5,8.1],['LingBot-VA','视频 WAM',33.5,null]];
+$('#robomme').innerHTML=RM.map(r=>`<div class="db-row"><div class="db-name">${r[0]}<small>${r[1]}</small></div><div class="db-track"><span class="db-band" style="left:33.5%;width:37.8%"></span>${r[3]!=null?`<span class="db-line" style="left:${r[3]}%;width:${r[2]-r[3]}%"></span><span class="db-dot ood" style="left:${r[3]}%" data-tip="${r[0]} 外推 ood_test：${r[3]}%（跌 ${(r[2]-r[3]).toFixed(1)} 个百分点）"></span><span class="db-val" style="left:${r[3]}%">${r[3]}</span>`:''}<span class="db-dot id" style="left:${r[2]}%" data-tip="${r[0]} 分布内 test：${r[2]}%"></span><span class="db-val" style="left:${r[2]}%">${r[2]}</span></div></div>`).join('');
+
+/* ---------- PIPE */
+const PB={
+ act:['动作 + 本体状态','闭眼时唯一的输入：上一步执行的动作和机械臂关节/夹爪读数。像副驾驶感受车的加减速和转弯。',0],
+ b:['低维进度 b_t（128 维）','不存地图、不存图像 token，只存“做到哪一步、做了几遍”这类相位信息。闭眼时按动作往前推。',0],
+ cam:['相机（只在睁眼时）','90% 闭眼时每回合只开 4–5 次，视觉编码器调用省掉约 90%。',0],
+ pred:['预测“应该看到什么”','JEPA 式：在特征空间预测睁眼会看到什么，不生成像素。预测误差就是“意外程度”。',1],
+ gate:['离散门 γ ∈ {0,1}','意外程度超过阈值才整段替换记忆；阈值随闭眼时长放宽。原型里这是一个固定比例的软混合（γ≈0.17），这正是两个反常的病因。',1],
+ ask:['主动申请睁眼','不确定度攒高时才看，而不是定时看。原型里还没有这一步。',1],
+ pol:['动作头','用进度 b_t 决定“现在该做哪一段”，用当前画面（若睁眼）做手上的精细动作，两者解耦。',0]};
+function drawPipe(){
+ const mode=pressed('#seg-pipe'),svg=$('#pipe-svg');svg.innerHTML='';
+ const O=css('--orange'),B=css('--blue'),V=css('--violet'),L=css('--line-strong'),BG=css('--bg');
+ const defs=el('defs',{});const mk=el('marker',{id:'arr',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'});mk.append(el('path',{d:'M0,0 L10,5 L0,10 z',fill:css('--muted')}));defs.append(mk);svg.append(defs);
+ const box=(k,x,y,w,h,c,label,sub)=>{const g=el('g',{tabindex:0,role:'button','data-k':k,style:'cursor:pointer'});const ours=PB[k][2]&&mode==='ours';const col=PB[k][2]?(mode==='ours'?V:L):c;
+  g.append(el('rect',{x,y,width:w,height:h,rx:8,fill:BG,stroke:col,'stroke-width':ours?2.2:1.5,'stroke-dasharray':PB[k][2]&&mode!=='ours'?'4 3':'none'}));
+  g.append(el('text',{x:x+w/2,y:y+h/2-(sub?3:-4),class:'t-strong','text-anchor':'middle'},label));if(sub)g.append(el('text',{x:x+w/2,y:y+h/2+14,class:'t-sm','text-anchor':'middle'},sub));svg.append(g)};
+ const ar=(x1,y1,x2,y2,c,dash)=>svg.append(el('path',{d:`M${x1},${y1} L${x2},${y2}`,stroke:c,'stroke-width':1.6,fill:'none','marker-end':'url(#arr)','stroke-dasharray':dash||'none'}));
+ ar(130,70,190,70,O);ar(330,70,560,70,O);ar(130,220,190,220,B);ar(330,220,380,220,B);
+ ar(260,95,260,180,mode==='ours'?V:L,'4 3');
+ ar(430,195,318,97,mode==='ours'?V:L);
+ ar(520,220,580,100,B);
+ if(mode==='ours')ar(260,40,260,10,V,'3 3');
+ box('act',10,45,120,50,O,'动作 + 本体','闭眼也有');
+ box('b',190,45,140,50,O,'进度 b_t','128 维');
+ box('cam',10,195,120,50,B,'相机','只在睁眼时');
+ box('pred',190,180,140,80,V,'预测该看到','惊奇度');
+ box('gate',380,195,140,50,V,mode==='ours'?'γ ∈ {0,1}':'软混合 γ≈0.17',mode==='ours'?'离散对表':'固定比例');
+ box('pol',560,45,150,50,O,'动作头','进度 + 当前画面');
+ if(mode==='ours'){svg.append(el('text',{x:268,y:20,class:'t-sm',fill:V},'不确定度高 → 主动申请睁眼'));}
+ svg.append(el('text',{x:385,y:150,class:'t-sm'},mode==='ours'?'γ=1 时整段替换':'每次按固定比例混入'));
+ svg.append(el('text',{x:10,y:290,class:'t-sm'},'橙 = 记忆通路（一直在跑）　蓝 = 视觉通路（只在睁眼时）　紫 = 我们改动的地方'));
+ if(mode==='ours'){svg.append(el('g',{'data-k':'ask'}))}
+}
+function pipeInfo(k){if(!PB[k])return;$('#pipe-h').textContent=PB[k][0];$('#pipe-p').textContent=PB[k][1]}
+$('#pipe-svg').addEventListener('mouseover',e=>{const g=e.target.closest('[data-k]');if(g)pipeInfo(g.dataset.k)});
+$('#pipe-svg').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)pipeInfo(g.dataset.k)});
+$('#pipe-svg').addEventListener('focusin',e=>{const g=e.target.closest('[data-k]');if(g)pipeInfo(g.dataset.k)});
+seg('#seg-pipe',m=>{drawPipe();if(m==='ours')pipeInfo('ask');else pipeInfo('gate')});drawPipe();
+
+/* ---------- FORK */
+(function(){const svg=$('#fork-svg');const O=css('--orange'),B=css('--blue'),V=css('--violet'),MU=css('--muted'),BG=css('--bg'),INK=css('--ink');
+ const node=(x,y,c,t,s)=>{svg.append(el('circle',{cx:x,cy:y,r:16,fill:BG,stroke:c,'stroke-width':2}));svg.append(el('text',{x,y:y+38,class:'t-lab','text-anchor':'middle'},t));if(s)svg.append(el('text',{x,y:y+54,class:'t-sm','text-anchor':'middle'},s))};
+ const path=(d,c,w)=>svg.append(el('path',{d,fill:'none',stroke:c,'stroke-width':w||2.5}));
+ path('M60,125 C150,125 170,60 260,60 L420,60 C500,60 520,118 590,122',O);
+ path('M60,125 C150,125 170,190 260,190 L420,190 C500,190 520,132 590,128',B);
+ path('M610,125 C690,125 700,60 800,60',O);path('M610,125 C690,125 700,190 800,190',B);
+ svg.append(el('rect',{x:575,y:20,width:50,height:210,rx:10,fill:V,'fill-opacity':.1,stroke:V,'stroke-dasharray':'4 3'}));
+ node(60,125,INK,'同一初始状态');
+ node(300,60,O,'碗放进中层抽屉','很久以前');node(300,190,B,'碗放进底层抽屉','很久以前');
+ node(470,60,O,'关门');node(470,190,B,'关门');
+ svg.append(el('circle',{cx:600,cy:125,r:18,fill:V}));
+ svg.append(el('text',{x:600,y:16,class:'t-strong','text-anchor':'middle',fill:V},'当前画面完全相同'));
+ svg.append(el('text',{x:600,y:248,class:'t-sm','text-anchor':'middle'},'像素差 = 0'));
+ node(840,60,O,'拉中层抽屉','未来 / 动作');node(840,190,B,'拉底层抽屉','未来 / 动作');
+ svg.append(el('text',{x:720,y:128,class:'t-sm','text-anchor':'middle'},'差异只能'));svg.append(el('text',{x:720,y:143,class:'t-sm','text-anchor':'middle'},'来自过去'));})();
+
+/* horizon & leak */
+const hb=(rows,max)=>rows.map(r=>`<div class="hrow"><span class="nm">${r[0]}${r[3]?`<small>${r[3]}</small>`:''}</span><span class="tr"><i style="width:${Math.max(.6,r[1]/max*100)}%;--c:var(${r[2]})"></i></span><span class="v">${r[4]||r[1]}</span></div>`).join('');
+$('#horizon').innerHTML='<p class="fine" style="margin:0 0 8px">受控环境 · 静止抽屉地标可读性</p>'+hb([['L = 1',.023,'--line-strong'],['L = 3',.034,'--line-strong'],['L = 6',.019,'--line-strong'],['L = 10',.411,'--violet','范围 0.19–0.41','≤0.411']],1)+'<p class="fine" style="margin:14px 0 8px">真实 MuJoCo + DINOv3 · 遮挡记忆 R²</p>'+hb([['L = 4',.646,'--blue'],['L = 12',.828,'--blue'],['L = 24',.862,'--violet']],1);
+$('#leak').innerHTML='<p class="fine" style="margin:0 0 8px">背景干扰泄漏（越低越好）</p>'+hb([['离线无分叉',.693,'--bad'],['真分叉',.007,'--good']],.75)+'<p class="fine" style="margin:14px 0 8px">零样本换视角伸手（越高越好，0 为中线）</p>'+hb([['原始 DINOv3',.755,'--bad','负值','−0.755'],['我们的表征',.252,'--good','','+0.252']],1)+'<p class="fine" style="margin:14px 0 8px">跨视角对齐</p>'+hb([['单个正交旋转',.564,'--violet'],['任意线性映射',.562,'--line-strong']],1);
+
+/* ---------- position grid */
+const P=[['脑补未来画面','逐帧生成',[['Fast-WAM',1],['LingBot-VA',2]],[['Imagination Needs the Right History（分析：一帧时优势消失）',22]]],
+ ['显式 3D / 4D 地图','体素、点图、KV',[['StateWAM',26],['LingBot-Map 2.0',28],['π⁴',29],['UniFlowWAM',31]],[]],
+ ['滑窗 + 压缩状态','Gist、DeltaNet、残差',[['MemoryWAM',15],['SANA-Robot',16],['CodecMem',17],['MemE-WAM',18],['RoboRAM',19],['EM-WAM',21]],[]],
+ ['无地图低维相位','进度、计数',[['PAST-WM（JEPA 持久状态）',20]],[['副驾驶原型 · 方向一',0]]]];
+$('#pgrid').innerHTML='<div class="ph pr">记忆形式 ↓</div><div class="ph">训练时一直睁眼</div><div class="ph">训练时间歇闭眼</div>'+P.map(r=>`<div class="pr">${r[0]}<small>${r[1]}</small></div>`+[r[2],r[3]].map((cell,ci)=>`<div class="${ci===1&&r[0].startsWith('无地图')?'ours':''}">${cell.length?cell.map(c=>c[1]?`<a class="pchip" href="#ref-${c[1]}">${esc(c[0])}</a>`:`<span class="pchip me">${esc(c[0])}</span>`).join(''):'<span class="empty">空</span>'}</div>`).join('')).join('');
+
+/* ---------- LIT weeks */
+const WK={all:[99,106,95,89,79,187,210,244,128],wam:[23,24,26,20,14,45,74,76,45],mem:[10,12,11,11,8,36,36,37,17],geo:[23,29,22,30,12,45,61,58,26]};
+const WC={all:'--blue',wam:'--blue',mem:'--orange',geo:'--violet'};
+const WL=['10/12','10/19','10/26','11/2','11/9','11/16','11/23','11/30','12/7'];
+const CITED=[['OneWM'],['Nuisance Orthogonality','S²','UniFlowWAM'],['JAM','PRH-JEPA'],[],['ResWAM','Same-State Pairs'],['SANA-Robot','Tripwire','Fork-JEPA','Counterfactual WM'],['RoboRAM','EM-WAM','Imagination Needs the Right History','M-WAM','OPIE','FoveaWAM'],['FAR','CodecMem','MemE-WAM','PAST-WM','ViCoL','Platonic Reasoning','StateWAM'],['VR4WAM','RAS-WAM','Hy-Embodied-Apexio','LAM']];
+let wsel=7;
+function drawWeeks(){const t=pressed('#seg-topic'),d=WK[t],mx=250;
+ $('#weeks').innerHTML=d.map((v,i)=>`<div class="wk ${i===wsel?'on':''}" data-i="${i}" role="button" tabindex="0" aria-label="${WL[i]} 当周 ${v} 篇"><div class="b" style="height:${v/mx*100}%;--c:var(${WC[t]})"><em>${v}</em></div></div>`).join('');
+ const c=CITED[wsel];$('#wnote').innerHTML=`<b>${WL[wsel]} 当周</b>：检索池 ${WK.all[wsel]} 篇，其中 WAM ${WK.wam[wsel]}、记忆 ${WK.mem[wsel]}、3D/4D ${WK.geo[wsel]}。本页引用 ${c.length} 篇${c.length?'：'+c.map(esc).join('、'):'。'}`;}
+$('#wlabels').innerHTML=WL.map(x=>`<span>${x}</span>`).join('');
+$('#wdots').innerHTML=CITED.map(c=>`<span>${c.map(()=>'<i></i>').join('')}</span>`).join('');
+$('#weeks').addEventListener('click',e=>{const w=e.target.closest('.wk');if(w){wsel=+w.dataset.i;drawWeeks()}});
+$('#weeks').addEventListener('keydown',e=>{const w=e.target.closest('.wk');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();wsel=+w.dataset.i;drawWeeks();$('#weeks').querySelector(`[data-i="${wsel}"]`).focus()}});
+seg('#seg-topic',drawWeeks);drawWeeks();
+$('#topics').innerHTML=hb([['VLA',352,'--line-strong'],['效率 / 加速',352,'--line-strong'],['WAM',347,'--blue'],['3D / 4D 几何',306,'--violet'],['JEPA / 潜空间预测',279,'--good'],['长程记忆',178,'--orange'],['表征对齐 / SSL',152,'--violet'],['视频生成',127,'--blue'],['理论 / 可辨识',126,'--line-strong'],['驾驶',76,'--line-strong'],['导航',65,'--line-strong']],352);
+$('#cats').innerHTML=[['cs.RO',658,'--blue'],['cs.CV',359,'--violet'],['cs.LG',104,'--orange'],['cs.AI',77,'--good'],['其他',39,'--line-strong']].map(c=>`<i style="width:${c[1]/1237*100}%;background:var(${c[2]})" data-tip="${c[0]}：${c[1]} 篇（${(c[1]/12.37).toFixed(1)}%）">${c[1]>100?c[0]:''}</i>`).join('');
+$('#lib').innerHTML='<p class="fine" style="margin:0 0 8px">本地精读 PDF（三个分区）</p>'+hb([['WAM 核心',10,'--blue','01_wam'],['RoboDojo 榜单',5,'--blue','01_wam'],['ICL / 导航',3,'--blue','01_wam'],['JEPA 世界模型',6,'--good','02_world_models'],['视频生成 WM',4,'--good','02_world_models'],['表征核心（REPA 等）',8,'--violet','03_representation'],['视频与 WAM 表征',9,'--violet','03_representation'],['3D / 4D 几何',7,'--violet','03_representation']],10);
+$('#refgroups').innerHTML='<p class="fine" style="margin:0 0 8px">本页 47 条引用按主题</p>'+hb([['WAM 核心与表征',14,'--blue'],['长程记忆与持久状态',12,'--orange'],['3D / 4D 几何运动',7,'--violet'],['分叉与可辨识性',8,'--good'],['跨领域与效率',6,'--line-strong']],14);
+}
+</script>
+</body>
+</html>
