@@ -152,8 +152,17 @@ code{font:500 13px/1.4 var(--mono);background:var(--surface);padding:2px 6px;bor
 .fbox small{display:block;font:500 11.5px/1 var(--mono);color:var(--muted);margin-top:8px}
 .layer-foot{margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--surface);font:500 13.5px/1.55 var(--sans);color:var(--ink)}
 
-/* Journey & Failures */
-.fail-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+/* Journey, 4-Stage Roadmap & Failures */
+.roadmap4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stage-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c,var(--ink));border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.stage-card .sk{font:700 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--c,var(--muted))}
+.stage-card h4{font:700 16px/1.3 var(--serif);color:var(--ink)}
+.stage-card p{font:400 13px/1.6 var(--sans);color:var(--text);margin:0}
+.stage-card .sout{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font:600 12px/1.45 var(--sans);color:var(--ink)}
+.gloss-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.gloss{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:400 12.5px/1.55 var(--sans);color:var(--text)}
+.gloss b{display:block;font:600 13px/1.35 var(--sans);color:var(--ink);margin-bottom:2px}
+.fail-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
 .fail-card{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--bad);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
 .fail-card .fk{font:600 11px/1 var(--mono);color:var(--bad);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;display:block}
 .fail-card h4{font:600 15.5px/1.35 var(--sans);margin-bottom:6px}
@@ -300,7 +309,8 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:28px 0 42px;font
 footer .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 
 @media(max-width:960px){
-  .proof-grid,.split2,.fgrid2,.fgrid3,.fail-strip,.core3,.arch-strip,.fork-strip{grid-template-columns:minmax(0,1fr)}
+  .proof-grid,.split2,.fgrid2,.fgrid3,.fail-strip,.core3,.arch-strip,.fork-strip,.gloss-strip{grid-template-columns:minmax(0,1fr)}
+  .roadmap4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .layer{grid-template-columns:minmax(0,1fr);gap:10px}
   .journey-box{grid-template-columns:minmax(0,1fr)}
   .j-nav{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;max-height:none}
@@ -310,6 +320,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
 }
 @media(max-width:600px){
   .stage-dark{padding:18px;border-radius:14px}
+  .roadmap4{grid-template-columns:minmax(0,1fr)}
   .tiles5{grid-template-columns:repeat(3,minmax(0,1fr))}
   .metrics3{grid-template-columns:minmax(0,1fr)}
   .db-row{grid-template-columns:minmax(0,1fr)}.db-axis{margin-left:0}
@@ -477,7 +488,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
         <div class="fgrid2">
           <a class="fbox" href="#d1" style="--c:var(--orange)">
             <b data-i18n="fw.r1t">方向一：记忆的形式（机制 · 闭眼）</b>
-            <p data-i18n="fw.r1p">128 维无地图进度盲推 + 惊奇度驱动的 0/1 离散对表；正推进 RoboMME 遮挡与交换记忆。</p>
+            <p data-i18n="fw.r1p">128 维路径积分记忆 + 按惊奇度切换；正推进 RoboMME 遮挡与交换记忆。</p>
             <small data-i18n="fw.r1s">已验证 72.5% · 正在打 RoboMME</small>
           </a>
           <a class="fbox" href="#d2" style="--c:var(--violet)">
@@ -502,6 +513,12 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
     <p class="sec-sub" data-i18n="jr.sub">先查新、再用最便宜的判决性实验定生死；正是三次失败与反常，把我们推到了真正站得住的机制上。</p>
   </div>
 
+  <!-- 4-Stage Causal Exploration Roadmap -->
+  <div class="roadmap4" id="roadmap4"></div>
+
+  <!-- Key Terminology First-Mention Glossary -->
+  <div class="gloss-strip" id="gloss-strip"></div>
+
   <!-- Explicit Failure Strip -->
   <div class="fail-strip" id="fail-strip"></div>
 
@@ -519,7 +536,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
         <div>
           <div class="eyebrow"><span class="pill blue">FINDING 01 · WAM</span></div>
           <h3 data-i18n="f1.h">预测准 ≠ 控制好：训练力气有一半花在画准静止背景上</h3>
-          <p class="finding-lead" data-i18n="f1.p">2,866 次精确影子推演对比：像素空间里物体占 60.7% 误差，但进入训练实际使用的 VAE 隐空间后，52.7% 的误差转移到静止背景。</p>
+          <p class="finding-lead" data-i18n="f1.p">2,866 次想象与真值比对：像素空间里物体占 60.7% 误差，但进入训练实际使用的 VAE 隐空间后，52.7% 的误差转移到静止背景。</p>
         </div>
       </div>
       <div class="split2">
@@ -575,8 +592,8 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
       <div class="finding-top">
         <div>
           <div class="eyebrow"><span class="pill orange">FINDING 03 · MEMORY</span></div>
-          <h3 data-i18n="f3.h">一直睁眼学不会记事；软门控坍缩（γ≈0.17）卡死两头</h3>
-          <p class="finding-lead" data-i18n="f3.p">libero_10 五个多阶段任务、1,360 个闭环回合：90% 闭眼时常规策略 0/80，128 维闭眼副驾驶 72.5%。但副驾驶全程睁眼反而最差（59.5%）、睡醒跳步仅 45.0%——原因指向软门控退化为固定平滑平均 γ≈0.17。</p>
+          <h3 data-i18n="f3.h">一直睁眼学不会记事；固定比例更新（γ≈0.17）卡死两头</h3>
+          <p class="finding-lead" data-i18n="f3.p">libero_10 五个多阶段任务、1,360 个闭环回合：90% 闭眼时常规策略 0/80，128 维闭眼副驾驶 72.5%。但副驾驶全程睁眼反而最差（59.5%）、睡醒跳步仅 45.0%——原因指向记忆更新退化为每次只吸收约 17% 新信息的固定平滑平均（γ≈0.17）。</p>
         </div>
       </div>
       <div class="split2">
@@ -597,7 +614,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
   <div class="sec-head">
     <div>
       <div class="eyebrow"><span>03</span><span class="pill orange" data-i18n="d1.pill">DIRECTION 01 · MEMORY FORM</span></div>
-      <h2 data-i18n="d1.title">方向一：无地图低维盲推 + 惊奇度驱动的 0/1 离散对表</h2>
+      <h2 data-i18n="d1.title">方向一：128 维路径积分记忆 + 按惊奇度切换</h2>
     </div>
     <p class="sec-sub" data-i18n="d1.sub">去掉固定平滑平均 γ≈0.17：没意外就一字不改，意外超阈值就整段切换，兼顾抗冲刷与跳步瞬切。</p>
   </div>
@@ -613,7 +630,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
     <div class="arch-step" style="--c:var(--blue)">
       <span class="n">STEP 02 · SURPRISE CHECK</span>
       <h4 data-i18n="d1.s2h">睁眼一瞥做特征空间对表</h4>
-      <p data-i18n="d1.s2p">不生成像素，直接在特征空间比较“看到什么”与“预期看到什么”，偏差即惊奇度。</p>
+      <p data-i18n="d1.s2p">不生成像素，直接在特征空间比较实际观测与记忆预期，两者的预测误差即为惊奇度。</p>
     </div>
     <div class="arch-step" style="--c:var(--violet)">
       <span class="n">STEP 03 · HARD RESET (0/1)</span>
@@ -624,7 +641,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
 
   <div class="status-banner" style="--c:var(--orange)">
     <span class="k" data-i18n="d1.stk">LATEST PROGRESS · 最新进展（正在跑）</span>
-    <p data-i18n="d1.stp">已完成 <code>libero_10</code> 1,360 回合原型验证（90% 闭眼 72.5%，视觉计算 −89.7%）。当前正在 <b>RoboMME 遮挡与交换记忆</b>（<code>VideoUnmask</code> / <code>VideoUnmaskSwap</code>）上预注册验证：将“只在有运动残差处写记忆”的离散门同时插入 <b>KV 记忆（MemoryWAM 路线）</b> 与 <b>Gated DeltaNet（SANA-Robot 路线）</b>，并同步推进与方向二 ACT-REPA 教师的合体实验。</p>
+    <p data-i18n="d1.stp">已完成 <code>libero_10</code> 1,360 回合原型验证（90% 闭眼 72.5%，视觉计算 −89.7%）。当前正在 <b>RoboMME 遮挡与交换记忆</b>（<code>VideoUnmask</code> / <code>VideoUnmaskSwap</code>）上预注册验证：把“只在画面真正变化时写入记忆”的 0/1 切换机制同时插入 <b>KV 记忆（MemoryWAM 路线）</b> 与 <b>Gated DeltaNet（SANA-Robot 路线）</b>，并同步推进与方向二 ACT-REPA 教师的合体实验。</p>
   </div>
 
   <div class="core3-head">
@@ -681,7 +698,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
 
   <div class="status-banner" style="--c:var(--violet)">
     <span class="k" data-i18n="d2.stk">LATEST PROGRESS · 最新进展（6,178 回合已定型）</span>
-    <p data-i18n="d2.stp">ACT-REPA 在两类策略家族（Transformer + Flow-Matching DiT）与纯视觉排雷（去掉 91% 盲本体干扰）上均拿到 World B 第一；零锚点“动作罗盘”已实现跨相机 R² 0.636（vs DINOv3 0.089 / 被动 JEPA −0.179）。当前正在跑：Fast-WAM 6B 在 World B 的大模型对照、ACT-REPA × 闭眼副驾驶合体，以及从“分叉动作”推广到“分叉过去”。</p>
+    <p data-i18n="d2.stp">ACT-REPA 在两类策略家族（Transformer + Flow-Matching DiT）与纯视觉排雷（去掉 91% 盲本体干扰）上均拿到 World B 第一；不给任何配对图，仅靠动作引起的特征变化就能算出两台相机之间的旋转（R² 0.636，vs DINOv3 0.089 / 被动 JEPA −0.179）。当前正在跑：Fast-WAM 6B 在 World B 的大模型对照、ACT-REPA × 路径积分记忆合体，以及从“反事实动作分叉”推广到“反事实历史分叉”。</p>
   </div>
 
   <div class="core3-head">
@@ -772,39 +789,39 @@ zh: {
   'p2.p':'两台相机独立训练、0 帧配对，学出的表征只差一个正交旋转（R² 0.80 vs 被动 JEPA 0.14）；去掉本体纯视觉仍 21.2% vs ≤2%。',
   'kpi.1':'真实闭环仿真回合','kpi.2':'12 次探索，3 次主动止损','kpi.3':'ACT-REPA 推理额外开销','kpi.4':'闭眼副驾驶视觉计算量','kpi.5':'近两月前沿论文检索',
   'ins.k':'核心 INSIGHT',
-  'ins.p':'被动观看学到的是“相机”，只有看“仅动作不同”或“仅过去不同”的两条反事实分支相减，学到的才是“世界”。所有诊断与两个方向收束到同一机制：制造“不记就做不对、不剥离外观就对不上”的反事实压力。',
-  'fw.eyebrow':'OVERALL ARCHITECTURE','fw.title':'整体框架：一个总问题，一层诊断，两条收敛路线','fw.sub':'所有实验围绕同一核心问题逐层剥离，最终收束为机制与信号互补的两个方向。',
+  'ins.p':'被动观看学到的是“相机”，只有看“仅动作不同”或“仅过去不同”的两条反事实分支相减，学到的才是“世界”。因此，我们的诊断与两个研究方向收束到同一原则：制造“不记就做不对、不剥离外观就对不上”的反事实压力。',
+  'fw.eyebrow':'OVERALL ARCHITECTURE','fw.title':'整体框架：一个总问题，一层诊断，两条收敛路线','fw.sub':'我们围绕同一个第一性问题逐层推进，先用因果实验排除错误假说，再收束为机制与信号互补的两个方向。',
   'fw.l1t':'核心总问题','fw.l1q':'WAM 里真正对动作起作用的表征是什么？为什么它们不会从被动观看里自然长出来？',
   'fw.l2t':'三项实证诊断',
   'fw.d1t':'① 预测准 ≠ 控制好','fw.d1p':'VAE 隐空间 52.7% 误差落在静止背景，想象质量无法预警失败（AUC 0.44–0.61）。',
   'fw.d2t':'② 干扰伤不伤，看方向','fw.d2p':'落进前 12 维主方向才致命（23.5% vs 尾段 66.0%），“没见过”假说被因果否证。',
-  'fw.d3t':'③ 一直睁眼学不会记事','fw.d3p':'90% 闭眼：常规策略 0%，128 维副驾驶 72.5%；软门控坍缩至 γ≈0.17。',
+  'fw.d3t':'③ 一直睁眼学不会记事','fw.d3p':'90% 闭眼：常规策略 0%，128 维副驾驶 72.5%；固定比例更新（γ≈0.17）卡死两头。',
   'fw.l2f':'<b>诊断结论：</b>示教里 &gt;95% 的步只看当前帧就够，被动训练天然抄近路；必须用<b>闭眼</b>或<b>分叉相减</b>逼出真正对动作有用的物理与记忆。',
   'fw.l3t':'两个收敛方向',
-  'fw.r1t':'方向一：记忆的形式（机制 · 闭眼）','fw.r1p':'128 维无地图进度盲推 + 惊奇度驱动的 0/1 离散对表；正推进 RoboMME 遮挡与交换记忆。','fw.r1s':'已验证 72.5% · 正打 RoboMME',
-  'fw.r2t':'方向二：训练信号来自分叉（判据 · 反事实）','fw.r2p':'同状态分叉相减当冻结教师（ACT-REPA），零开销插入两类策略均涨点；正推广至“分叉过去”。','fw.r2s':'已验证 86.0% · 正与方向一合体',
-  'fw.l3f':'<b>合流目标：</b>方向二提供反事实训练信号，方向一提供离散记忆机制，合体攻克 <b>RoboMME 长程外推墙</b>。',
+  'fw.r1t':'方向一：记忆的形式（机制 · 闭眼）','fw.r1p':'128 维路径积分记忆 + 按惊奇度切换；正推进 RoboMME 遮挡与交换记忆。','fw.r1s':'已验证 72.5% · 正打 RoboMME',
+  'fw.r2t':'方向二：反事实训练信号（判据 · 分叉）','fw.r2p':'反事实分叉相减作为冻结教师（ACT-REPA），零开销插入两类策略均涨点；正推广至反事实历史分叉。','fw.r2s':'已验证 86.0% · 正与方向一合体',
+  'fw.l3f':'<b>合流目标：</b>方向二提供反事实训练信号，方向一提供按惊奇度切换的记忆机制，合体攻克 <b>RoboMME 长程外推墙</b>。',
   'jr.eyebrow':'EXPLORATION · FAILURES · FINDINGS','jr.title':'探索过程：十二次试探、三次果断放弃与三个核心发现','jr.sub':'先查新、再用最便宜的判决性实验定生死；正是三次失败与反常，把我们推向真正站得住的机制。',
-  'f1.h':'预测准 ≠ 控制好：训练力气有一半花在画准静止背景上','f1.p':'2,866 次精确影子推演对比：像素空间物体占 60.7% 误差，但进入训练使用的 VAE 隐空间后，52.7% 误差落到静止背景。',
+  'f1.h':'预测准 ≠ 控制好：训练力气有一半花在画准静止背景上','f1.p':'2,866 次想象与真值比对：像素空间物体占 60.7% 误差，但进入训练使用的 VAE 隐空间后，52.7% 误差落到静止背景。',
   'f1.c1':'真实区域分割：红=任务物体（13.5% 面积），绿/蓝=臂与爪，深灰=静止背景（67.8%）。','f1.c2':'73% 的失败是早早停住徘徊而非做错；此时 77–89% 的规划仍在“想象运动”。',
   'f1.m1':'VAE 隐空间误差落在静止背景','f1.m2':'任务物体 32 步运动解释率（最低）','f1.m3':'想象误差预警失败的 AUC（近乎随机）',
   'f2.h':'干扰伤不伤，看落在哪个谱方向，不看是不是“没见过”','f2.p':'在冻结 DINOv3（25,088 维）上固定扰动范数、分别注入主/中/尾三段方向（预注册 2,000 回合）：仅 12 维的主段承载 50% 方差，受扰即崩。',
   'f2.slider':'扰动幅度 s','f2.ehead':'真实视觉干扰在 DINOv3 三段谱上的能量占比','f2.enote':'DINOv3 将 94%–98% 的背景、光照、相机干扰挡在 12 维主段之外；过拟合训练（2.5k→20k 步）会使尾段脆弱度放大 3–10×。',
-  'f3.h':'一直睁眼学不会记事；软门控坍缩（γ≈0.17）卡死两头','f3.p':'libero_10 五个多阶段任务、1,360 闭环回合：90% 闭眼时常规策略 0/80，128 维副驾驶 72.5%；但全程睁眼反而最差（59.5%）、跳步仅 45.0%，病因指向软门控退化为固定平滑平均 γ≈0.17。',
+  'f3.h':'一直睁眼学不会记事；固定比例更新（γ≈0.17）卡死两头','f3.p':'libero_10 五个多阶段任务、1,360 闭环回合：90% 闭眼时常规策略 0/80，128 维副驾驶 72.5%；但全程睁眼反而最差（59.5%）、跳步仅 45.0%，病因指向更新退化为固定吸收 17% 新信息的平滑平均（γ≈0.17）。',
   'f3.thead':'80% 闭眼分任务胜负（副驾驶 vs 脑补 / 存图）',
-  'd1.pill':'DIRECTION 01 · 记忆的形式','d1.title':'方向一：无地图低维盲推 + 惊奇度驱动的 0/1 离散对表','d1.sub':'去掉固定平滑平均 γ≈0.17：没意外就一字不改，意外超阈值就整段切换，兼顾抗冲刷与跳步瞬切。',
-  'd1.s1h':'闭眼靠动作推 128 维进度','d1.s1p':'不建 3D 地图、不存全图 token，闭眼期间只用动作与本体读数推进阶段向量。',
-  'd1.s2h':'睁眼一瞥做特征空间对表','d1.s2p':'不生成像素，直接在特征空间比较“看到什么”与“预期看到什么”，偏差即惊奇度。',
-  'd1.s3h':'离散硬重置 + 主动申请睁眼','d1.s3p':'γ 只取 0 或 1，消除“幽灵阶段”；不确定度攒高时才主动看图。',
+  'd1.pill':'DIRECTION 01 · 记忆的形式','d1.title':'方向一：128 维路径积分记忆 + 按惊奇度切换','d1.sub':'取代固定平滑更新 γ≈0.17：惊奇度低时保持记忆不动，超阈值时整段重置，兼顾抗冲刷与跳步瞬切。',
+  'd1.s1h':'128 维路径积分更新','d1.s1p':'不建 3D 地图、不存图像 token，闭眼期间仅凭上一步动作与关节本体状态推进进度向量。',
+  'd1.s2h':'特征空间惊奇度评估','d1.s2p':'不生成像素，直接在特征空间比较实际观测与记忆预期，两者的预测误差即为惊奇度。',
+  'd1.s3h':'按惊奇度切换与主动观测','d1.s3p':'更新系数 γ 只取 0 或 1，消除新旧混叠的“幽灵阶段”；不确定度累积到阈值时才主动请求观测。',
   'd1.stk':'LATEST PROGRESS · 最新进展（正在跑）',
-  'd1.stp':'已完成 <code>libero_10</code> 1,360 回合原型验证（90% 闭眼 72.5%，视觉计算 −89.7%）。当前正在 <b>RoboMME 遮挡与交换记忆</b>（<code>VideoUnmask</code> / <code>VideoUnmaskSwap</code>）上预注册验证：将“只在有运动残差处写记忆”的离散门同时插入 <b>KV 记忆（MemoryWAM）</b> 与 <b>Gated DeltaNet（SANA-Robot）</b>，并同步推进与方向二 ACT-REPA 教师的合体实验。',
+  'd1.stp':'已完成 <code>libero_10</code> 1,360 回合原型验证（90% 闭眼 72.5%，视觉计算 −89.7%）。当前正在 <b>RoboMME 遮挡与交换记忆</b>（<code>VideoUnmask</code> / <code>VideoUnmaskSwap</code>）上预注册验证：把“只在画面真正变化时写入记忆”的 0/1 切换机制同时插入 <b>KV 记忆（MemoryWAM）</b> 与 <b>Gated DeltaNet（SANA-Robot）</b>，并同步推进与方向二 ACT-REPA 教师的合体实验。',
   'd1.c3h':'方向一 · 三篇核心参考文献','d1.c3s':'问题证据 · 最近对手 · 架构基座',
-  'd2.pill':'DIRECTION 02 · 反事实训练信号','d2.title':'方向二：分叉相减当教师（ACT-REPA）与反事实记忆信号','d2.sub':'从同一仿真状态分出两条分支相减，剔除背景与相机外观，只把“动作/过去造成的物理差异”留给策略。',
+  'd2.pill':'DIRECTION 02 · 反事实训练信号','d2.title':'方向二：反事实分叉教师（ACT-REPA）与长程记忆判据','d2.sub':'从同一物理状态分出两条反事实分支相减，抵消相机与背景，只把动作或过去引起的真实物理变化留给策略。',
   'd2.fk1':'共享历史（8 帧）：完全相同的初始状态与背景','d2.fk2':'分支 A（L = 4 / 12 / 24）：仅执行动作不同','d2.fk3':'分支 B（L = 4 / 12 / 24）：相减后只剩动作物理后果',
   'd2.b1h':'World B 零示教闭环成功率（10 任务 × 100 回合）','d2.b2h':'三元不可拆分消融：跨相机单旋转对齐 R²',
   'd2.th':'零开销插件：同一冻结教师插入两类主流策略家族（World A 干净 / World B 零示教）',
   'd2.stk':'LATEST PROGRESS · 最新进展（6,178 回合已定型）',
-  'd2.stp':'ACT-REPA 在两类策略（Transformer + Flow-Matching DiT）与纯视觉排雷（去掉 91% 盲本体）上均居 World B 第一；零锚点“动作罗盘”实现跨相机 R² 0.636（vs DINOv3 0.089 / 被动 JEPA −0.179）。正在跑：Fast-WAM 6B 的 World B 对照、ACT-REPA × 闭眼副驾驶合体，以及向“分叉过去”推广。',
+  'd2.stp':'ACT-REPA 在两类策略（Transformer + Flow-Matching DiT）与纯视觉排雷（去掉 91% 盲本体）上均居 World B 第一；不给任何配对图，仅靠动作引起的特征变化就能算出两台相机之间的旋转（R² 0.636，vs DINOv3 0.089 / 被动 JEPA −0.179）。正在跑：Fast-WAM 6B 的 World B 对照、ACT-REPA × 路径积分记忆合体，以及向反事实历史分叉推广。',
   'd2.c3h':'方向二 · 三篇核心参考文献','d2.c3s':'分叉辨识 · 反事实理论基石 · 零开销对齐范式',
   'ev.eyebrow':'BENCHMARKS · BASELINES · REFERENCES','ev.title':'评测数据集、基线矩阵与文献定位','ev.sub':'所有闭环对比均采用同初始状态、同随机种子的配对协议；明确区分分布内能力与长程外推墙。',
   'ev.rmh':'主战场：RoboMME 公开榜的“能力墙”与“外推墙”（蓝=分布内 test，红=外推 ood_test）',
@@ -830,8 +847,8 @@ en: {
   'p2.p':'Two cameras trained independently with 0 paired frames align up to a single orthogonal rotation (R² 0.80 vs passive JEPA 0.14); vision-only still 21.2% vs ≤2%.',
   'kpi.1':'Closed-Loop Rollouts','kpi.2':'12 Probes, 3 Cleanly Cut','kpi.3':'ACT-REPA Inference Overhead','kpi.4':'Copilot Vision Compute','kpi.5':'Recent Papers Surveyed',
   'ins.k':'CORE INSIGHT',
-  'ins.p':'Passive observation learns the camera; subtracting two counterfactual branches that differ only in action or only in past learns the world. Every diagnostic and both directions converge on creating counterfactual pressure where shortcuts fail.',
-  'fw.eyebrow':'OVERALL ARCHITECTURE','fw.title':'Overall Framework: One Question, One Diagnostic Layer, Two Converging Directions','fw.sub':'Not ad-hoc ablations—each experiment systematically peels back a layer until mechanism and signal lock together.',
+  'ins.p':'Passive viewing learns the camera. In contrast, subtracting two counterfactual branches that differ only in action or only in past learns the world. Therefore, our diagnostics and both directions converge on one principle: create counterfactual pressure where visual shortcuts fail.',
+  'fw.eyebrow':'OVERALL ARCHITECTURE','fw.title':'Overall Framework: One Core Question, One Diagnostic Layer, Two Converging Directions','fw.sub':'We systematically rule out false hypotheses with causal probes before locking memory mechanism and training signal together.',
   'fw.l1t':'Core Question','fw.l1q':'What representations actually govern action in WAMs, and why do they fail to emerge from passive viewing?',
   'fw.l2t':'Diagnostic Layer',
   'fw.d1t':'① Prediction ≠ Control','fw.d1p':'52.7% of VAE latent error falls on static background; imagination error fails to predict failure (AUC 0.44–0.61).',
@@ -850,19 +867,19 @@ en: {
   'f2.slider':'Perturbation norm s','f2.ehead':'Real Distractor Energy Distribution Across DINOv3 Spectrum','f2.enote':'DINOv3 blocks 94%–98% of background, lighting, and camera shifts from the 12-d head; over-training (2.5k→20k steps) amplifies tail fragility by 3–10×.',
   'f3.h':'Always-Open Never Remembers; Soft Gate Collapse (γ≈0.17) Fails Both Ends','f3.p':'1,360 closed-loop rollouts on 5 multi-stage libero_10 tasks: at 90% blindfold, always-open drops to 0/80 while 128-d Copilot hits 72.5%. Yet Copilot is worst when always open (59.5%) and weak on wake-up jumps (45.0%) due to soft-gate collapse to γ≈0.17.',
   'f3.thead':'Per-Task Success at 80% Blindfold (Copilot vs World Model / Full Feature)',
-  'd1.pill':'DIRECTION 01 · MEMORY FORM','d1.title':'Direction 1: Map-Free 128-d Rollout + Surprise-Driven 0/1 Discrete Reset','d1.sub':'Eliminates fixed smoothing γ≈0.17: untouched when unsurprised, hard-snapped when surprised—preserving long memory while recovering instantly from jumps.',
-  'd1.s1h':'128-d Blind Dead-Reckoning','d1.s1p':'No 3D map, no full-frame tokens—advances phase state purely from previous action and proprioception.',
-  'd1.s2h':'Feature-Space Glimpse Check','d1.s2p':'No pixel generation; compares observed vs expected features directly to score surprise.',
-  'd1.s3h':'0/1 Hard Reset + Active Glimpse','d1.s3p':'Binary γ eliminates ghost-phase blending; requests a camera frame only when uncertainty grows.',
+  'd1.pill':'DIRECTION 01 · MEMORY FORM','d1.title':'Direction 1: 128-d Path Integration + Reset on Surprise','d1.sub':'Replaces fixed smoothing (γ≈0.17) with a binary surprise rule: keep memory untouched when unsurprised, and reset cleanly when prediction error exceeds threshold.',
+  'd1.s1h':'128-d Path Integration','d1.s1p':'No 3D map and no stored frames—advances a compact phase state purely from actions and proprioception.',
+  'd1.s2h':'Feature-Space Surprise Score','d1.s2p':'No pixel generation; compares observed features against memory expectation directly to measure surprise.',
+  'd1.s3h':'Reset on Surprise & Active Glimpse','d1.s3p':'Binary γ eliminates blended ghost phases; requests a camera frame only when uncertainty exceeds threshold.',
   'd1.stk':'LATEST PROGRESS · ACTIVE EXPERIMENTS',
-  'd1.stp':'Prototype verified on <code>libero_10</code> (1,360 eps; 72.5% at 90% blindfold, −89.7% vision compute). Currently running pre-registered <b>RoboMME occlusion &amp; swap</b> (<code>VideoUnmask</code> / <code>VideoUnmaskSwap</code>): plugging motion-residual discrete writes into both <b>KV Memory (MemoryWAM)</b> and <b>Gated DeltaNet (SANA-Robot)</b>, plus fusing ACT-REPA teacher into Copilot.',
+  'd1.stp':'Prototype verified on <code>libero_10</code> (1,360 eps; 72.5% at 90% blindfold, −89.7% vision compute). Currently running pre-registered <b>RoboMME occlusion &amp; swap</b> (<code>VideoUnmask</code> / <code>VideoUnmaskSwap</code>): plugging our 0/1 write-on-change rule into both <b>KV Memory (MemoryWAM)</b> and <b>Gated DeltaNet (SANA-Robot)</b>, plus fusing ACT-REPA teacher into Path-Integration Copilot.',
   'd1.c3h':'Direction 1 · Three Core Reference Papers','d1.c3s':'Problem Evidence · Closest Competitor · Architecture Backbone',
-  'd2.pill':'DIRECTION 02 · COUNTERFACTUAL SIGNAL','d2.title':'Direction 2: Fork-Difference Teacher (ACT-REPA) & Counterfactual Memory Signal','d2.sub':'Subtracting two branches forked from the identical state cancels camera and background, leaving only action/past-induced physics.',
+  'd2.pill':'DIRECTION 02 · COUNTERFACTUAL SIGNAL','d2.title':'Direction 2: Counterfactual Branching Teacher (ACT-REPA) & Memory Signal','d2.sub':'Branching two counterfactual rollouts from the identical state and subtracting cancels camera and background, isolating physical effect.',
   'd2.fk1':'Shared History (8 frames): identical initial state &amp; scene','d2.fk2':'Branch A (L = 4 / 12 / 24): action a executed','d2.fk3':'Branch B (L = 4 / 12 / 24): difference isolates pure action effect',
   'd2.b1h':'World B Zero-Shot Closed-Loop Success (10 tasks × 100 eps)','d2.b2h':'Irreducible 3-Part Ablation: Cross-Camera Rotation R²',
   'd2.th':'Zero-Overhead Plugin: Same Frozen Teacher Across Two Policy Families (World A Clean / World B Zero-Shot)',
   'd2.stk':'LATEST PROGRESS · 6,178 CLOSED-LOOP EPISODES COMPLETE',
-  'd2.stp':'ACT-REPA ranks #1 on World B across both Transformer &amp; Flow-Matching DiT and survives vision-only de-confounding (removing 91% blind-proprio shortcut). Zero-anchor Action Compass reaches R² 0.636 (vs DINOv3 0.089 / Passive JEPA −0.179). Next: Fast-WAM 6B on World B, ACT-REPA × Copilot fusion, and extending from forked actions to forked pasts.',
+  'd2.stp':'ACT-REPA ranks #1 on World B across both Transformer &amp; Flow-Matching DiT and survives vision-only de-confounding (removing 91% blind-proprio shortcut). Matching how actions shift features recovers the rotation between two cameras with zero paired frames (R² 0.636 vs DINOv3 0.089 / Passive JEPA −0.179). Next: Fast-WAM 6B on World B, ACT-REPA × Copilot fusion, and counterfactual past branching.',
   'd2.c3h':'Direction 2 · Three Core Reference Papers','d2.c3s':'Fork Identifiability · Counterfactual Theory Anchor · Zero-Overhead Alignment',
   'ev.eyebrow':'BENCHMARKS · BASELINES · REFERENCES','ev.title':'Evaluation Benchmarks, Baselines & Literature Positioning','ev.sub':'All closed-loop evaluations use paired initial states and OOD seeds, separating in-distribution capability from long-horizon extrapolation.',
   'ev.rmh':'Primary Arena: RoboMME Capability Wall & Extrapolation Wall (Blue = test, Red = ood_test)',
@@ -886,94 +903,122 @@ const P2_BARS = [
   ['ACT-REPA','ACT-REPA',86.0,'#a78bfa']
 ];
 
+const ROADMAP4 = [
+  {c:'var(--blue)',k:['STAGE I · 底座与误差解剖','STAGE I · BASELINE & ERROR ANATOMY'],
+   t:['为什么视频预测准了，动作还是卡住？','Why Does Accurate Prediction Still Stall?'],
+   p:['我们复现 Fast-WAM（96.75%），发现换推理噪声救不回失败，73% 的失败表现为机械臂提前停滞。逐层探测视频主干后，我们把模型的“想象”与真实仿真逐帧比对（2,866 次），定位到训练隐空间里有 52.7% 的误差消耗在静止背景上。','We reproduce Fast-WAM (96.75%) and find that noise resampling never rescues failures, 73% of which are early stalls. After probing video DiT layers, we compare imagined rollouts against true simulation (2,866 checks) and find that 52.7% of latent training error falls on static background.'],
+   o:['→ 凝练出发现①，并沉淀出精确仿真复位与反事实分叉工具。','→ Yields Finding ① and exact simulator state-restoration tooling.']},
+  {c:'var(--bad)',k:['STAGE II · 三次证伪与因果转向','STAGE II · THREE REFUTATIONS & CAUSAL PIVOT'],
+   t:['干扰到底伤在哪里？先排掉三条死路','Where Do Distractors Hurt? Cutting Three Dead Ends'],
+   p:['我们按“先查新、再用最便宜实验判生死”的纪律，连续止损帧差容量假说、离线抗干扰代理与信息量极大假设。离线代理的符号反转指出“干扰是否落在主方向”，随后 2,000 回合预注册因果实验证实前 12 个主方向决定控制生死。','We test prior art first and run the cheapest decisive checks, cutting three dead ends: frame-delta capacity, offline robustness proxies, and naive info-max. A sign flip in the offline proxy pointed to whether noise hits the main feature directions, confirmed causally over 2,000 rollouts.'],
+   o:['→ 凝练出发现②，确立“干扰伤不伤看方向”的因果律。','→ Yields Finding ②: feature direction, not novelty, governs policy damage.']},
+  {c:'var(--orange)',k:['STAGE III · 闭眼施压与记忆机理','STAGE III · BLINDFOLD PRESSURE & MEMORY'],
+   t:['为什么一直睁眼的策略学不会记事？','Why Do Always-Open Policies Never Remember?'],
+   p:['示教里超过 95% 的步单看当前帧即可动作，模型天然抄近路。我们在 libero_10 上逼策略八九成时间闭眼（1,360 回合），128 维路径积分记忆拿到 72.5%（常规策略归零），并借全程睁眼与睡醒跳步两个反常抓出固定比例更新（γ≈0.17）卡死两头的病因。','Because over 95% of demo steps are solvable from one frame, passive policies take the shortcut. Blindfolding policies for 80–90% of steps on libero_10 (1,360 eps) lifts our 128-d path-integration Copilot to 72.5% (vs 0% baseline) and exposes fixed-ratio smoothing (γ≈0.17).'],
+   o:['→ 凝练出发现③，确立方向一（路径积分 + 按惊奇度切换）。','→ Yields Finding ③ and Direction 1 (path integration + reset on surprise).']},
+  {c:'var(--violet)',k:['STAGE IV · 反事实分叉与跨世界验证','STAGE IV · COUNTERFACTUAL BRANCHING & TRANSFER'],
+   t:['怎样把物理从相机外观里彻底剥离？','How Do We Strip Camera Appearance from Physics?'],
+   p:['借助精确状态复位，我们在同一状态做反事实分叉并相减，把背景干扰泄漏从 0.693 压到 0.007。进一步做成冻结分叉差教师（ACT-REPA），6,178 回合验证其在换相机换外观的新世界里零示教达到 86.0%，不给配对图也能算出两台相机之间的旋转（R² 0.636）。','Using exact state restoration, subtracting two counterfactual branches from one state cuts distractor leak from 0.693 to 0.007. Turning this into a frozen teacher (ACT-REPA) yields 86.0% zero-shot transfer over 6,178 rollouts and recovers the camera rotation with zero paired frames (R² 0.636).'],
+   o:['→ 确立方向二，正与方向一合体攻克 RoboMME 外推墙。','→ Locks Direction 2; now fusing with Dir 1 for RoboMME.']}
+];
+
+const GLOSS = [
+  ['想象与真值的误差分布 · Where Prediction Error Lands','从同一状态出发，让模型“想”一遍、仿真器“真跑”一遍，两者相减，看误差究竟落在任务物体还是静止背景上。','Starting from the same state, compare what the model imagines against true simulation to see whether error lands on task objects or static background.'],
+  ['干扰是否落在主方向 · Noise vs Main Directions','25,088 维视觉特征里，前 12 个主方向占了一半方差。干扰落进这 12 个方向就会破坏动作；垂直（正交）于它们时几乎无害。','Out of 25,088 visual dimensions, the top 12 main directions hold half the variance. Noise breaks control only when it lands inside them; orthogonal noise is harmless.'],
+  ['路径积分 · Path Integration','借自神经科学（McNaughton et al., 2006）：闭眼期间不画 3D 地图、不存图像，只靠上一步动作和关节状态把 128 维进度往前推。','From neuroscience (McNaughton et al., 2006): advance a compact 128-d progress state purely from actions and proprioception while blindfolded, without a 3D map.'],
+  ['惊奇度 · Surprise','睁眼时把实际观测与心里预期相减得到的预测误差：惊奇度低就保持记忆不动，超过阈值就直接整段重置，不把新旧混成一团。','Prediction error between observed and expected features on a glimpse: leave memory untouched when surprise is low, and reset cleanly when surprise exceeds threshold.'],
+  ['反事实分叉 · Counterfactual Branching','出自 Counterfactual WM 与 Fork-JEPA：倒回完全相同的物理状态，分别执行两个动作再相减，相机与背景全抵消，只剩动作带来的物理变化。','From Counterfactual WM & Fork-JEPA: rewind to the exact state, branch two actions, and subtract—canceling camera and background to isolate physics.'],
+  ['跨视角表征对齐 · Cross-View Representation Alignment','两台相机独立训练、不给配对图，学出的表征空间在几何上只差一个正交旋转（R² 0.80）；不给锚点帧，直接比对“动作引起的特征变化”也能求得该旋转（R² 0.636）。','Two cameras trained independently align up to a single orthogonal rotation (R² 0.80); even with zero anchor frames, matching action-induced feature shifts recovers that rotation (R² 0.636).']
+];
+
 const FAILS = [
-  {k:['失败案例 01 · 撞车与反例','FAILED CASE 01 · SCOOPED & REFUTED'],
-   t:['旧方向 A：Δ 目标 + 容量理论','Old Dir A: Δ-Target + Capacity Theory'],
-   p:['试图用帧差预测避免背景稀释，查新发现核心组件已被 ResWAM / RAS-WAM / S² 覆盖，且理论预言与 OneWM 实测相反。','Attempted frame-delta prediction; prior-art scan found ResWAM / RAS-WAM / S² covered core pieces and OneWM refuted the prediction.'],
-   pv:['→ 果断归档，转向可因果验证的机制。','→ Archived immediately; pivoted to causal tests.']},
-  {k:['失败案例 02 · 否证中挖出真金','FAILED CASE 02 · REFUTED → BREAKTHROUGH'],
-   t:['APA 零训练离线诊断量','APA Zero-Training Offline Metric'],
-   p:['试图在训练前预测哪种编码器抗干扰；5 编码器 × 4 类真实干扰测试中三个版本全部被否证。','Tried predicting robustness before training across 5 encoders × 4 distractors; all 3 variants failed.'],
-   pv:['→ 其中一版符号完全相反，直接引出“谱方向混叠”→ 发现②。','→ An exact sign inversion revealed spectral aliasing → Finding ②.']},
-  {k:['失败案例 03 · 信息量排序反转','FAILED CASE 03 · ORDER INVERSION'],
-   t:['JAM 目标零训练信息检验','JAM Target Information Check'],
-   p:['假设“目标里包含的动作信息越多越好”；1,600 个 LIBERO 窗口实测显示，信息量排序与策略效果排序完全相反。','Assumed more action info in targets is always better; 1,600 LIBERO windows showed exact rank inversion vs policy gain.'],
-   pv:['→ 真正与效果一致的是“时序持续性”，倒逼转向记忆与反事实。','→ Persistence—not raw info—matched control, motivating memory & forks.']}
+  {k:['主动止损 01 · 撞车与反例','DISCIPLINED CUT 01 · OVERLAP & REFUTATION'],
+   t:['帧差目标与容量竞争假说','Frame-Delta Target & Capacity Hypothesis'],
+   p:['原计划用帧间变化量替代整帧预测以避开背景稀释。然而近两月文献查新表明核心模块已被 ResWAM、RAS-WAM 与 S² 覆盖，且旧理论预言与 OneWM 实测方向相反。','We first considered predicting frame deltas to avoid background dilution. However, our literature scan showed ResWAM, RAS-WAM, and S² covered the core pieces, and OneWM contradicted our theoretical prediction.'],
+   pv:['→ 立即归档，把算力转向可因果判决的新机制。','→ Archived immediately; pivoted to causally testable mechanisms.']},
+  {k:['主动止损 02 · 否证挖出真因','DISCIPLINED CUT 02 · REFUTATION → CAUSE'],
+   t:['离线抗干扰代理指标','Pre-Training Robustness Proxy'],
+   p:['原计划在训练前离线预测哪种视觉编码器最抗干扰。在 5 个编码器与 4 类真实干扰的配对测试中，三个代理版本全部被否证。','We tested whether an offline score could predict robustness before training across 5 encoders and 4 real distractors. All three proxy variants failed to predict closed-loop control.'],
+   pv:['→ 其中一版相关性符号完全相反，直接引出“干扰是否落在主方向”→ 发现②。','→ One variant showed an exact sign inversion, pointing straight to whether noise hits the main directions → Finding ②.']},
+  {k:['主动止损 03 · 排序反转','DISCIPLINED CUT 03 · RANK INVERSION'],
+   t:['预测目标信息量极大假说','Target Information-Max Hypothesis'],
+   p:['原假设预测目标包含的末端动作信息越多，策略越强。在 1,600 个 LIBERO 窗口的零训练检验中，信息量排序与策略增益排序恰好相反。','We tested whether targets carrying more end-effector displacement info always help control. Across 1,600 LIBERO windows, the information rank inverted against actual policy gain.'],
+   pv:['→ 真正与效果一致的是“时序持续性”，倒逼转向记忆与反事实信号。','→ Temporal persistence—not raw info—matched control, motivating memory and counterfactual signals.']}
 ];
 
 const JOURNEY = [
-  {t:['复现 Fast-WAM 基线','Reproduce Fast-WAM Baseline'],s:'done',v:['完成','Done'],
-   q:['建立可改、可精确复位的实验底座。','Build an editable, state-restorable baseline.'],
-   m:['本机复现 LIBERO 40 任务并对比 3 种推理噪声策略。','Reproduced LIBERO-40 & compared 3 inference noise schemes.'],
-   r:['96.75%（论文 97.6%）；换噪声救不回失败；73% 失败是早早停住。','96.75% (paper 97.6%); noise resampling never rescues stalls (73% of failures).'],
-   o:['成为全部后续实验与精确分叉的底座。','Foundation for all subsequent experiments & exact forking.'],
-   img:[['repro_success.jpg','复现成功回合：打开炉子并放上摩卡壶','Reproduced success rollout: stove + moka pot'],['paper_fastwam_arch.png','Fast-WAM Fig.2 架构','Fast-WAM Fig. 2 architecture']]},
-  {t:['旧方向 A：Δ 目标 + 容量理论','Old Dir A: Δ-Target + Capacity'],s:'drop',v:['放弃 · 撞车','Dropped · Scooped'],
-   q:['预测变化量能否避开背景稀释？','Can delta prediction bypass background dilution?'],
-   m:['写定理草稿后对照近两月 arXiv 查新。','Drafted theory then audited against recent arXiv.'],
-   r:['主要组件已被 ResWAM / RAS-WAM / S² 发表，预言与 OneWM 相反。','Covered by ResWAM / RAS-WAM / S²; prediction contradicted OneWM.'],
-   o:['果断止损归档。','Cleanly archived.'],
-   img:[['paper_raswam_fig1.png','撞车代表作 RAS-WAM Fig.1','Overlapping prior work: RAS-WAM Fig. 1']]},
-  {t:['APA 零训练预检验','APA Pre-Training Diagnostic'],s:'drop',v:['放弃 · 否证','Dropped · Refuted'],
-   q:['能否在训练前离线预测编码器抗干扰力？','Can an offline metric predict robustness pre-training?'],
-   m:['5 编码器 × 4 类真实视觉干扰。','5 encoders × 4 real visual distractors.'],
-   r:['三版全部否证，但一版方向完全相反。','All 3 variants refuted, with one exact sign flip.'],
-   o:['反常直接引出“谱混叠”假说 → 发现②。','Sign flip directly sparked spectral aliasing → Finding ②.'],
-   img:[['dist_background.jpg','背景替换干扰','Background swap'],['dist_camera.jpg','相机偏移干扰','Camera shift']]},
-  {t:['E1：视频 DiT 逐层可读性','E1: Video DiT Layer Probing'],s:'pause',v:['E2 暂停','Paused'],
-   q:['视频预训练到底给了动作什么？','What does video pretraining give action?'],
-   m:['Wan2.2 逐层探针、对齐度、注意力对照。','Layer-wise probe, alignment & attention on Wan2.2.'],
-   r:['原始中间层 0.467 ≈ DINO 0.45 ≫ VAE 0.18；微调后 0.755 但不更像 DINO。','Raw mid-layer 0.467 ≈ DINO 0.45 ≫ VAE 0.18; fine-tuned 0.755 without converging to DINO.'],
-   o:['保留测量；E2 被 JAM 覆盖故暂停。','Measurement kept; E2 paused after JAM.'],
-   img:[['e1_layers.jpg','Wan2.2 原始 vs Fast-WAM 微调逐层曲线','Raw Wan2.2 vs fine-tuned Fast-WAM layer probes']]},
-  {t:['JAM 目标零训练检验','JAM Target Info Check'],s:'drop',v:['否证','Refuted'],
-   q:['目标里动作信息越多越好吗？','Is more action info in targets always better?'],
-   m:['1,600 个 LIBERO 窗口度量末端位移信息。','Measured end-effector displacement info across 1,600 windows.'],
-   r:['信息量排序与效果完全相反；“持续性”才一致。','Info rank inverted vs policy gain; temporal persistence matched.'],
-   o:['否证朴素信息假设。','Refuted naive info-max hypothesis.'],
-   img:[['paper_vr4wam_fig1.png','VR4WAM Fig.1 参照','VR4WAM Fig. 1 reference']]},
-  {t:['实验 0：想象误差分布','Exp 0: Where Imagination Fails'],s:'done',v:['结项 → 发现①','Done → Finding ①'],
-   q:['想象错在哪？能预警失败吗？','Where does error land? Can it warn of failure?'],
-   m:['100 回合、2,866 次精确影子推演。','100 episodes, 2,866 exact shadow rollouts.'],
-   r:['隐空间 52.7% 误差在背景；预警 AUC 0.44–0.61。','52.7% latent error on background; warning AUC 0.44–0.61.'],
-   o:['留下精确状态恢复与分叉工具。','Left exact state-restoration & forking infrastructure.'],
-   img:[['exp0_regions.jpg','区域分割：任务物体 vs 静止背景','Region split: task object vs background'],['repro_fail.jpg','典型停滞失败关键帧','Typical stall failure frames']]},
-  {t:['谱位置因果干预','Spectral Causal Intervention'],s:'ok',v:['成立 → 发现②','Verified → Finding ②'],
-   q:['干扰伤策略，是“没见过”还是“混进主方向”？','Does novelty or principal-subspace aliasing hurt control?'],
-   m:['冻结 DINOv3，固定扰动范数，预注册 2,000 回合。','Frozen DINOv3, equal-norm noise, 2,000 pre-registered eps.'],
-   r:['主段 23.5% vs 尾段 66.0%；谱偏置 15/15 单调。','Head 23.5% vs Tail 66.0%; spectral bias 15/15 monotonic.'],
-   o:['因果确立“方向决定伤害”。','Causally proved direction > novelty.'],
-   img:[['paper_nuisance_fig1.png','Nuisance Orthogonality Fig.1','Nuisance Orthogonality Fig. 1']]},
-  {t:['副驾驶闭眼原型','Blindfold Copilot Prototype'],s:'new',v:['成立 → 方向一','Verified → Dir 1'],
-   q:['无地图、128 维盲推能记住多阶段进度吗？','Can map-free 128-d blind rollout track multi-stage progress?'],
-   m:['4 模型 × 4 频率，libero_10 共 1,360 闭环回合。','4 models × 4 frequencies, 1,360 closed-loop eps on libero_10.'],
-   r:['90% 闭眼 72.5%（常规 0%）；暴露 γ≈0.17 软门控坍缩。','72.5% at 90% blindfold (0% baseline); exposed γ≈0.17 collapse.'],
-   o:['升级为惊奇度驱动的 0/1 离散门。','Upgraded to surprise-driven 0/1 discrete reset.'],
-   img:[['task_8.jpg','多阶段顺序计数任务（两摩卡壶）','Sequential counting task (two moka pots)'],['task_3.jpg','抽屉遮挡记忆任务','Drawer occlusion memory task']]},
-  {t:['同状态分叉对比表征','Same-State Fork Contrastive Rep'],s:'new',v:['成立 → 方向二','Verified → Dir 2'],
-   q:['同状态分叉相减能否彻底剔除背景干扰？','Does same-state fork subtraction cancel background?'],
-   m:['受控双抽屉 + 真实 MuJoCo LIBERO。','Controlled dual-drawer + real MuJoCo LIBERO.'],
-   r:['真分叉泄漏 0.007 vs 无分叉 0.693；预测视界出现相变。','True fork leak 0.007 vs un-forked 0.693; horizon phase transition.'],
-   o:['从诊断升级为跨世界表征训练法。','Escalated from diagnostic to training method.'],
-   img:[['platonic_stage2.jpg','MuJoCo LIBERO 解耦与零配对跨视角对齐','MuJoCo LIBERO disentanglement & zero-pair cross-view alignment']]},
-  {t:['ACT-REPA：分叉差当教师','ACT-REPA: Fork-Diff Teacher'],s:'ok',v:['成立 → 方向二主证据','Verified → Dir 2 Core'],
-   q:['分叉差教师能否在换相机换外观的新世界里零示教驱动策略？','Can fork-diff teacher drive zero-shot transfer to a new world?'],
-   m:['LIBERO-Goal 10 任务；World B 零示教零配对；6,178 闭环回合。','LIBERO-Goal 10 tasks; zero-demo World B; 6,178 closed-loop eps.'],
-   r:['World B 86.0%（JEPA 52%）；纯视觉 21.2% vs ≤2%；两类策略 0 ms 涨点。','86.0% on World B (JEPA 52%); vision-only 21.2% vs ≤2%; 0 ms gain on 2 policy families.'],
-   o:['方向二核心方法定型。','Direction 2 flagship method locked in.'],
-   img:[['actrepa_summary.jpg','ACT-REPA 第一阶段 6,178 回合汇总图','ACT-REPA Stage-1 summary (6,178 episodes)']]},
-  {t:['零锚点：动作罗盘','Zero-Anchor Action Compass'],s:'ok',v:['零配对成立','Zero-Pair Verified'],
-   q:['能否 0 帧配对直接找两台相机之间的旋转？','Can we find cross-camera rotation with zero paired frames?'],
-   m:['比对两边“动作→表征变化”矩阵拟合正交旋转。','Align action-to-delta-rep matrices across cameras.'],
-   r:['跨相机对齐 R² 0.636（远超 DINOv3 0.089 / 被动 JEPA −0.179），闭环零样本领先全部基线（47% vs 44% / 34%）。','Cross-camera R² 0.636 (vs DINOv3 0.089 / Passive JEPA −0.179), leading all baselines in zero-shot closed-loop (47% vs 44% / 34%).'],
-   o:['验证了完全零帧配对的跨视角几何对齐能力。','Demonstrated fully zero-pair cross-view geometric alignment.'],
-   img:[['w_A_0.jpg','World A 原视角','World A view'],['w_B_0.jpg','World B 换相机+换外观+移动干扰','World B shifted camera + texture + distractor']]},
-  {t:['合体攻关：RoboMME 外推墙','Fusion: RoboMME Extrapolation'],s:'run',v:['进行中','Running'],
-   q:['两个方向合体能否打破长程记忆外推墙？','Can fusing Dir 1 + Dir 2 break the RoboMME extrapolation wall?'],
-   m:['RoboMME 遮挡/交换双架构插件 + ACT-REPA×副驾驶 + Fast-WAM 6B 对照。','RoboMME KV & DeltaNet plugins + ACT-REPA×Copilot + Fast-WAM 6B.'],
-   r:['分叉采集、特征提取与闭环评测正在运行。','Fork collection, feature extraction & rollouts running.'],
-   o:['冲击 RoboMME Standard Track 公开榜。','Target: RoboMME Standard Track leaderboard.'],
-   img:[['paper_memorywam_fig2.png','KV 记忆基座：MemoryWAM','KV memory backbone: MemoryWAM'],['paper_sana_fig2.png','DeltaNet 基座：SANA-Robot','DeltaNet backbone: SANA-Robot']]}
+  {t:['复现 Fast-WAM 闭环底座','Reproduce Fast-WAM Closed-Loop Baseline'],s:'done',v:['底座完成','Baseline Ready'],
+   q:['先建立可修改、可精确复位状态的标准闭环评测底座。','Build an editable, state-restorable closed-loop evaluation baseline.'],
+   m:['本机复现 LIBERO 四套件（40 任务 × 50 回合），并对照 fixed / per-call / stuck-resample 三种推理噪声策略。','Reproduced all 4 LIBERO suites (40 tasks × 50 eps) and compared fixed, per-call, and stuck-resample noise schemes.'],
+   r:['LIBERO 实测 96.75%（论文 97.6%）；三种噪声策略结果一致（96.70%–96.80%），换噪声救不回失败；73% 的失败是机械臂提前停滞。','Measured 96.75% on LIBERO (paper 97.6%). Noise resampling left success unchanged (96.70%–96.80%), and 73% of failures were early stalls.'],
+   o:['沉淀出全部后续实验与精确状态复位的工程底座。','Established the reproducible baseline and exact state-restoration harness.'],
+   img:[['repro_success.jpg','复现成功回合：打开炉子并放上摩卡壶','Reproduced success rollout: stove + moka pot'],['paper_fastwam_arch.png','Fast-WAM Fig. 2：视频与动作双通路 DiT','Fast-WAM Fig. 2: video and action dual-stream DiT']]},
+  {t:['帧差目标与容量竞争假说','Frame-Delta Target & Capacity Hypothesis'],s:'drop',v:['止损 · 撞车','Cut · Overlap'],
+   q:['把预测目标从整帧改为帧间变化量，能否避开静止背景的梯度稀释？','Does predicting frame differences avoid gradient dilution on static background?'],
+   m:['完成理论草稿后，对照 2026 年 10–12 月 arXiv 检索池（1,237 篇）逐项查新。','Drafted capacity theory and audited every component against our Oct–Dec 2026 arXiv pool (1,237 papers).'],
+   r:['残差预测与区域加权已被 ResWAM、RAS-WAM、S² 发表；此外，旧容量定理对动作条件化比例的预言与 OneWM 的倒 U 实测相反。','ResWAM, RAS-WAM, and S² already published delta and region supervision. Moreover, OneWM showed an inverted-U curve contradicting our draft theorem.'],
+   o:['果断归档，避免在已被覆盖的局部修补上消耗算力。','Cleanly archived to avoid incremental overlap.'],
+   img:[['paper_raswam_fig1.png','相近已发表工作：RAS-WAM Fig. 1（区域加权监督）','Overlapping prior work: RAS-WAM Fig. 1 (region-aware supervision)']]},
+  {t:['离线抗干扰代理预检验','Pre-Training Robustness Proxy Check'],s:'drop',v:['止损 · 否证','Cut · Refuted'],
+   q:['能否在训练策略之前，仅凭离线几何量预言哪种视觉编码器抗干扰？','Can an offline geometric score predict encoder robustness before policy training?'],
+   m:['在 5 个主流视觉编码器与 4 类真实渲染干扰（背景、光照、相机、噪声，每类 300 对）上检验三版代理指标。','Evaluated three offline proxy variants across 5 visual encoders and 4 rendered distractors (300 pairs each).'],
+   r:['三版离线代理均未能正向预测闭环表现；然而其中一版与闭环掉点呈稳定的反号相关。','All three proxies failed to predict robustness positively. However, one variant exhibited a clean sign inversion against closed-loop drops.'],
+   o:['反号异常直接引出“干扰是否落在主方向”，转向预注册因果实验。','The sign flip pointed straight to whether noise hits the main directions, launching our causal test.'],
+   img:[['dist_background.jpg','同一状态渲染的背景替换干扰','Rendered background-swap distractor'],['dist_camera.jpg','同一状态渲染的相机偏移干扰','Rendered camera-shift distractor']]},
+  {t:['视频 DiT 逐层动作可读性探测','Video DiT Layer-Wise Action Probing'],s:'pause',v:['测量保留','Probes Kept'],
+   q:['视频生成预训练究竟在网络哪一层为下游动作提供了有用信息？','Which layers of a pretrained video DiT actually encode action-relevant information?'],
+   m:['在原始 Wan2.2 与微调后的 Fast-WAM 上逐层并行测量动作探针精度、与 DINO 特征的对齐度及注意力分布。','Measured layer-wise action probes, DINO alignment, and attention maps on raw Wan2.2 and fine-tuned Fast-WAM.'],
+   r:['原始 Wan2.2 中间层动作可读性达 0.467，与 DINO（0.45）相当且远高于 VAE（0.18）；微调后升至 0.755，但表征并未更靠近 DINO。','Raw Wan2.2 mid-layers reach 0.467 action readability (matching DINO 0.45 and far above VAE 0.18). Fine-tuning lifts it to 0.755 without converging toward DINO.'],
+   o:['保留逐层实证作为旁证；后续表征对齐延伸因被 JAM 覆盖而暂停。','Kept as supporting evidence; follow-up paused after JAM appeared.'],
+   img:[['e1_layers.jpg','逐层测量：灰=原始 Wan2.2，红=微调 Fast-WAM，虚线=DINO / VAE','Layer-wise probes: gray = raw Wan2.2, red = fine-tuned Fast-WAM']]},
+  {t:['预测目标信息量零训练检验','Target Information-Max Pre-Check'],s:'drop',v:['止损 · 否证','Cut · Refuted'],
+   q:['辅助预测目标里包含的动作位移信息越多，对控制就越有帮助吗？','Do auxiliary prediction targets with higher action-displacement info always improve control?'],
+   m:['在 1,600 个 LIBERO 轨迹窗口上量化“当前帧读不出的末端位移信息”，并与公开效果排序对照。','Quantified end-effector displacement info unobservable from the current frame across 1,600 LIBERO windows.'],
+   r:['信息量排序与 JAM 等方法的实际控制增益排序完全相反；真正与效果一致的是目标的“跨步持续性”。','The information rank inverted against actual policy gains. Instead, temporal persistence across steps aligned with control performance.'],
+   o:['否证朴素信息极大假说，把焦点收束到跨步记忆与反事实信号。','Refuted naive info-max and focused our search on temporal state and counterfactuals.'],
+   img:[['paper_vr4wam_fig1.png','同类冻结特征预测参照：VR4WAM Fig. 1','Reference frozen-feature prediction: VR4WAM Fig. 1']]},
+  {t:['想象与真值的误差分布','Where Prediction Error Lands'],s:'done',v:['结项 → 发现①','Done → Finding ①'],
+   q:['世界模型的想象误差究竟落在画面哪里？它能否提前预警任务失败？','Where does world-model imagination error land, and can it warn of task failure?'],
+   m:['在 100 个闭环回合中做 2,866 次想象与真实仿真比对，按任务物体、夹爪、机械臂与静止背景四区拆解像素与 VAE 隐空间误差。','Compared imagined vs true simulation 2,866 times across 100 episodes, splitting pixel and VAE latent errors over objects, gripper, arm, and background.'],
+   r:['像素空间里物体占 60.7% 误差；进入训练所用的 VAE 隐空间后，52.7% 的误差落到静止背景上，且失败预警 AUC 仅 0.44–0.61。','Objects hold 60.7% of pixel error, whereas 52.7% of training VAE latent error shifts to static background. Failure-warning AUC is only 0.44–0.61.'],
+   o:['凝练出发现①，并验证了精确仿真复位工具的可靠性。','Established Finding ① and validated exact simulator state restoration.'],
+   img:[['exp0_regions.jpg','四区语义分割：任务物体（红）vs 静止背景（深灰）','Four-region mask: task objects (red) vs static background (gray)'],['repro_fail.jpg','典型停滞失败关键帧：悬停与反复徘徊','Typical stall failures: hovering and repeated hesitation']]},
+  {t:['谱方向因果干预','Spectral-Subspace Causal Intervention'],s:'ok',v:['成立 → 发现②','Verified → Finding ②'],
+   q:['视觉干扰破坏控制，是因为“没见过”（分布外新奇度），还是因为落入了前 12 个主子空间方向？','Do distractors hurt control because they are out-of-distribution, or because they project onto the top-12 principal subspace?'],
+   m:['在冻结 DINOv3（25,088 维）上预注册因果实验：固定扰动范数 s，分别注入主段（12 维）、中段（6,408 维）与尾段（18,668 维），跑满 2,000 个闭环回合。','Pre-registered causal test on frozen DINOv3 (25,088-d): injected equal-norm noise into head (12-d), mid (6,408-d), and tail (18,668-d) over 2,000 rollouts.'],
+   r:['s=0.60 时主段成功率从 88.2% 骤降至 23.5%，而 18,668 维尾段仍有 66.0%；继续过训练会使尾段脆弱度放大 3–10 倍（15/15 单调）。','At s=0.60, head perturbation collapses success from 88.2% to 23.5%, while tail stays at 66.0%. Over-training amplifies tail fragility 3–10× (15/15 monotonic).'],
+   o:['因果否证“新奇度”假说，确立发现②：好表征须把干扰推向主方向的正交补空间。','Causally refuted novelty and established Finding ②: good representations push distractors orthogonal to principal directions.'],
+   img:[['paper_nuisance_fig1.png','相邻工作 Nuisance Orthogonality Fig. 1（相关性 → 我们给出因果判决）','Related work Nuisance Orthogonality Fig. 1 (correlation vs our causal proof)']]},
+  {t:['路径积分闭眼原型','Path-Integration Blindfold Prototype'],s:'new',v:['成立 → 方向一','Verified → Dir 1'],
+   q:['不建 3D 地图、只保留 128 维进度状态，策略在八九成时间闭眼下能否完成多阶段操作？','Can a map-free 128-d phase state complete multi-stage tasks while blindfolded 80–90% of the time?'],
+   m:['在 libero_10 五个多阶段任务上对比 4 类模型 × 4 种看图频率，完成 1,360 个配对闭环回合。','Compared 4 memory designs across 4 glimpse frequencies on 5 multi-stage libero_10 tasks (1,360 paired rollouts).'],
+   r:['90% 闭眼时常规策略 0/80，128 维路径积分原型达 72.5%（视觉计算省 89.7%）；同时全程睁眼（59.5%）与睡醒跳步（45.0%）暴露固定比例更新（γ≈0.17）卡死两头。','At 90% blindfold, always-open scores 0/80 while 128-d path integration reaches 72.5% (−89.7% vision compute). Always-open (59.5%) and jump (45.0%) tests expose fixed-ratio smoothing (γ≈0.17).'],
+   o:['凝练出发现③，并将原型升级为方向一的“按惊奇度切换”。','Yielded Finding ③ and motivated Direction 1: reset on surprise.'],
+   img:[['task_8.jpg','顺序计数任务：双摩卡壶依次上炉','Sequential counting: two moka pots on stove'],['task_3.jpg','遮挡记忆任务：碗入抽屉后关门','Occlusion memory: bowl inside closed drawer']]},
+  {t:['反事实分叉表征','Counterfactual Branching Representation'],s:'new',v:['成立 → 方向二','Verified → Dir 2'],
+   q:['从同一物理状态分出两条动作分支相减，能否把背景与外观干扰彻底抵消？','Does subtracting two action branches forked from the same state cancel background distractors?'],
+   m:['先在受控双抽屉环境验证机理，再迁移至真实 MuJoCo LIBERO 场景对比“真分叉”与“无分叉基线相减”。','Validated first in a controlled dual-drawer environment, then on MuJoCo LIBERO comparing true forks against un-forked baselines.'],
+   r:['真分叉将背景干扰泄漏从 0.693 压低至 0.007；预测视界拉长后遮挡记忆 R² 从 0.646 跃升至 0.862，呈现清晰相变。','True forking drops background leak from 0.693 to 0.007. Extending the prediction horizon lifts occlusion memory R² from 0.646 to 0.862 in a sharp phase transition.'],
+   o:['打通“分叉动作 → 分叉过去”的统一反事实表征框架。','Unified action forking and past forking into one counterfactual signal framework.'],
+   img:[['platonic_stage2.jpg','真实 MuJoCo LIBERO：干扰解耦与零配对跨视角对齐','Real MuJoCo LIBERO: distractor cancellation & cross-view alignment']]},
+  {t:['ACT-REPA：分叉差冻结教师','ACT-REPA: Fork-Difference Frozen Teacher'],s:'ok',v:['主证据定型','Flagship Result'],
+   q:['把多步分叉差做成冻结教师去对齐策略，能否在换相机换外观的新世界里零示教成功？','Can aligning a policy to a frozen multi-step fork-difference teacher enable zero-shot transfer to a new world?'],
+   m:['在 LIBERO-Goal 10 任务上构建 World B（相机 +10 cm / +10°、未见纹理光照、漂移方块，0 示教 0 配对），完成 6,178 个闭环回合，并重跑全套纯视觉排雷。','Evaluated on LIBERO-Goal (World B: shifted camera, unseen textures, moving distractor, 0 demos, 0 paired frames) over 6,178 rollouts, plus full vision-only de-confounding.'],
+   r:['World B 零示教达 86.0%（被动 JEPA 52.0%、DINOv3 41.2%）；去掉 91% 盲本体干扰后纯视觉仍 21.2% vs ≤2%；零开销插入 Transformer 与 Flow-Matching DiT 均居 World B 第一。','Reached 86.0% zero-shot on World B (vs Passive JEPA 52.0%, DINOv3 41.2%), 21.2% vs ≤2% vision-only, and #1 on World B across both Transformer and Flow-Matching DiT at 0 ms cost.'],
+   o:['方向二从分析工具升级为即插即用、零推理开销的表征对齐方法。','Elevated Direction 2 into a zero-overhead plug-in training method.'],
+   img:[['actrepa_summary.jpg','ACT-REPA 第一阶段 6,178 个闭环回合汇总','ACT-REPA Stage-1 summary across 6,178 closed-loop episodes']]},
+  {t:['零配对帧：跨视角表征对齐','Zero-Pair Cross-View Representation Alignment'],s:'ok',v:['零配对成立','Zero-Pair Verified'],
+   q:['能否彻底不要任何跨视角配对帧，仅凭两边各自与环境的交互就求出相机旋转？','Can we recover the cross-camera rotation with zero paired frames using only each camera’s own interactions?'],
+   m:['在 World A 与 World B 各自估计“动作 → 表征变化”矩阵，直接对齐两个矩阵拟合正交旋转。','Estimated each world’s action-to-representation matrix independently and aligned them via one orthogonal rotation.'],
+   r:['零配对跨相机对齐 R² 达 0.636（远超冻结 DINOv3 0.089 与被动 JEPA −0.179），零样本闭环领先全部基线（47% vs 44% / 34%）。','Zero-pair alignment reaches R² 0.636 (vs DINOv3 0.089 and Passive JEPA −0.179), leading all baselines in zero-shot control (47% vs 44% / 34%).'],
+   o:['证实动作造成的物理变化本身就是跨视角的几何罗盘。','Proved action-induced representation shifts act as a cross-view geometric compass.'],
+   img:[['w_A_0.jpg','World A 原始相机与场景','World A original camera & scene'],['w_B_0.jpg','World B 新相机 + 新材质 + 漂移方块','World B new camera, textures & moving distractor']]},
+  {t:['双方向合流：攻克 RoboMME 外推墙','Convergence: Attacking RoboMME Extrapolation'],s:'run',v:['正在推进','In Progress'],
+   q:['把方向二的反事实教师与方向一的离散记忆机制合体，能否打破 RoboMME 长程外推墙？','Can fusing Direction 2’s teacher with Direction 1’s discrete memory break the RoboMME extrapolation wall?'],
+   m:['同步推进三线：RoboMME 遮挡/交换任务上插入 KV 与 DeltaNet 双基座；ACT-REPA 教师接入闭眼副驾驶；Fast-WAM 6B 在 World B 闭环对照。','Running three parallel tracks: KV & DeltaNet discrete-gate plugins on RoboMME occlusion/swap, ACT-REPA × Copilot fusion, and Fast-WAM 6B on World B.'],
+   r:['分叉数据采集、表征提取与配对闭环评测正在稳定推进。','Fork data collection, feature extraction, and paired closed-loop runs are underway.'],
+   o:['目标直指 RoboMME Standard Track 分布内与外推双榜。','Targeting both in-distribution and extrapolation tracks on RoboMME.'],
+   img:[['paper_memorywam_fig2.png','第一类插件基座：MemoryWAM（KV 记忆）','Plugin backbone 1: MemoryWAM (KV memory)'],['paper_sana_fig2.png','第二类插件基座：SANA-Robot（Gated DeltaNet）','Plugin backbone 2: SANA-Robot (Gated DeltaNet)']]}
 ];
 
 const D1_CORE3 = [
@@ -982,7 +1027,7 @@ const D1_CORE3 = [
    use:['<b>我们用它：</b>其消融显示当前帧双向耦合让记忆成功率 48.8% → 9.1%，独立印证“一直睁眼学不会记事”；它的 DeltaNet 是 RoboMME 插件的第二类基座。','<b>How we use it:</b> Independently shows current-frame coupling drops memory 48.8% → 9.1%; serves as our 2nd RoboMME plugin backbone (DeltaNet).']},
   {ck:['核心 2 · 最接近的对手','CORE 2 · CLOSEST COMPETITOR'],img:'paper_codecmem_fig2.png',title:'CodecMem',cite:17,meta:'arXiv 2612.04174 · NVIDIA / Stanford',
    desc:['效仿视频编码，只在运动补偿残差大的位置存记忆，1/18 FLOPs，RoboMME 上 WAM 第一（71.3%）。','Video-codec-style memory storing only high motion-residual tubelets at 1/18 FLOPs; #1 WAM on RoboMME (71.3%).'],
-   use:['<b>核心区别：</b>同样“只存意外”，但它存像素残差、训练时始终睁眼；方向一存 128 维低维进度，闭眼时照常盲推，按惊奇度 0/1 整段替换。','<b>Key difference:</b> Also stores only surprises, but keeps pixel residuals while always open; we roll out 128-d phase blindfolded with 0/1 hard snap.']},
+   use:['<b>核心区别：</b>同样基于惊奇度写入，但它存像素残差、训练时始终睁眼；方向一用 128 维路径积分在闭眼期推进进度，按惊奇度切换整段重置。','<b>Key difference:</b> Also writes on surprise, but stores pixel residuals while always open; we advance 128-d path integration blindfolded with reset on surprise.']},
   {ck:['核心 3 · KV 架构基座','CORE 3 · KV MEMORY BACKBONE'],img:'paper_memorywam_fig2.png',title:'MemoryWAM',cite:15,meta:'arXiv 2606.20562 · CUHK / Tsinghua',
    desc:['起点锚帧 + 近期滑窗 + 可学习 Gist token 的三层混合记忆，RMBench 涨 +70。','3-tier hybrid memory (anchor frame + sliding window + gist tokens), +70 on RMBench.'],
    use:['<b>我们用它：</b>RoboMME 上第一类基座（KV 记忆），也是“训练时每步看得见”的代表；方向一直接挑战并改造这一前提。','<b>How we use it:</b> Primary KV-memory backbone on RoboMME and exemplar of the always-open training premise we overturn.']}
@@ -1031,7 +1076,9 @@ function renderAll(){
   $('#p1-bars').innerHTML = mkPbar(P1_BARS);
   $('#p2-bars').innerHTML = mkPbar(P2_BARS);
 
-  // Failure strip
+  // 4-Stage Roadmap & Glossary & Failure strip
+  $('#roadmap4').innerHTML = ROADMAP4.map(s => `<div class="stage-card" style="--c:${s.c}"><span class="sk">${s.k[L]}</span><h4>${s.t[L]}</h4><p>${s.p[L]}</p><div class="sout">${s.o[L]}</div></div>`).join('');
+  $('#gloss-strip').innerHTML = GLOSS.map(g => `<div class="gloss"><b>${g[0]}</b>${g[L+1]}</div>`).join('');
   $('#fail-strip').innerHTML = FAILS.map(f => `<div class="fail-card"><span class="fk">${f.k[L]}</span><h4>${f.t[L]}</h4><p>${f.p[L]}</p><div class="pivot">${f.pv[L]}</div></div>`).join('');
 
   // Journey nav & body
@@ -1105,7 +1152,7 @@ function renderAll(){
   const abRows = [
     [L?'Full ACT-REPA':'完整 ACT-REPA',80.0,'var(--violet)','0.800'],
     [L?'Unseen Tasks (6–9)':'跨未见任务',80.1,'var(--violet)','0.801'],
-    [L?'w/o Gate':'去掉门控',78.3,'#94a3b8','0.783'],
+    [L?'w/o Weighting':'去掉可控加权',78.3,'#94a3b8','0.783'],
     [L?'Frozen DINOv3':'冻结 DINOv3',25.4,'var(--blue)','0.254'],
     [L?'Passive JEPA':'被动 JEPA',13.6,'var(--blue)','0.136'],
     [L?'w/o Fork-Diff Teacher':'去掉分叉差教师',9.9,'var(--bad)','0.099'],
@@ -1150,7 +1197,7 @@ function renderAll(){
 
   $('#eval-b2-tbl').innerHTML = `<tbody>
     <tr><th>${L?'Teacher Controls':'教师对照'}</th><td>${L?'None / Frozen DINOv3 (REPA) / Passive JEPA':'无教师 / 冻结 DINOv3（REPA 原版）/ 被动 JEPA'}</td></tr>
-    <tr><th>${L?'Ablations':'三元消融'}</th><td>${L?'2-step only / w/o Fork-Diff / w/o Gate':'只看 2 步 / 去分叉差教师 / 去门控'}</td></tr>
+    <tr><th>${L?'Ablations':'三元消融'}</th><td>${L?'2-step only / w/o Fork-Diff / w/o Weighting':'只看 2 步 / 去分叉差教师 / 去可控加权'}</td></tr>
     <tr><th>${L?'De-confounding':'排雷对照'}</th><td>${L?'Blind proprio (91% clean) → full vision-only suite':'盲本体 91% → 全部重跑纯视觉版'}</td></tr>
     <tr><th>${L?'Policy Families':'策略家族'}</th><td>Transformer 2.98M · Flow-Matching DiT 3.05M · Fast-WAM 6B</td></tr>
   </tbody>`;
@@ -1175,7 +1222,7 @@ function renderJourneyPanel(){
   const L = LANG === 'en' ? 1 : 0;
   const j = JOURNEY[J_SEL];
   $$('#j-nav button').forEach((b,k) => b.setAttribute('aria-selected', k===J_SEL));
-  const labs = L ? ['Question','Method','Result','Outcome'] : ['问题','做法','结果','去向'];
+  const labs = L ? ['Hypothesis','Protocol','Evidence','Pivot'] : ['核心假说','实验协议','关键实测','因果转向'];
   $('#j-body').innerHTML = `<span class="j-badge st-${j.s}">${j.v[L]}</span><h3>${J_SEL+1} · ${j.t[L]}</h3>
     <dl class="j-dl"><dt>${labs[0]}</dt><dd>${j.q[L]}</dd><dt>${labs[1]}</dt><dd>${j.m[L]}</dd><dt>${labs[2]}</dt><dd>${j.r[L]}</dd><dt>${labs[3]}</dt><dd><b>${j.o[L]}</b></dd></dl>
     <div class="j-media">${j.img.map(im=>`<figure><img src="img/${im[0]}" alt="${esc(im[L+1])}" loading="lazy"><figcaption>${esc(im[L+1])}</figcaption></figure>`).join('')}</div>`;
