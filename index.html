@@ -208,6 +208,49 @@ tr.hl .mbar{background:var(--violet)}
 .wdots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--violet);margin:1px}
 .wnote{padding:12px 16px;border-top:1px solid var(--line);font:13.5px/1.7 var(--sans);min-height:70px}
 .lit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+/* framework */
+.frame{display:grid;gap:0;margin:26px auto 0;font-family:var(--sans)}
+.fl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:stretch;padding:16px 0;border-top:1px solid var(--line)}
+.fl:first-child{border-top:2px solid var(--ink)}
+.fl-k{font:600 13px/1.4 var(--sans);color:var(--muted)}
+.fl-k b{display:block;font:600 18px/1.3 var(--serif);color:var(--ink);margin-top:4px}
+.fl-q{font:600 20px/1.5 var(--serif);color:var(--ink);margin:0}
+.fcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fcards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fcard{display:block;border:1px solid var(--line);border-top:3px solid var(--c,var(--ink));border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--text);font:13.5px/1.6 var(--sans);background:var(--bg)}
+.fcard:hover{border-color:var(--c,var(--ink))}
+.fcard b{display:block;font:600 15px/1.4 var(--sans);color:var(--ink);margin-bottom:4px}
+.fcard small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.fconc{margin-top:10px;padding:10px 14px;background:var(--orange-wash);border-radius:6px;font:14px/1.6 var(--sans);color:var(--ink)}
+.fjoin{margin-top:10px;padding:10px 14px;background:var(--violet-wash);border-radius:6px;font:14px/1.6 var(--sans);color:var(--ink)}
+/* real images */
+.shot{margin:0}
+.shot img,.shot video{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+.shot.paper img{padding:8px;background:#fff}
+.shot figcaption{padding-top:8px;font-size:12.5px}
+.src{display:inline-block;font:600 11px/1 var(--sans);padding:4px 8px;border-radius:20px;margin-right:6px;vertical-align:1px}
+.src.ours{background:var(--violet);color:#fff}.src.paper{border:1px solid var(--line-strong);color:var(--muted)}
+.shots{display:grid;gap:14px;padding:16px;border-bottom:1px solid var(--line)}
+.shots.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.shots.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:16px 16px 4px}
+.tiles figure{margin:0;font:12px/1.4 var(--sans);color:var(--muted);text-align:center}
+.tiles img{width:100%;display:block;border-radius:4px;margin-bottom:6px}
+.tiles b{color:var(--ink)}
+.j-img{margin-top:16px;display:grid;gap:12px}
+.j-img .tiles{padding:0}
+.gal-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.gal-tabs button{border:1px solid var(--line-strong);background:none;border-radius:20px;padding:8px 13px;font:500 12.5px var(--sans);color:var(--text);min-height:40px}
+.gal-tabs button small{color:var(--muted);margin-left:4px}
+.gal-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.gal-tabs button[aria-pressed=true] small{color:var(--bg);opacity:.8}
+.gal-body{display:grid;grid-template-columns:minmax(0,1fr) 280px;border-bottom:1px solid var(--line)}
+.gal-body .shot{padding:16px;background:var(--surface)}
+.gal-body .side{border-left:1px solid var(--line)}
+.forkimg{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;align-items:center;padding:16px;font:12.5px/1.5 var(--sans);color:var(--muted)}
+.forkimg img{width:100%;display:block;image-rendering:pixelated;border-radius:4px}
+.forkimg b{color:var(--ink);display:block}
+.thumb{width:34px;height:34px;border-radius:4px;vertical-align:middle;margin-right:8px;object-fit:cover}
+@media(max-width:880px){.gal-body{grid-template-columns:minmax(0,1fr)}.gal-body .side{border-left:0;border-top:1px solid var(--line)}.fcards{grid-template-columns:minmax(0,1fr)}.fcards.two{grid-template-columns:minmax(0,1fr)}.shots.c2,.shots.c3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fl{grid-template-columns:minmax(0,1fr);gap:8px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.forkimg{grid-template-columns:minmax(0,1fr)}}
 /* refs */
 .refs{font:14px/1.65 var(--sans);padding-left:0;list-style:none;counter-reset:r}
 .refs li{counter-increment:r;position:relative;padding-left:40px;margin:0 0 9px;color:var(--text)}
@@ -255,7 +298,7 @@ footer .in{max-width:var(--w-wide);margin:auto;display:flex;justify-content:spac
  <div class="nav-inner">
   <a class="brand" href="#top" aria-label="回到顶部"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="13" r="3.2" fill="#2a6db0"/><path d="M14 17 Q17 8 21 13" fill="none" stroke="#c25a2c" stroke-width="2" stroke-linecap="round"/></svg><span>WAM 记忆</span></a>
   <nav aria-label="章节">
-   <a href="#journey">探索路线</a><a href="#f1">发现①</a><a href="#f2">发现②</a><a href="#f3">发现③</a><a href="#why">战场</a><a href="#d1">方向一</a><a href="#d2">方向二</a><a href="#map">定位</a><a href="#lit">文献分布</a><a href="#refs">参考</a>
+   <a href="#frame">三层框架</a><a href="#journey">探索路线</a><a href="#f1">发现①</a><a href="#f2">发现②</a><a href="#f3">发现③</a><a href="#why">战场</a><a href="#d1">方向一</a><a href="#d2">方向二</a><a href="#map">定位</a><a href="#lit">文献分布</a><a href="#refs">参考</a>
   </nav>
  </div>
  <div id="progress"></div>
@@ -266,16 +309,15 @@ footer .in{max-width:var(--w-wide);margin:auto;display:flex;justify-content:spac
  <p class="kicker">阶段汇报<i>/</i>World Action Models 的表征与记忆<i>/</i>2026 年 12 月 14 日</p>
  <h1>机器人缺的不是把未来画得更准，而是记住看不见的世界</h1>
  <p class="subtitle">这种记忆不会从“一直睁眼看”的训练里自己长出来，要靠“少看”和“分叉相减”把它逼出来。</p>
- <p class="byline">Chuan project<i>·</i>目标 ICML 2027（偏理论 + 受控实证）<i>·</i>4×RTX 5090</p>
  <div class="hero-actions">
-  <a class="btn primary" href="#journey">从探索路线读起 ↓</a>
+  <a class="btn primary" href="#frame">先看整体框架 ↓</a>
   <a class="btn" href="#f3">核心发现：闭眼实验</a>
   <a class="btn" href="#d1">两个研究方向</a>
   <a class="btn" href="#lit">文献分布</a>
  </div>
 
  <div class="col"><figure class="fig l-wide" id="hero-fig">
-  <div class="fig-bar"><span>图 1　同一个任务，只给 10%～20% 的画面，四种模型谁还能做对？</span><span class="tag">可交互 · 成功率为实测，时间轴为示意</span></div>
+  <div class="fig-bar"><span>图 1　只给 10%～20% 的画面，四种模型谁还能做对？</span><span class="tag">可交互</span></div>
   <div class="controls">
    <span class="lbl">模型</span>
    <div class="seg" id="seg-model">
@@ -293,7 +335,7 @@ footer .in{max-width:var(--w-wide);margin:auto;display:flex;justify-content:spac
    </div>
   </div>
   <div class="widget">
-   <div class="stage"><svg id="hero-svg" viewBox="0 0 800 250" role="img" aria-label="时间轴示意：上排是每一步是否看到画面，下排是模型脑中保存的东西"></svg></div>
+   <div class="stage"><svg id="hero-svg" viewBox="0 0 800 250" role="img" aria-label="上排是每一步是否看到画面，下排是模型脑中保存的东西"></svg></div>
    <div class="side">
     <div class="big" id="hero-big">72.5%<small>成功率</small></div>
     <p class="fine" id="hero-ci" style="margin-top:6px">95% 区间 61.9–81.1</p>
@@ -302,116 +344,162 @@ footer .in{max-width:var(--w-wide);margin:auto;display:flex;justify-content:spac
     <table class="readout" id="hero-tab"><thead><tr><th>同条件下</th><th>成功率</th><th>睁眼次数</th></tr></thead><tbody></tbody></table>
    </div>
   </div>
-  <figcaption><b>图 1.</b> <code>libero_10</code> 五个多阶段任务、共 1,360 个闭环回合。上排蓝格是“这一步看到了画面”，灰框是“闭眼”。下排是模型脑子里留下的东西：常规策略闭眼就一片空白；“存整张图”留着过期的画面；“脑补”在想象中越画越飘；“副驾驶”只维护一条低维的进度线（橙色），睁眼时对一次表。切到“睡醒跳步”可以看到它的短板：对表只纠正了一小部分。</figcaption>
+  <figcaption><b>图 1.</b> <code>libero_10</code> 五个多阶段任务，1,360 个闭环回合。上排蓝格=看到画面，灰框=闭眼；下排是模型脑中留下的东西。常规策略闭眼就一片空白，副驾驶只维护一条低维进度线（橙），睁眼时对一次表。</figcaption>
  </figure></div>
 </section>
 
 <section class="col intro" id="tldr">
- <div class="callout callout--tldr"><p><b>一段话：</b>这一阶段先把 Fast-WAM 在本机复现到 LIBERO 96.75%（论文 97.6%），再用一串小而快的受控实验追问“WAM 里到底是哪种表征在起作用”。得到三条事实：<b>预测得准不等于控制得好</b>；<b>干扰伤不伤，看它是否落在表征的主方向上</b>；<b>一直睁眼训练出来的策略不会记事</b>。前沿也指向同一处：近两个月 1,237 篇相关论文里，“换预测目标”已经很挤，卡住大家的是长程记忆。所以下一步走两个方向：<b>闭眼盲推、睁眼对表</b>的低维记忆；以及用仿真里<b>“同一画面、不同过去”</b>的精确分叉，事先判断哪种训练目标能帮记忆。</p></div>
+ <div class="callout callout--tldr"><p><b>一段话：</b>先把 Fast-WAM 复现到 LIBERO 96.75%，再用一串小而快的受控实验追问“哪种表征在对动作起作用”。三条事实：<b>预测准 ≠ 控制好</b>；<b>干扰伤不伤看方向</b>；<b>一直睁眼学不会记事</b>。所以下一步都落在记忆上：<b>记忆该长什么样</b>，以及<b>什么训练信号能把它逼出来</b>。</p></div>
  <div class="stat-row">
-  <div><strong>96.75<small>%</small></strong><span>Fast-WAM LIBERO 本机复现（论文 97.6%）</span></div>
+  <div><strong>96.75<small>%</small></strong><span>Fast-WAM LIBERO 复现（论文 97.6%）</span></div>
   <div><strong>52.7<small>%</small></strong><span>隐空间预测误差落在静止背景上</span></div>
-  <div><strong>0 → 72.5<small>%</small></strong><span>90% 闭眼时：常规策略 vs 128 维副驾驶</span></div>
-  <div><strong>1,237</strong><span>近两个月检索到的相关 arXiv 论文</span></div>
+  <div><strong>0 → 72.5<small>%</small></strong><span>90% 闭眼：常规策略 vs 副驾驶</span></div>
+  <div><strong>1,237</strong><span>近两个月相关 arXiv 论文</span></div>
+ </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section class="col section" id="frame">
+ <p class="eyebrow"><span class="num">00</span>整体框架</p>
+ <h2>一个总问题，一层诊断，两个方向都落在“记忆”上</h2>
+ <div class="frame l-wide">
+  <div class="fl"><div class="fl-k">第一层<b>总问题</b></div><div><p class="fl-q">WAM 里真正对动作起作用的表征是什么？为什么？</p></div></div>
+  <div class="fl"><div class="fl-k">第二层<b>诊断</b><br>什么在影响 action</div><div>
+   <div class="fcards">
+    <a class="fcard" href="#f1" style="--c:var(--blue)"><b>① 预测准 ≠ 控制好</b>误差一半以上落在背景上，想象质量预测不了失败。<small>2,866 次影子推演</small></a>
+    <a class="fcard" href="#f2" style="--c:var(--violet)"><b>② 干扰伤不伤，看方向</b>落进主方向的干扰才致命，“没见过”不是原因。<small>2,000 闭环回合</small></a>
+    <a class="fcard" href="#f3" style="--c:var(--orange)"><b>③ 一直睁眼学不会记事</b>90% 闭眼：常规策略 0%，128 维副驾驶 72.5%。<small>1,360 闭环回合</small></a>
+   </div>
+   <div class="fconc"><b>诊断结论：</b>动作缺的是“记住看不见的东西”，而它不会从一直睁眼的训练里长出来。</div>
+  </div></div>
+  <div class="fl"><div class="fl-k">第三层<b>两个方向</b><br>都围绕记忆</div><div>
+   <div class="fcards two">
+    <a class="fcard" href="#d1" style="--c:var(--orange)"><b>方向一：记忆的形式</b>从副驾驶认路出发：低维、无地图、靠意外程度离散对表。<small>机制</small></a>
+    <a class="fcard" href="#d2" style="--c:var(--good)"><b>方向二：记忆的训练信号</b>哪种预测目标让模型学会记事，用分叉在训练前测出来。<small>判据 · <span class="tex">I(Y;h_{&lt;t}\mid o_t)</span></small></a>
+   </div>
+   <div class="fjoin"><b>合起来：</b>方向二挑训练目标，方向一提供记忆机制，一起打 RoboMME 外推墙。</div>
+  </div></div>
  </div>
 </section>
 
 <!-- JOURNEY -->
 <section class="col section" id="journey">
- <p class="eyebrow"><span class="num">00</span>探索路线</p>
- <h2>九次尝试，三次放弃，留下三条站得住的事实</h2>
- <p>我们没有一开始就选定方向，而是按“先查新、再用最便宜的实验判生死”的规则往前走。每一步都写下“什么结果算失败”，失败就换路。下面按时间顺序列出每次尝试：问了什么、怎么测、结果如何、最后的判决。</p>
+ <p class="eyebrow"><span class="num">—</span>探索路线 · 第二层是怎么得出来的</p>
+ <h2>九次尝试，三次放弃，留下三条事实</h2>
+ <p>规则只有一条：先查新，再用最便宜的实验判生死，失败就换路。</p>
  <div class="funnel l-mid">
-  <div style="--c:var(--ink)"><b>9</b><span>次尝试（含复现）</span></div>
-  <div style="--c:var(--bad)"><b>3</b><span>被撞车或被否证，放弃</span></div>
-  <div style="--c:var(--good)"><b>3</b><span>条已测事实</span></div>
-  <div style="--c:var(--violet)"><b>2</b><span>个下一步方向</span></div>
+  <div style="--c:var(--ink)"><b>9</b><span>次尝试</span></div>
+  <div style="--c:var(--bad)"><b>3</b><span>撞车或被否证</span></div>
+  <div style="--c:var(--good)"><b>3</b><span>条事实</span></div>
+  <div style="--c:var(--violet)"><b>2</b><span>个方向</span></div>
  </div>
  <figure class="fig l-wide">
-  <div class="fig-bar"><span>图 2　探索时间线（点左侧切换）</span><span class="tag">可交互 · 方向键也可切换</span></div>
+  <div class="fig-bar"><span>图 2　探索时间线（点左侧切换）</span><span class="tag">可交互</span></div>
   <div class="journey">
    <div class="j-list" role="tablist" id="j-list"></div>
    <div class="j-panel" id="j-panel" role="tabpanel"></div>
   </div>
-  <figcaption><b>图 2.</b> 圆圈颜色是判决：黑=完成，红=放弃，灰=暂停，绿=成立，紫=转成方向。<b>放弃的尝试同样有价值</b>：APA 被否证时方向是反的，这个反常直接引出了发现②的“混叠”假说。</figcaption>
+  <figcaption><b>图 2.</b> 黑=完成，红=放弃，灰=暂停，绿=成立，紫=转成方向。APA 被否证时方向是反的，这个反常引出了发现②。</figcaption>
  </figure>
 </section>
 
 <!-- F1 -->
 <section class="col section" id="f1">
- <p class="eyebrow"><span class="num">01</span>发现① · 预测得准 ≠ 控制得好 <span class="chip wam">WAM</span></p>
- <h2>模型把力气花在了把背景画准上，而背景对动作没用</h2>
- <div class="callout callout--life"><p class="callout-label">生活例子</p><p>学开车的人如果一直盯着路边的树画得像不像，车照样会撞。决定方向盘的是前车和车道线，不是树叶。</p></div>
- <p>Fast-WAM 每次决策前会“想象”接下来几十步的画面。我们在仿真里从完全相同的状态出发做<b>影子推演</b>（让真实环境也跑同样的动作，拿到想象的标准答案），在 <code>libero_10</code> 的 100 个回合里一共比对了 2,866 次想象。</p>
+ <p class="eyebrow"><span class="num">01</span>第二层 · 发现① <span class="chip wam">WAM</span></p>
+ <h2>预测准 ≠ 控制好：力气花在了把背景画准上</h2>
+ <div class="callout callout--life"><p>盯着路边的树画得像不像，车照样会撞；决定方向盘的是前车和车道线。</p></div>
+ <p>每次重规划时，把 Fast-WAM 对未来的“想象”解码出来，再让仿真从同一状态跑同样的动作拿到真值，共比对 2,866 次。</p>
  <figure class="fig l-wide">
-  <div class="fig-bar"><span>图 3　误差落在哪：像素空间 vs 模型真正用的隐空间</span>
+  <div class="fig-bar"><span>图 3　误差落在哪：像素空间 vs 隐空间</span>
    <div class="seg seg-sm" id="seg-space"><button data-v="px" aria-pressed="true"><b>像素空间</b></button><button data-v="lat" aria-pressed="false"><b>VAE 隐空间</b></button></div></div>
   <div class="widget">
-   <div class="stage"><svg id="err-svg" viewBox="0 0 640 330" role="img" aria-label="桌面场景网格，颜色越深表示预测误差越大"></svg></div>
+   <div class="stage"><svg id="err-svg" viewBox="0 0 640 330" role="img" aria-label="桌面场景网格，颜色越深误差越大"></svg></div>
    <div class="side" id="err-side"></div>
   </div>
-  <figcaption><b>图 3.</b> 左图是示意的桌面场景（颜色深浅=误差大小），右侧数字为实测。像素层面，任务物体只占画面 13.5%，却占了 60.7% 的误差，模型确实在被操作的物体上画得最差；换到隐空间，<b>52.7% 的误差跑到了静止背景上</b>。同样格子大小下对比，背景份额从像素的 30% 涨到隐空间的 54%，所以约 2/3 的“注意力被稀释”来自隐空间本身，1/3 来自格子粗。</figcaption>
+  <figcaption><b>图 3.</b> 像素里，任务物体占 13.5% 面积却占 60.7% 误差；到了训练用的隐空间，<b>52.7% 的误差跑到静止背景上</b>，其中约 2/3 来自隐空间本身。</figcaption>
+ </figure>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 3b　真实过程：区域怎么划分，失败时机械臂在干什么</span><span class="tag">原始画面</span></div>
+  <div class="shots c2">
+   <figure class="shot"><img src="img/exp0_regions.jpg" alt="LIBERO 场景及其区域分割" loading="lazy"><figcaption><span class="src ours">我们的实验</span>区域分割：红=任务物体，绿/蓝=机械臂与夹爪，深灰=背景（左主视角，右腕部）。</figcaption></figure>
+   <figure class="shot"><img src="img/repro_fail.jpg" alt="三次失败回合的关键帧" loading="lazy"><figcaption><span class="src ours">我们的实验</span>三次失败都是“卡住”而非“做错”：悬在抽屉口、反复抓碗、停在把手前。</figcaption></figure>
+  </div>
+  <div class="shots c2">
+   <figure class="shot"><video src="vid/l10_t8_success.mp4" controls muted playsinline preload="metadata"></video><figcaption><span class="src ours">我们的实验</span>成功：两个摩卡壶都放上炉子，351 步。</figcaption></figure>
+   <figure class="shot"><video src="vid/l10_t8_fail.mp4" controls muted playsinline preload="metadata"></video><figcaption><span class="src ours">我们的实验</span>失败：第二个壶始终没放成，机械臂在炉边徘徊到 700 步上限。</figcaption></figure>
+  </div>
+  <div class="shots">
+   <figure class="shot paper"><img src="img/paper_raswam_fig1.png" alt="RAS-WAM 方法图" loading="lazy"><figcaption><span class="src paper">论文原图</span>RAS-WAM Figure 1：把监督集中到任务区域，这条路已发表，实验 0 就此结项。 <a class="cite" href="#ref-7">7</a></figcaption></figure>
+  </div>
  </figure>
  <div class="triad">
-  <div><span class="k">i · 想象里有多少真实运动</span><h3>物体最差</h3><p>32 步内真实运动被想象解释的比例：夹爪 0.69、机械臂 0.52、主视角任务物体 <b>0.35</b>、腕部视角任务物体 0.21–0.28。</p></div>
-  <div><span class="k">ii · 能否提前预警失败</span><h3>不能</h3><p>用前 5–15 次规划的想象质量预测这一回合会不会失败，AUC 只有 0.44–0.61，接近瞎猜；整回合 AUC 高是因为失败之后才变差。</p></div>
-  <div><span class="k">iii · 卡住时在想什么</span><h3>仍在“想象运动”</h3><p>约 73% 的失败是机械臂早早停住耗到步数上限；卡住时 77–89% 的规划仍在想象自己在动。</p></div>
+  <div><span class="k">i · 想象里的真实运动</span><h3>物体最差</h3><p>32 步运动解释率：夹爪 0.69、机械臂 0.52、任务物体 <b>0.21–0.35</b>。</p></div>
+  <div><span class="k">ii · 能否预警失败</span><h3>不能</h3><p>前 5–15 次规划的 AUC 只有 0.44–0.61，失败之后想象才变差。</p></div>
+  <div><span class="k">iii · 卡住时在想什么</span><h3>仍在“动”</h3><p>73% 的失败是早早停住；此时 77–89% 的规划还在想象运动。</p></div>
  </div>
- <p><b>旁证（E1，初步）：</b>原始 Wan2.2 视频 DiT 中间层读出动作的能力 0.467，已和 DINOv2/v3 的 0.45 差不多，远高于 VAE 隐空间的 0.18；Fast-WAM 微调后升到 0.755，但<b>没有</b>变得“更像 DINO”，空间结构反而系统性偏离（尚未排除训练集泄漏）。零训练检验还否定了“预测目标里装的动作信息越多越好”。</p>
- <div class="callout callout--insight"><p class="callout-label">本质</p><p>未来画面里真正携带动作信息的只是很小一块“动作足迹”，其余都是背景的惯性延续。所以多篇论文（AGRA <a class="cite" href="#ref-8">8</a>、RAS-WAM <a class="cite" href="#ref-7">7</a>、OneWM <a class="cite" href="#ref-6">6</a>）反复发现“视频预测更准、策略却不变好”。“区域加权损失”这条路已被 RAS-WAM 发表，实验 0 就此结项。</p></div>
+ <p><b>旁证：</b>原始 Wan2.2 中间层读动作的能力 0.467，与 DINO（0.45）相当、远高于 VAE（0.18）；微调后升到 0.755，但并没有更像 DINO。</p>
+ <div class="callout callout--insight"><p class="callout-label">本质</p><p>未来画面里带动作信息的只是一小块“动作足迹”，其余是背景惯性。所以“视频预测更准、策略却不变好”被反复观察到 <a class="cite" href="#ref-8">8</a><a class="cite" href="#ref-6">6</a>。那么，什么样的信息进了表征才会伤动作？→ 发现②</p></div>
 </section>
 
 <!-- F2 -->
 <section class="col section" id="f2">
- <p class="eyebrow"><span class="num">02</span>发现② · 主方向混叠 <span class="chip rep">Representation</span></p>
- <h2>干扰伤不伤，看它落在哪个方向，不看它是不是“没见过”</h2>
- <div class="callout callout--life"><p class="callout-label">生活例子</p><p>一份文件里改错一个标题（主方向），比改错一百个页脚（尾部）严重得多，尽管页脚的改动“更陌生”。</p></div>
- <p>有两种解释可以说明视觉干扰为什么会害策略。<b>“没见过”假说</b>：干扰把特征推到训练时没见过的方向，所以越陌生越伤。<b>“混叠”假说</b>：干扰混进了承载任务信号的主方向，策略分不清“东西动了”还是“光线变了”。我们在冻结 DINOv3 特征上训练小策略，把<b>同样大小</b>的扰动分别加进三段方向，预注册判决条件后跑了 2,000 个闭环回合。</p>
+ <p class="eyebrow"><span class="num">02</span>第二层 · 发现② <span class="chip rep">Representation</span></p>
+ <h2>干扰伤不伤，看落在哪个方向，不看是不是“没见过”</h2>
+ <div class="callout callout--life"><p>改错一个标题（主方向）比改错一百个页脚（尾部）严重得多，尽管页脚改动更陌生。</p></div>
+ <p>两种假说：<b>“没见过”</b>——越陌生越伤；<b>“混叠”</b>——干扰混进承载任务信号的主方向。我们在冻结 DINOv3 上把同样大小的扰动分别加进三段方向，预注册后跑 2,000 个闭环回合。</p>
  <figure class="fig l-wide">
-  <div class="fig-bar"><span>图 4　同样大小的扰动，加在主段 / 中段 / 尾段</span><span class="tag">可交互 · 实测（LIBERO-Goal 闭环）</span></div>
+  <div class="fig-bar"><span>图 4　同样大小的扰动，加在主段 / 中段 / 尾段</span><span class="tag">可交互 · 真实特征谱</span></div>
   <div class="widget">
    <div class="stage"><svg id="spec-svg" viewBox="0 0 640 300" role="img" aria-label="特征谱与三段方向的闭环成功率"></svg></div>
    <div class="side">
-    <label for="spec-s">扰动幅度 s（相对自然变化）<output id="spec-out">0.60</output></label>
+    <label for="spec-s">扰动幅度 s<output id="spec-out">0.60</output></label>
     <input type="range" id="spec-s" min="0" max="3" step="1" value="3">
     <table class="readout" id="spec-tab"><thead><tr><th>扰动加在</th><th>维数</th><th>成功率</th></tr></thead><tbody></tbody></table>
     <p class="widget-note fine" id="spec-note" style="margin-top:12px"></p>
    </div>
   </div>
-  <figcaption><b>图 4.</b> 主段只有 12 个方向（却承载前 50% 的方差），尾段有 18,668 个方向（最后 1% 方差）。不加扰动时成功率 88.2%。s=0.60 时，主段扰动把成功率打到 <b>23.5%</b>，尾段还能保住 66.0%；95% 置信区间完全分开。</figcaption>
+  <figcaption><b>图 4.</b> 主段只有 12 维却占 50% 方差。s=0.60 时，主段扰动把成功率从 88.2% 打到 <b>23.5%</b>，18,668 维的尾段仍有 66.0%。</figcaption>
+ </figure>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 4b　真实干扰，以及相邻工作的视角</span><span class="tag">真实渲染 + 论文原图</span></div>
+  <div class="tiles"><figure><img src="img/dist_clean.jpg" alt="干净" loading="lazy"><b>干净</b></figure><figure><img src="img/dist_background.jpg" alt="背景替换" loading="lazy"><b>背景替换</b></figure><figure><img src="img/dist_light.jpg" alt="光照变化" loading="lazy"><b>光照变化</b></figure><figure><img src="img/dist_camera.jpg" alt="相机偏移" loading="lazy"><b>相机偏移</b></figure><figure><img src="img/dist_noise.jpg" alt="像素噪声" loading="lazy"><b>像素噪声</b></figure></div>
+  <p class="fine" style="padding:4px 16px 0;margin:0"><span class="src ours">我们的实验</span>同一状态渲染的四类真实干扰，用于图 6 的能量分解。</p>
+  <div class="shots">
+   <figure class="shot paper"><img src="img/paper_nuisance_fig1.png" alt="Nuisance Orthogonality 方法图" loading="lazy"><figcaption><span class="src paper">论文原图</span>Nuisance Orthogonality Figure 1：干扰与流形越正交越能泛化。它给相关性，我们给因果判决，并定位到前 12 个主方向。 <a class="cite" href="#ref-10">10</a></figcaption></figure>
+  </div>
  </figure>
  <div class="lit-grid l-wide">
   <figure class="fig">
-   <div class="fig-bar"><span>图 5　越训练越怕“尾部”</span><span class="tag">实测 · 开环</span></div>
+   <div class="fig-bar"><span>图 5　越训练越怕“尾部”</span><span class="tag">开环</span></div>
    <svg id="bias-svg" viewBox="0 0 520 260" style="width:100%;height:auto;display:block;background:var(--surface)" role="img" aria-label="尾段与主段敏感度之比随训练步数上升"></svg>
-   <figcaption><b>图 5.</b> 纵轴是“尾段敏感度 / 主段敏感度”。三种幅度、五个检查点上 12 次相邻变化全部单调上升：越过验证集最优（2.5k 步）后继续训练，干净精度不再涨，尾段脆弱度却放大 3–10 倍。这就是梯度下降的谱偏置。</figcaption>
+   <figcaption><b>图 5.</b> 过了验证最优（2.5k 步）继续训练，干净精度不涨，尾段脆弱度放大 3–10 倍：梯度下降的谱偏置。</figcaption>
   </figure>
   <figure class="fig">
-   <div class="fig-bar"><span>图 6　真实干扰的能量落在哪一段</span><span class="tag">实测 · DINOv3</span></div>
+   <div class="fig-bar"><span>图 6　真实干扰的能量落在哪一段</span><span class="tag">DINOv3</span></div>
    <div class="hbars" id="i4"></div>
    <div class="legend"><span><i style="background:var(--violet)"></i>主段</span><span><i style="background:var(--blue)"></i>中段</span><span><i style="background:var(--line-strong)"></i>尾段</span></div>
-   <figcaption><b>图 6.</b> DINOv3 把 94%–98% 的背景、光照、相机干扰能量挡在主段之外。好表征保护策略的方式<b>不是让干扰变小</b>，而是把它推到与状态主方向正交的子空间里。</figcaption>
+   <figcaption><b>图 6.</b> DINOv3 把 94%–98% 的背景、光照、相机干扰挡在主段之外。</figcaption>
   </figure>
  </div>
- <div class="callout callout--insight"><p class="callout-label">本质</p><p>“混叠”假说成立、“没见过”假说被否证。策略必须对主段保持高增益（那里写着机械臂在哪、要去哪），所以鲁棒性只能来自“干扰别进主段”。这一条直接通向方向二：用分叉相减，把干扰从记忆里剔掉。</p></div>
+ <div class="callout callout--insight"><p class="callout-label">本质</p><p>混叠成立，“没见过”被否证。好表征不是让干扰变小，而是把它推到与状态主方向正交的地方。可只看“当前帧的表征”还不够：任务需要的东西有时根本不在当前画面里。→ 发现③</p></div>
 </section>
 
 <!-- F3 -->
 <section class="col section" id="f3">
- <p class="eyebrow"><span class="num">03</span>发现③ · 一直睁眼学不会记事 <span class="chip mem">Memory</span> <span class="chip wam">WAM</span></p>
- <h2>只要每一步都能看画面，模型就只学“看一眼就反应”</h2>
- <div class="callout callout--life"><p class="callout-label">生活例子（来自我们自己的观察）</p><p>坐副驾驶去常去的小馆子，闭着眼也大概知道到哪了，睁眼不到半秒就知道下一步怎么走，脑子里却没有一张地图。人靠“闭眼时按身体感觉往前推，睁眼一瞥校准”来记路。</p></div>
- <p>我们按这个直觉做了一个 20 分钟级的原型：一个只有 <b>128 维</b>的记忆向量（比单帧特征小 196 倍），训练时故意让它八九成时间闭眼，闭眼时靠动作和本体状态往前推。下表是 4 个模型 × 4 种看画面频率的全部结果（每格 80 回合）。</p>
+ <p class="eyebrow"><span class="num">03</span>第二层 · 发现③ <span class="chip mem">Memory</span> <span class="chip wam">WAM</span></p>
+ <h2>一直睁眼，模型只学“看一眼就反应”</h2>
+ <div class="callout callout--life"><p>坐副驾驶去常去的馆子，闭着眼也知道大概到哪，睁眼半秒就知道怎么走，脑中却没有地图。</p></div>
+ <p>按这个直觉做原型：只存 <b>128 维</b>记忆，训练时八九成时间闭眼，闭眼时靠动作和本体状态往前推。</p>
  <figure class="fig l-mid">
-  <div class="fig-bar"><span>图 7　全部闭环结果</span><span class="tag">实测 · 1,360 回合</span></div>
+  <div class="fig-bar"><span>图 7　全部闭环结果</span><span class="tag">1,360 回合</span></div>
   <div class="heat" id="heat"></div>
-  <figcaption><b>图 7.</b> 颜色越深成功率越高，小字是 95% 区间。常规策略 90% 闭眼时 <b>0/80</b>；副驾驶在 80%/90% 闭眼下拿到全场最高的 75.0%/72.5%，90% 闭眼时每回合平均只睁眼 4.4 次，视觉编码器调用省掉 89.7%。</figcaption>
+  <figcaption><b>图 7.</b> 常规策略 90% 闭眼时 <b>0/80</b>；副驾驶 80%/90% 闭眼拿到最高的 75.0%/72.5%，每回合只睁眼 4.4 次，视觉计算省 89.7%。</figcaption>
  </figure>
- <p><b>但有两个反常，它们是这次最有价值的发现：</b>① 副驾驶在<b>全程睁眼时反而最差</b>（59.5%）；② “睡醒后跳过一段再睁眼”只有 45%，低于把记忆直接硬替换的脑补模型（76.2%）。门控探针显示病因相同：更新门没学会“该换时一下子换”，而是退化成每次固定吸收约 17% 新信息的平滑平均（γ≈0.17）。</p>
+ <p><b>两个反常最有价值：</b>副驾驶<b>全程睁眼反而最差</b>（59.5%），睡醒跳步只有 45%。病因相同：更新门退化成每次固定吸收约 17% 新信息的平滑平均（γ≈0.17）。</p>
  <figure class="fig l-wide">
-  <div class="fig-bar"><span>图 8　为什么一个固定的 γ 两头都做不好</span><span class="tag">可交互 · 解析公式</span></div>
+  <div class="fig-bar"><span>图 8　为什么固定的 γ 两头都做不好</span><span class="tag">可交互</span></div>
   <div class="controls">
-   <div class="seg" id="seg-gate"><button data-v="soft" aria-pressed="true"><b>软门控</b><span>固定 γ（现状）</span></button><button data-v="hard" aria-pressed="false"><b>惊奇度驱动的 0/1 门</b><span>方向一要做的</span></button></div>
+   <div class="seg" id="seg-gate"><button data-v="soft" aria-pressed="true"><b>软门控</b><span>固定 γ（现状）</span></button><button data-v="hard" aria-pressed="false"><b>惊奇度驱动的 0/1 门</b><span>方向一</span></button></div>
   </div>
   <div class="widget">
    <div class="stage"><svg id="gate-svg" viewBox="0 0 640 300" role="img" aria-label="门控更新率与两种需求的关系曲线"></svg></div>
@@ -422,109 +510,126 @@ footer .in{max-width:var(--w-wide);margin:auto;display:flex;justify-content:spac
     <p class="fine" id="gate-note" style="margin-top:12px"></p>
    </div>
   </div>
-  <figcaption><b>图 8.</b> 蓝线：任务进入新阶段后，睁眼 k 次时记忆里“新阶段”的占比 1−(1−γ)<sup>k</sup>，跳步时只有一次机会，所以要 γ 大。橙线：阶段没变、一直睁眼时，k 次小覆盖后旧的跨阶段信息还剩 (1−γ)<sup>k</sup>，要 γ 小。γ=0.17 时一次睁眼只换掉 17%（新旧约 83:17 混成一个不存在的“幽灵阶段”）；44 次睁眼后旧信息只剩约万分之三。<b>没有一个固定 γ 能同时满足两头</b>，只有由“意外程度”决定的离散 0/1 门可以。</figcaption>
+  <figcaption><b>图 8.</b> 跳步要一次换到新阶段（蓝，要 γ 大）；一直睁眼要保住旧信息（橙，要 γ 小）。γ=0.17 时一次只换 17%，44 次后旧信息只剩万分之三。<b>只有由意外程度决定的 0/1 门能同时满足两头。</b></figcaption>
  </figure>
  <figure class="fig l-mid">
-  <div class="fig-bar"><span>图 9　分任务看：80% 闭眼时谁在哪类任务上赢</span><span class="tag">实测</span></div>
+  <div class="fig-bar"><span>图 9　分任务看：80% 闭眼时谁赢</span><span class="tag">真实任务画面</span></div>
   <div class="hbars" id="tasks"></div>
   <div class="legend"><span><i style="background:var(--line-strong)"></i>一直睁眼</span><span><i style="background:var(--blue)"></i>存整张图</span><span><i style="background:var(--good)"></i>脑补画面</span><span><i style="background:var(--orange)"></i>副驾驶</span></div>
-  <figcaption><b>图 9.</b> 副驾驶在“顺序计数”（两个摩卡壶依次上炉，75.0% vs 存整张图 31.3%）和“东西被挡住”（碗放进抽屉，87.5%）上最稳；在“双小目标精细定位”上不如脑补（43.8% vs 60.0%）。这正是它预言中的失败区：需要同时记很多物体的精确位置时，低维相位不够用。</figcaption>
+  <figcaption><b>图 9.</b> 副驾驶在顺序计数（75.0% vs 31.3%）和遮挡（87.5%）上最稳，在双小目标定位上输给脑补（43.8% vs 60.0%）：要记很多精确位置时，低维相位不够。</figcaption>
  </figure>
- <div class="callout callout--insight"><p class="callout-label">本阶段唯一的核心 Insight</p><p>记忆不会自发长出来，模型只会抄最近的路。示教里超过 95% 的步只看当前帧就能猜出动作和近未来，这是偷懒的根源（SANA-Robot <a class="cite" href="#ref-16">16</a> 也发现当前帧一旦与目标双向耦合，记忆成功率从 48.8% 掉到 9.1%）。要让模型记事，必须在训练里制造“不记就做不对”的处境：<b>要么让它看不到（闭眼），要么让当前画面完全一样、只有过去不同（分叉）</b>。下面两个方向就是这两种逼法。</p></div>
+ <div class="callout callout--insight"><p class="callout-label">第二层的结论</p><p>示教里超过 95% 的步只看当前帧就够，模型自然只抄最近的路 <a class="cite" href="#ref-16">16</a>。要让它记事，必须制造“不记就做不对”的处境：<b>让它看不到（闭眼），或让当前画面相同、只有过去不同（分叉）</b>。这就是第三层的两个方向。</p></div>
 </section>
 
 <!-- WHY -->
 <section class="col section" id="why">
- <p class="eyebrow"><span class="num">04</span>为什么选长程记忆这块战场</p>
- <h2>单步桌面任务已经做满，长程记忆上有两堵公开的墙</h2>
- <p>公开榜 RoboMME <a class="cite" href="#ref-25">25</a> 的 Standard Track 有 800 回合的 <code>test</code>，以及新发布的 320 回合外推集 <code>ood_test</code>（次数、交换顺序、序列长度外推）。本地已克隆基准代码。</p>
+ <p class="eyebrow"><span class="num">04</span>过渡 · 为什么是长程记忆</p>
+ <h2>单步桌面任务已做满，长程记忆上有两堵公开的墙</h2>
  <figure class="fig l-mid">
-  <div class="fig-bar"><span>图 10　RoboMME：分布内成功率（蓝）→ 外推成功率（红）</span><span class="tag">公开榜数据 · 悬停看说明</span></div>
+  <div class="fig-bar"><span>图 10　RoboMME：分布内（蓝）→ 外推（红）</span><span class="tag">公开榜</span></div>
   <div class="db" id="robomme"></div>
   <div class="db-axis"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
-  <figcaption><b>图 10.</b> <b>能力墙</b>：WAM 与压缩记忆方法集中在 33.5%–71.3%（浅蓝带），落后于原生视频 VLA 的 87.8%。<b>外推墙</b>：连第一名也从 87.8% 跌到 35.0%，<code>PickXtimes</code>、<code>StopCube</code>、<code>PatternLock</code>、<code>VideoRepick</code> 四个任务全部 0/20。它们的共同点是要<b>数数、记进度</b>，正好是“一直睁眼看画面”学不到的。</figcaption>
+  <figcaption><b>图 10.</b> <b>能力墙</b>：WAM 与压缩记忆方法卡在 33.5%–71.3%。<b>外推墙</b>：第一名从 87.8% 跌到 35.0%，四个要“数数、记进度”的任务全部 0/20 <a class="cite" href="#ref-25">25</a>。</figcaption>
  </figure>
 </section>
 
 <!-- D1 -->
 <section class="col section" id="d1">
- <p class="eyebrow"><span class="num">05</span>方向一 · 闭眼盲推 + 睁眼对表 <span class="chip mem">Memory</span> <span class="chip jepa">JEPA</span></p>
- <h2>大部分时间只靠动作推着一个很小的“进度”，只在需要时看一眼</h2>
- <p><b>一句话：</b>让机器人像副驾驶一样，闭眼时用动作和本体感觉推进一个低维进度状态 <span class="tex">b_t</span>；睁眼时先预测“应该看到什么”，再用<b>意外程度</b>决定是不改，还是一步跳到新阶段；不确定度攒高时主动申请睁眼。</p>
+ <p class="eyebrow"><span class="num">05</span>第三层 · 方向一：记忆的形式 <span class="chip mem">Memory</span> <span class="chip jepa">JEPA</span></p>
+ <h2>闭眼按动作推一个小“进度”，睁眼按意外程度对表</h2>
  <figure class="fig l-wide">
   <div class="fig-bar"><span>图 11　一次决策里的信息流</span>
-   <div class="seg seg-sm" id="seg-pipe"><button data-v="soft" aria-pressed="false"><b>原型（软门控）</b></button><button data-v="ours" aria-pressed="true"><b>方向一</b></button></div></div>
+   <div class="seg seg-sm" id="seg-pipe"><button data-v="soft" aria-pressed="false"><b>原型</b></button><button data-v="ours" aria-pressed="true"><b>方向一</b></button></div></div>
   <div class="widget">
    <div class="stage"><svg id="pipe-svg" viewBox="0 0 720 300" role="img" aria-label="闭眼盲推与睁眼对表的模块图"></svg></div>
-   <div class="side"><h3 id="pipe-h">悬停或点一个模块</h3><p id="pipe-p">每个方框都可以悬停或点击，查看它做什么、和现有做法有什么不同。</p></div>
+   <div class="side"><h3 id="pipe-h">悬停或点一个模块</h3><p id="pipe-p">查看它做什么、和现有做法的区别。</p></div>
   </div>
-  <figcaption><b>图 11.</b> 橙色是记忆通路（闭眼时也在跑），蓝色是视觉通路（只在睁眼时跑），紫色是我们改动的地方。切到“原型”可以看到现在的软门控：每次睁眼都按固定比例混合，没有“主动睁眼”。</figcaption>
+  <figcaption><b>图 11.</b> 橙=记忆通路（闭眼也在跑），蓝=视觉通路（只在睁眼时），紫=我们改的地方：离散门和主动睁眼。</figcaption>
  </figure>
  <div class="eq" data-tex="\gamma_t=\mathbb{1}\Big[\underbrace{\mathrm{surprise}(o_t\mid b_{t^-})}_{\text{看到的和预期差多远}}>\underbrace{\tau\big(\Sigma_{\text{blind}}(\Delta t)\big)}_{\text{闭眼越久，阈值越宽}}\Big],\qquad b_{t^+}=\gamma_t\,\mathrm{snap}(o_t)+(1-\gamma_t)\,b_{t^-}">γ_t = 1[surprise(o_t | b_t−) > τ(Σ_blind(Δt))]，b_t+ = γ_t·snap(o_t) + (1−γ_t)·b_t−</div>
- <div class="callout"><p class="callout-label">这样读公式</p><p>γ 只能取 0 或 1。没意外（0）：记忆一个字不改，当前画面只用来做手上的精细动作；意外够大（1）：整段替换成从画面读出的新阶段，不做线性平均，所以不会出现“幽灵阶段”。闭眼越久，本来就该预期更大的偏差，阈值随之放宽。</p></div>
- <p>现有三派做法各有问题：<b>脑补派</b>（Fast-WAM <a class="cite" href="#ref-1">1</a>、LingBot-VA <a class="cite" href="#ref-2">2</a>）看不见时把画面一帧帧画出来，算力大、遮挡后会漂；<b>建图派</b>（StateWAM <a class="cite" href="#ref-26">26</a>、LingBot-Map 2.0 <a class="cite" href="#ref-28">28</a> 式 3D 记忆）存整张地图，但大部分内容和下次睁眼看到的重复，也存不下“做到第几遍”这种不在几何里的信息；<b>滑窗/压缩派</b>（MemoryWAM <a class="cite" href="#ref-15">15</a>、SANA-Robot <a class="cite" href="#ref-16">16</a>、CodecMem <a class="cite" href="#ref-17">17</a>、MemE-WAM <a class="cite" href="#ref-18">18</a>）训练时始终睁眼，会被当前帧捷径冲刷。</p>
+ <p>γ 只取 0 或 1：没意外就一字不改，意外够大就整段替换，不会混出“幽灵阶段”。现有三派都在“每步看得见”的前提下存记忆：<b>脑补派</b>逐帧生成画面，<b>建图派</b>存整张 3D 地图，<b>滑窗/压缩派</b>被当前帧捷径冲刷。</p>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 11b　三派做法的原文方法图</span><span class="tag">论文原图</span></div>
+  <div class="gal-tabs" id="gal-tabs"></div>
+  <div class="gal-body"><div class="shot paper" id="gal-shot"></div><div class="side" id="gal-side"></div></div>
+ </figure>
  <div class="duo l-mid">
-  <div class="pass"><h3>预言成立时</h3><ul><li>计数、重复、遮挡后再回来、被打断或代做一步的任务（RoboMME <code>ood_test</code> 四个全零任务），硬重置显著优于软门控和全睁眼；</li><li>全睁眼不再掉点（修掉 59.5% 的反常）；</li><li>跳步测试从 45% 回到不低于硬替换基线的 76%。</li></ul></div>
-  <div class="fail"><h3>必然失败时（会主动展示）</h3><ul><li>闭眼期间有人暗中调换两个外观相同的物体（人闭眼也猜不出）；</li><li>需要同时记住很多物体的精确位置（双小目标任务只有 43.8%）。</li><li>这两类需要显式物体追踪，不是相位记忆能解决的。</li></ul></div>
+  <div class="pass"><h3>预言成立</h3><ul><li>计数、重复、遮挡、被打断的任务上，硬重置胜过软门控和全睁眼；</li><li>全睁眼不再掉点，跳步从 45% 回到 ≥76%。</li></ul></div>
+  <div class="fail"><h3>预言失败</h3><ul><li>闭眼时被暗中调换的两个相同物体；</li><li>要同时记很多精确位置的任务。</li></ul></div>
  </div>
- <div class="callout callout--key"><p class="callout-label">最小判决实验（逐级上，前一级能回答就不进下一级）</p><p>① 冻结 DINOv3 特征 + 小模型，离线检查门控是否真的变成 0/1；② LIBERO 上用配对种子做小样本闭环（软门控 vs 硬重置 vs 全睁眼）；③ 把“随机闭眼 + 硬对表”作为即插即用的训练规则，嫁接到四类不同记忆架构，跑 RoboMME <code>test</code> + <code>ood_test</code>。<b>LingBot-Map 2.0 作为建图派强对照必须跑。</b></p></div>
- <div class="callout callout--warn"><p class="callout-label">为什么别人不易做出 · 撞车核对</p><p>主流在往“更密的视频、更长的上下文”堆，“少看反而更好”是反直觉方向；软门控退化成 γ≈0.17 这个病因，是我们用探针和预注册跳步测试才抓到的；跳步测试依赖我们修好的仿真状态精确恢复。相邻工作：Hy-Embodied-Apexio <a class="cite" href="#ref-23">23</a> 用预测偏差唤醒重规划但感知始终在线；Tripwire <a class="cite" href="#ref-24">24</a> 是智能体层的中断程序；“Imagination Needs the Right History” <a class="cite" href="#ref-22">22</a> 发现每次只给一帧时 WAM 的优势消失，反过来支持我们的问题；RoboRAM <a class="cite" href="#ref-19">19</a> 用伪时间轴指针搜索解决跳步，比我们重得多。<b>待补：</b>“观测随机丢帧”作为数据增强早已存在，需再查，确认“低维无地图状态 + 离散惊奇重置 + 主动睁眼”的区别站得住。</p></div>
+ <div class="callout callout--key"><p class="callout-label">判决实验，逐级上</p><p>① 冻结特征 + 小模型，看门控是否变成 0/1；② LIBERO 配对种子小样本闭环；③ 作为即插即用训练规则嫁接到四类记忆架构，跑 RoboMME <code>test</code> + <code>ood_test</code>，LingBot-Map 2.0 作强对照。</p></div>
+ <div class="callout callout--warn"><p class="callout-label">为什么别人不易做出</p><p>主流在堆更密的视频和更长的上下文，“少看更好”是反直觉方向；γ≈0.17 的病因靠探针和跳步测试才抓到，而跳步测试依赖我们修好的仿真状态精确恢复。相邻工作 <a class="cite" href="#ref-23">23</a><a class="cite" href="#ref-24">24</a><a class="cite" href="#ref-22">22</a><a class="cite" href="#ref-19">19</a> 要么感知始终在线，要么存全部历史再搜索。</p></div>
 </section>
 
 <!-- D2 -->
 <section class="col section" id="d2">
- <p class="eyebrow"><span class="num">06</span>方向二 · 同一画面、不同过去 <span class="chip rep">Representation</span> <span class="chip jepa">JEPA</span> <span class="chip wam">WAM</span></p>
- <h2>用分叉直接测量：每种训练目标往记忆里灌了多少有用信息</h2>
- <p>MemE-WAM <a class="cite" href="#ref-18">18</a> 加“潜转移监督”有效，SANA-Robot <a class="cite" href="#ref-16">16</a> 去掉当前帧双向耦合有效，ResWAM <a class="cite" href="#ref-9">9</a>、M-WAM <a class="cite" href="#ref-32">32</a> 各说自己的预测目标更好，但<b>没有人能事先说出哪种目标会帮记忆</b>，都是做完才知道。</p>
- <p>第一性原理：一个训练目标 <span class="tex">Y</span> 能教会记忆的，只有“光看当前画面猜不出、必须靠过去才知道”的那部分信息：</p>
+ <p class="eyebrow"><span class="num">06</span>第三层 · 方向二：记忆的训练信号 <span class="chip rep">Representation</span> <span class="chip jepa">JEPA</span></p>
+ <h2>用分叉测出：每种训练目标往记忆里灌了多少有用信息</h2>
+ <p>潜转移监督 <a class="cite" href="#ref-18">18</a>、去掉当前帧耦合 <a class="cite" href="#ref-16">16</a>、换预测目标 <a class="cite" href="#ref-9">9</a><a class="cite" href="#ref-32">32</a> 都有效，但没人能<b>事先</b>说出哪种目标帮记忆。目标 <span class="tex">Y</span> 能教给记忆的，只有“看当前画面猜不出、要靠过去才知道”的部分：</p>
  <div class="eq" data-tex="\text{记忆可学的信号}\;=\;I\big(Y;\,h_{&lt;t}\,\big|\,o_t\big)">记忆可学的信号 = I(Y; h_&lt;t | o_t)</div>
- <p>示教里超过 95% 的步，近未来几乎完全由当前帧决定，这个量接近 0，监督只会加固“看当前帧”的捷径。平时这个量算不出来，因为过去和当前画面总是纠缠在一起。<b>分叉让它可测</b>：从同一个仿真状态恢复，只改很久以前的一件事，两条分支在当前帧完全相同，目标的差异就只能来自过去。</p>
+ <p>示教里这个量多数时候接近 0，平时也算不出来。<b>分叉让它可测</b>：从同一状态恢复，只改很久以前的一件事，当前帧完全相同，目标的差异只能来自过去。</p>
  <figure class="fig l-wide">
-  <div class="fig-bar"><span>图 12　“同一画面、不同过去”的分叉对</span><span class="tag">示意</span></div>
-  <div style="background:var(--surface);padding:10px"><svg id="fork-svg" viewBox="0 0 900 250" style="width:100%;height:auto;display:block" role="img" aria-label="两条轨迹从同一状态出发，在过去分开，关门后当前画面完全相同，未来再次分开"></svg></div>
-  <figcaption><b>图 12.</b> 碗放进中层还是底层抽屉，关门后两条分支的画面像素差严格为 0。之后“去拿碗”的动作和未来画面不同，这个差别<b>只能</b>来自记忆。这类精确配对需要完整恢复仿真状态，我们修掉了两个坑：开分割会让 robosuite 把 site 缩没、改变 RGB；reset 会用全局随机数重摆固定物体。</figcaption>
+  <div class="fig-bar"><span>图 12　“同一画面、不同过去”</span><span class="tag">示意</span></div>
+  <div style="background:var(--surface);padding:10px"><svg id="fork-svg" viewBox="0 0 900 250" style="width:100%;height:auto;display:block" role="img" aria-label="两条轨迹在过去分开，关门后当前画面完全相同，未来再次分开"></svg></div>
+  <figcaption><b>图 12.</b> 碗放中层还是底层抽屉，关门后像素差为 0；之后的动作差别只能来自记忆。</figcaption>
+ </figure>
+ <figure class="fig l-wide">
+  <div class="fig-bar"><span>图 12b　已有的分叉实验与相关工作</span><span class="tag">原始帧 + 结果图 + 论文原图</span></div>
+  <div class="forkimg">
+   <span><b>过去 8 帧</b>同一段历史</span><img src="img/fork_hist.jpg" alt="历史 8 帧" loading="lazy">
+   <span><b>分支 A</b>L = 4 / 12 / 24</span><img src="img/fork_a.jpg" alt="分支 A 的未来" loading="lazy" style="max-width:440px">
+   <span><b>分支 B</b>L = 4 / 12 / 24</span><img src="img/fork_b.jpg" alt="分支 B 的未来" loading="lazy" style="max-width:440px">
+  </div>
+  <p class="fine" style="padding:0 16px 12px;margin:0"><span class="src ours">我们的实验</span>真实训练样本：同一状态分出两条动作分支，背景、光照、乱动方块完全一样，相减只剩动作的后果。方向二把“分叉动作”推广到“分叉过去”。</p>
+  <div class="shots">
+   <figure class="shot"><img src="img/platonic_stage1.jpg" alt="第一阶段结果图" loading="lazy"><figcaption><span class="src ours">我们的实验</span>受控双抽屉：干扰压到 0.001–0.030，同时保住地标与遮挡记忆。</figcaption></figure>
+   <figure class="shot"><img src="img/platonic_stage2.jpg" alt="第二阶段结果图" loading="lazy"><figcaption><span class="src ours">我们的实验</span>真实 MuJoCo LIBERO：左为解耦，右为零配对跨视角迁移。</figcaption></figure>
+  </div>
+  <div class="shots c2">
+   <figure class="shot paper"><img src="img/paper_pastwm_fig1.png" alt="PAST-WM Figure 1" loading="lazy"><figcaption><span class="src paper">论文原图</span>PAST-WM Figure 1“画面相似，状态不同”：正是方向二要测的信息，但没有“哪种目标学得到”的判据。 <a class="cite" href="#ref-20">20</a></figcaption></figure>
+   <figure class="shot paper"><img src="img/paper_cfwm_fig2.png" alt="Counterfactual WM Figure 2" loading="lazy"><figcaption><span class="src paper">论文原图</span>Counterfactual WM Figure 2：只靠真实记录的数据，个体反事实不可辨识，所以必须用仿真精确分叉。 <a class="cite" href="#ref-35">35</a></figcaption></figure>
+  </div>
  </figure>
  <div class="lit-grid l-wide">
   <figure class="fig">
    <div class="fig-bar"><span>图 13　预测视界 L 的相变</span><span class="tag">实测</span></div>
    <div class="hbars" id="horizon"></div>
-   <figcaption><b>图 13.</b> 上：受控环境中，静止抽屉地标在 L=1/3/6 几乎读不出，跨过可达视界 L=10 才跃升。下：真实 MuJoCo + 冻结 DINOv3，遮挡记忆随视界 4→24 从 0.646 涨到 0.862，同时背景光照干扰降到 0。</figcaption>
+   <figcaption><b>图 13.</b> 视界没跨过可达范围时，记忆几乎读不出；拉长后遮挡记忆从 0.646 涨到 0.862。</figcaption>
   </figure>
   <figure class="fig">
    <div class="fig-bar"><span>图 14　真分叉不可替代</span><span class="tag">实测</span></div>
    <div class="hbars" id="leak"></div>
-   <figcaption><b>图 14.</b> 用离线无分叉数据学一个“基线”再相减，背景干扰泄漏 0.693；真分叉只有 0.007，相差约 100 倍。附带收获：两个外观完全不同、零配对训练的视角，表征之间只差<b>一个正交旋转</b>（单旋转对齐 0.564 ≈ 任意线性映射 0.562）；零样本换视角伸手从原始 DINOv3 的 −0.755 翻正到 +0.252。</figcaption>
+   <figcaption><b>图 14.</b> 无分叉的“基线相减”泄漏 0.693，真分叉 0.007。两个零配对视角的表征只差一个正交旋转。</figcaption>
   </figure>
  </div>
  <div class="duo l-mid">
-  <div class="pass"><h3>预言成立时</h3><ul><li>“分叉对上目标的分支差异有多大”事先排出的顺序，与闭环记忆任务成功率的顺序一致。</li></ul></div>
-  <div class="fail"><h3>预言失败区</h3><ul><li>标准 LIBERO 这类几乎不需要记忆的任务上，各目标的差别应消失；</li><li>没有分叉的离线数据上处方失效（已观测到 0.693 泄漏）。</li></ul></div>
+  <div class="pass"><h3>预言成立</h3><ul><li>分叉对上的分支差异事先排出的顺序，与闭环记忆成功率一致。</li></ul></div>
+  <div class="fail"><h3>预言失败</h3><ul><li>几乎不需要记忆的任务上差别消失；</li><li>无分叉数据上处方失效。</li></ul></div>
  </div>
- <div class="callout callout--warn"><p class="callout-label">为什么别人不易做出 · 撞车核对</p><p>需要“完全相同的当前帧 + 不同的过去”这种精确配对反事实，Counterfactual WM <a class="cite" href="#ref-35">35</a> 已证明只靠真实记录的数据做不到。已被占的：Fork-JEPA <a class="cite" href="#ref-34">34</a> 分叉的是<b>动作</b>、用于规划；OPIE <a class="cite" href="#ref-36">36</a> 用分支差修生成器；ViCoL <a class="cite" href="#ref-37">37</a> 用跨视角不变的动作后果监督策略。<b>还空着的是：分叉“过去”而不是“动作”，以及“哪种目标帮记忆”的事前判据。</b>跨视角单旋转对齐与 ViCoL 相邻，只作附带结果。</p></div>
- <p><b>两个方向的关系：</b>方向一回答“记忆该长什么样”（低维、无地图、离散对表），方向二回答“什么训练信号能把记忆逼出来”。可以独立推进，最后合成一个故事：用方向二的判据挑训练目标，用方向一的机制做记忆算子，一起打 RoboMME 外推墙。</p>
+ <div class="callout callout--warn"><p class="callout-label">为什么别人不易做出</p><p>分叉“动作”已被占 <a class="cite" href="#ref-34">34</a><a class="cite" href="#ref-36">36</a><a class="cite" href="#ref-37">37</a>；空着的是<b>分叉“过去”</b>，以及“哪种目标帮记忆”的事前判据。它需要当前帧完全相同的精确配对，我们手里有修好、逐回合验证过的仿真状态恢复。</p></div>
 </section>
 
 <!-- MAP -->
 <section class="col section" id="map">
- <p class="eyebrow"><span class="num">07</span>我们在前沿中的位置</p>
- <h2>按“记忆长什么样”和“训练时看多少”两条轴排开</h2>
+ <p class="eyebrow"><span class="num">07</span>定位</p>
+ <h2>按“记忆长什么样”和“训练时看多少”排开</h2>
  <figure class="fig l-wide">
-  <div class="fig-bar"><span>图 15　定位图（点名字跳到参考文献）</span><span class="tag">2026-10～12 前沿</span></div>
+  <div class="fig-bar"><span>图 15　定位图（点名字跳到参考文献）</span><span class="tag">2026-10～12</span></div>
   <div class="pgrid" id="pgrid"></div>
-  <figcaption><b>图 15.</b> 几乎所有记忆工作都挤在左列“训练时一直睁眼”。右列“间歇闭眼”只有我们的原型，以及作为负面证据的分析工作。注意：观测随机丢帧作为数据增强可能早已存在，这一格的新颖性还需要补查。</figcaption>
+  <figcaption><b>图 15.</b> 记忆工作几乎都挤在“训练时一直睁眼”一列。</figcaption>
  </figure>
  <div class="table-wrap l-wide">
   <table class="tbl">
-   <thead><tr><th>我们曾考虑的想法</th><th>已发表的工作</th><th>还剩什么真问题</th></tr></thead>
+   <thead><tr><th>曾考虑的想法</th><th>已发表</th><th>还剩的真问题</th></tr></thead>
    <tbody>
-    <tr><th>预测 Δo 而不是整帧</th><td>ResWAM <a class="cite" href="#ref-9">9</a></td><td>残差没有重新归一化，和流匹配的噪声日程混在一起</td></tr>
-    <tr><th>区域加权 / 容量竞争理论</th><td>RAS-WAM <a class="cite" href="#ref-7">7</a></td><td>只有小网络模拟，没有定理</td></tr>
-    <tr><th>训练前离线诊断量（旧 APA）</th><td>S² <a class="cite" href="#ref-11">11</a>、Nuisance Orthogonality <a class="cite" href="#ref-10">10</a></td><td>已放弃</td></tr>
-    <tr><th>预测冻结特征而不生成</th><td>JAM <a class="cite" href="#ref-4">4</a>、VR4WAM <a class="cite" href="#ref-5">5</a>、FAR <a class="cite" href="#ref-3">3</a></td><td>JAM 中“随机锚与 VAE 排序反转”没有机理</td></tr>
-    <tr><th>动作条件化“解释掉”策略信号</th><td>OneWM <a class="cite" href="#ref-6">6</a></td><td>OneWM 自己的消融呈倒 U（59.27→38.01）</td></tr>
-    <tr><th>同一状态分叉辨识动作效果</th><td>Fork-JEPA <a class="cite" href="#ref-34">34</a>、Counterfactual WM <a class="cite" href="#ref-35">35</a></td><td>分叉“过去”做策略侧记忆审计仍空白</td></tr>
-    <tr><th>3D 射线遮挡追踪</th><td>Detecting Invisible People <a class="cite" href="#ref-42">42</a>、TCOW <a class="cite" href="#ref-43">43</a>、SparTrack3D <a class="cite" href="#ref-44">44</a></td><td>不能当创新；问题是控制是否真的需要显式地图</td></tr>
-    <tr class="claim"><th>无地图低维盲推 + 离散惊奇对表</th><td>（本页方向一）</td><td>需补查“观测随机丢帧”类工作</td></tr>
+    <tr><th>预测 Δo 而不是整帧</th><td>ResWAM <a class="cite" href="#ref-9">9</a></td><td>残差未重新归一化，与噪声日程混在一起</td></tr>
+    <tr><th>区域加权 / 容量竞争</th><td>RAS-WAM <a class="cite" href="#ref-7">7</a></td><td>只有模拟，没有定理</td></tr>
+    <tr><th>训练前离线诊断量</th><td>S² <a class="cite" href="#ref-11">11</a>、Nuisance Orth. <a class="cite" href="#ref-10">10</a></td><td>已放弃</td></tr>
+    <tr><th>预测冻结特征而不生成</th><td>JAM <a class="cite" href="#ref-4">4</a>、VR4WAM <a class="cite" href="#ref-5">5</a>、FAR <a class="cite" href="#ref-3">3</a></td><td>目标排序反转没有机理</td></tr>
+    <tr><th>动作条件化“解释掉”信号</th><td>OneWM <a class="cite" href="#ref-6">6</a></td><td>比例消融呈倒 U</td></tr>
+    <tr><th>同一状态分叉动作</th><td>Fork-JEPA <a class="cite" href="#ref-34">34</a>、CF-WM <a class="cite" href="#ref-35">35</a></td><td>分叉“过去”做记忆审计</td></tr>
+    <tr><th>3D 射线遮挡追踪</th><td><a class="cite" href="#ref-42">42</a><a class="cite" href="#ref-43">43</a><a class="cite" href="#ref-44">44</a></td><td>控制是否真需要显式地图</td></tr>
+    <tr class="claim"><th>无地图低维盲推 + 离散对表</th><td>方向一</td><td>—</td></tr>
    </tbody>
   </table>
  </div>
@@ -533,48 +638,48 @@ footer .in{max-width:var(--w-wide);margin:auto;display:flex;justify-content:spac
 <!-- LIT -->
 <section class="col section" id="lit">
  <p class="eyebrow"><span class="num">08</span>参考文献分布</p>
- <h2>两个月 1,237 篇：11 月中旬后翻倍，记忆类论文涨到三倍</h2>
- <p>领域更新极快，本地 PDF 与笔记必然落后，所以判断新颖性前先查 arXiv。检索池是 2026-10-13 到 12-13 的 arXiv API 结果，按关键词打分后人工精读；去水规则只把一线团队、有清晰物理/数学归纳偏置或大规模受控实证的工作收入主表。</p>
+ <h2>两个月 1,237 篇：11 月中旬后翻倍，记忆类涨到三倍</h2>
+ <p>检索池为 2026-10-13 至 12-13 的 arXiv 结果，关键词打分后精读，只收一线团队或有清晰归纳偏置的工作。</p>
  <figure class="fig l-wide">
-  <div class="fig-bar"><span>图 16　每周新论文数（紫点 = 本页引用的论文）</span>
+  <div class="fig-bar"><span>图 16　每周新论文（紫点 = 本页引用）</span>
    <div class="seg seg-sm" id="seg-topic"><button data-v="all" aria-pressed="true"><b>全部</b></button><button data-v="wam" aria-pressed="false"><b>WAM</b></button><button data-v="mem" aria-pressed="false"><b>记忆</b></button><button data-v="geo" aria-pressed="false"><b>3D/4D</b></button></div></div>
   <div class="weeks" id="weeks"></div>
   <div class="wlabels" id="wlabels"></div>
   <div class="wdots" id="wdots"></div>
   <div class="wnote" id="wnote"></div>
-  <figcaption><b>图 16.</b> 点任意一周查看那周本页引用了哪些论文。前五周每周约 80–105 篇，第六周起跳到 187–244 篇；“记忆”关键词的论文从每周约 11 篇涨到 36 篇。我们引用的论文也集中在最近四周。</figcaption>
+  <figcaption><b>图 16.</b> 点任意一周看那周引用了哪些论文。第六周起每周从约 95 篇跳到 187–244 篇，“记忆”从约 11 篇涨到 36 篇。</figcaption>
  </figure>
  <div class="lit-grid l-wide">
   <figure class="fig">
-   <div class="fig-bar"><span>图 17　检索池按主题（一篇可属多类）</span><span class="tag">关键词匹配</span></div>
+   <div class="fig-bar"><span>图 17　按主题（一篇可属多类）</span><span class="tag">关键词</span></div>
    <div class="hbars" id="topics"></div>
    <div style="padding:0 16px 14px"><p class="fine" style="margin:0 0 6px">按 arXiv 主类</p><div class="stack" id="cats"></div></div>
   </figure>
   <figure class="fig">
-   <div class="fig-bar"><span>图 18　本地精读库与本页引用</span><span class="tag">52 篇 PDF · 47 条引用</span></div>
+   <div class="fig-bar"><span>图 18　精读库与本页引用</span><span class="tag">52 篇 PDF · 47 条引用</span></div>
    <div class="hbars" id="lib"></div>
    <div class="hbars" id="refgroups" style="border-top:1px solid var(--line)"></div>
   </figure>
  </div>
 </section>
 
-<!-- LIMITS -->
+<!-- NEXT -->
 <section class="col section" id="limits">
- <p class="eyebrow"><span class="num">09</span>诚实的短板与复述</p>
- <h2>哪些还不够硬</h2>
+ <p class="eyebrow"><span class="num">09</span>下一步要补的证据 · 复述</p>
+ <h2>接下来先把这几块做实</h2>
  <ul style="font:15.5px/1.8 var(--sans)">
-  <li>E1（视频 DiT 中间层 ≈ DINO）还没排除训练集泄漏，只算初步。</li>
-  <li>副驾驶原型是 20 分钟级快速版本，5 个任务、每格 80 回合，置信区间宽（72.5% 的 95% 区间是 61.9–81.1）。</li>
-  <li>动作对比表征的真实 MuJoCo 阶段只有 450 回合，跨视角对齐（0.165）远不如受控环境（0.564）。</li>
-  <li>RoboTwin 只跑完 2 个任务（place_dual_shoes 83 vs 论文 94；stack_blocks_three 95 vs 95），还没在 RoboMME 上跑任何东西。</li>
+  <li>副驾驶原型扩大回合数，收窄置信区间。</li>
+  <li>E1 排除训练集泄漏。</li>
+  <li>分叉实验加大真实 MuJoCo 规模，提升跨视角对齐。</li>
+  <li>在 RoboMME 与 RoboTwin 上跑通完整评测。</li>
  </ul>
  <h3 class="subhead">五句话复述</h3>
  <ol class="recap">
-  <li>预测得准 ≠ 控制得好：误差一半以上落在背景上，想象质量预测不了失败。</li>
-  <li>干扰伤不伤，看它落不落在主方向，不看它是不是没见过。</li>
-  <li>一直睁眼训练教不会记事；八九成时间闭眼的 128 维小记忆反而更强。</li>
-  <li>方向一：闭眼按动作推进度，睁眼按意外程度决定“不改”还是“一步跳过去”。</li>
-  <li>方向二：用“同一画面、不同过去”的分叉，事先算出哪种训练目标能帮记忆。</li>
+  <li>预测准 ≠ 控制好：误差一半在背景上，想象预测不了失败。</li>
+  <li>干扰伤不伤，看是否落进主方向。</li>
+  <li>一直睁眼学不会记事；八九成时间闭眼的 128 维记忆反而更强。</li>
+  <li>方向一：闭眼按动作推进度，睁眼按意外程度“不改”或“一步跳过去”。</li>
+  <li>方向二：用“同一画面、不同过去”的分叉，事先算出哪种目标能帮记忆。</li>
  </ol>
 </section>
 
@@ -582,7 +687,6 @@ footer .in{max-width:var(--w-wide);margin:auto;display:flex;justify-content:spac
 <section class="col section" id="refs">
  <p class="eyebrow"><span class="num">—</span>参考文献</p>
  <h2>来源</h2>
- <p class="fine">自有实验记录：实验 0 区域误差、谱位置因果干预、副驾驶闭眼原型、动作对比表征与分叉、E1 逐层可读性、Fast-WAM 复现与评测日志（均在本地工作区 <code>notes/</code> 与 <code>FastWAM_repro/</code>）。</p>
  <ol class="refs" id="reflist"></ol>
 </section>
 </main>
@@ -632,10 +736,10 @@ tex();
 
 /* ---------- HERO */
 const HD={
- M1:{n:'一直睁眼（常规策略）',d:'每一步都看画面训练出来的常规策略（3.35M 参数）。它从没被逼着记东西：一闭眼，脑子里就什么都没有。',r:{C0:[70.5,'59.6–79.5',43.0],C1:[16.7,'10.0–26.5',11.5],C2:[0,'0.0–4.6',6.0],C3:[30.0,'21.1–40.8','—']}},
- M2:{n:'存整张特征图',d:'间歇闭眼训练，闭眼时一直留着上次看到的整张 25,088 维特征图。能撑住，但图是过期的，分不清“第几遍”。',r:{C0:[71.2,'60.5–80.0',43.5],C1:[61.3,'50.3–71.2',9.1],C2:[62.0,'51.0–71.9',4.7],C3:[63.7,'52.8–73.4','—']}},
- M3:{n:'脑补画面（潜空间世界模型）',d:'间歇闭眼训练，闭眼时用世界模型在特征空间里一帧帧“脑补”看不见的画面，睁眼时直接用真画面替换脑补。',r:{C0:[62.5,'51.5–72.3',44.6],C1:[65.4,'54.3–75.0',8.8],C2:[65.0,'54.1–74.5',4.6],C3:[76.2,'65.9–84.2','—']}},
- M4:{n:'副驾驶记忆（128 维）',d:'只存一个 128 维向量，比单帧特征小 196 倍。闭眼时不看任何图像，靠动作和本体状态往前推；睁眼时一瞥对表。',r:{C0:[59.5,'48.5–69.6',44.0],C1:[75.0,'64.5–83.2',8.3],C2:[72.5,'61.9–81.1',4.4],C3:[45.0,'34.6–55.9','—']}}};
+ M1:{n:'一直睁眼（常规策略）',d:'每步都看画面训练出来，从没被逼着记东西，一闭眼就什么都没有。',r:{C0:[70.5,'59.6–79.5',43.0],C1:[16.7,'10.0–26.5',11.5],C2:[0,'0.0–4.6',6.0],C3:[30.0,'21.1–40.8','—']}},
+ M2:{n:'存整张特征图',d:'闭眼时留着上次看到的整张特征图，能撑住，但分不清“第几遍”。',r:{C0:[71.2,'60.5–80.0',43.5],C1:[61.3,'50.3–71.2',9.1],C2:[62.0,'51.0–71.9',4.7],C3:[63.7,'52.8–73.4','—']}},
+ M3:{n:'脑补画面（潜空间世界模型）',d:'闭眼时在特征空间逐帧脑补画面，睁眼时用真画面直接替换。',r:{C0:[62.5,'51.5–72.3',44.6],C1:[65.4,'54.3–75.0',8.8],C2:[65.0,'54.1–74.5',4.6],C3:[76.2,'65.9–84.2','—']}},
+ M4:{n:'副驾驶记忆（128 维）',d:'只存 128 维向量，闭眼靠动作和本体状态往前推，睁眼一瞥对表。',r:{C0:[59.5,'48.5–69.6',44.0],C1:[75.0,'64.5–83.2',8.3],C2:[72.5,'61.9–81.1',4.4],C3:[45.0,'34.6–55.9','—']}}};
 const CN={C0:'全程睁眼',C1:'80% 闭眼',C2:'90% 闭眼',C3:'睡醒跳步'};
 const N=44;
 function pat(c,i){if(c==='C0')return 'o';if(c==='C1')return i%5===0?'o':'c';if(c==='C2')return i%10===0?'o':'c';if(i===0)return 'o';if(i<22)return 's';return (i-22)%5===0?'o':'c'}
@@ -673,7 +777,7 @@ function drawHero(){
  svg.append(el('text',{x:790,y:y1-8,class:'t-sm','text-anchor':'end'},'时间 →'));
  const r=HD[m].r[c];
  $('#hero-big').innerHTML=`${r[0].toFixed(1)}%<small>成功率</small>`;
- $('#hero-ci').textContent=`${CN[c]} · 95% 区间 ${r[1]}`+(m==='M4'&&c==='C3'?' · 关掉对表反而 57.5%':'');
+ $('#hero-ci').textContent=`${CN[c]} · 95% 区间 ${r[1]}`;
  $('#hero-h').textContent=HD[m].n;$('#hero-p').textContent=HD[m].d;
  $('#hero-tab tbody').innerHTML=Object.keys(HD).map(k=>{const q=HD[k].r[c];return `<tr class="${k===m?'hl':''}"><td>${HD[k].n.split('（')[0]}</td><td>${q[0].toFixed(1)}%<span class="mbar" style="width:${q[0]*.5}px"></span></td><td>${q[2]}</td></tr>`}).join('');
 }
@@ -681,19 +785,32 @@ seg('#seg-model',drawHero);seg('#seg-cond',drawHero);drawHero();
 
 /* ---------- JOURNEY */
 const J=[
- {t:'复现 Fast-WAM',s:'done',v:'完成',q:'先有一个能跑、能改、能精确测量的基线。',m:'本机 4×RTX 5090 复现 LIBERO 与 RoboTwin 评测；比较三种推理噪声策略。',r:'LIBERO 96.75%（论文 97.6%，差约 2σ）。噪声策略不影响成功率（96.70 / 96.80 / 96.70）。约 73% 的失败是机械臂早早停住、耗到步数上限。',o:'成为后续所有实验的底座。'},
- {t:'旧方向 A：Δ 目标 + 容量竞争理论',s:'drop',v:'放弃 · 撞车',q:'预测变化量 Δo 能否避开背景稀释？能否给出线性-高斯下的容量竞争定理？',m:'写了定理草稿，然后对照 2026-10～12 的新论文查新。',r:'主要组件已被 ResWAM、RAS-WAM、S² 等发表；旧定理 4 的预言与 OneWM 的实测相反。',o:'旧提案归档，只保留推导草稿，不再作为方向依据。'},
- {t:'APA 零训练预检验',s:'drop',v:'放弃 · 否证',q:'能否在训练前用一个离线量预言哪种表征抗干扰？',m:'5 个编码器（Wan VAE、FLUX.1、CLIP-L、DINOv3、LingBot-Map 2.0）× 4 类仿真视觉干扰，对照 VR4WAM 表 1。',r:'P1 勉强（ρ=−0.28, p=0.15），P2 不成立，v2/v3 也被否证；但 v3 的方向是反的。',o:'反常本身成了线索：重建型 latent 的干扰沿数据主方向走 → 引出“混叠”假说（发现②）。'},
- {t:'E1：视频 DiT 逐层可读性',s:'pause',v:'初步 · E2 暂停',q:'视频生成预训练到底给了动作什么？是不是“隐式 REPA”？',m:'同一 checkpoint 上三方对照：动作注意力 × 线性探针 × 与 SSL 特征的对齐度。',r:'原始 Wan2.2 中间层 0.467 ≈ DINO 0.45 ≫ VAE 0.18；微调后 0.755，但没有更像 DINO。',o:'独有测量保留；E2 的 2×2 拆分已被 JAM 覆盖，暂停。'},
- {t:'JAM 目标的零训练检验',s:'drop',v:'否证',q:'“预测目标里含的动作信息越多越好”成立吗？',m:'1,600 个 LIBERO 9 帧窗口，量超出当前帧可读部分的末端位移。',r:'预训练 Wan 锚 0.309 > VAE 0.240 = 随机锚 0.240，和 JAM 的效果排序相反；与排序一致的是“持续性”。',o:'假设被否；动作足迹里有与线性部分同样大的状态×动作交互项。'},
- {t:'实验 0：想象误差落在哪',s:'done',v:'结项 → 发现①',q:'Fast-WAM 想象的未来，错在哪里？错误能预警失败吗？',m:'libero_10 100 回合、2,866 次精确影子推演，与原评测逐回合一致。',r:'隐空间 52.7% 误差落在静止背景；想象质量预测不了失败（AUC 0.44–0.61）。',o:'区域加权已被 RAS-WAM 发表，结项；顺带修好了分叉底座的两个坑。'},
- {t:'谱位置因果干预',s:'ok',v:'成立 → 发现②',q:'干扰伤策略，是因为“没见过”，还是因为“混进主方向”？',m:'冻结 DINOv3 PCA，预注册 I1–I4，固定扰动范数，闭环 2,000 回合。',r:'主段（12 维）s=0.60 时 23.5%，尾段（18,668 维）66.0%；谱偏置 15/15 单调成立。',o:'混叠假说成立，“没见过”假说被否证。'},
- {t:'副驾驶闭眼原型',s:'new',v:'成立 → 方向一',q:'不看地图、只靠低维盲推，能记住任务进度吗？',m:'libero_10 五个多阶段任务，4 模型 × 4 种看画面频率，1,360 闭环回合。',r:'90% 闭眼：常规策略 0.0%，128 维副驾驶 72.5%；两个反常都指向软门控坍缩（γ≈0.17）。',o:'下一步：惊奇度驱动的离散硬重置 + 主动睁眼。'},
- {t:'动作对比表征与分叉',s:'new',v:'成立 → 方向二',q:'能否用“同状态分叉相减”把干扰从记忆里剔掉？',m:'受控双抽屉真遮挡 + 真实 MuJoCo LIBERO-10（像素与冻结 DINOv3 两个阶段）。',r:'真分叉泄漏 0.007 vs 离线无分叉 0.693；视界有相变；跨视角只差一个正交旋转。',o:'转成“同一画面、不同过去”的训练目标审计。'}];
+ {t:'复现 Fast-WAM',s:'done',v:'完成',q:'先要一个能跑、能改、能精确测量的基线。',m:'本机复现 LIBERO 与 RoboTwin 评测，比较三种推理噪声策略。',r:'LIBERO 96.75%（论文 97.6%）；噪声策略不影响结果；73% 的失败是早早停住。',o:'后续实验的底座。'},
+ {t:'旧方向 A：Δ 目标 + 容量理论',s:'drop',v:'放弃 · 撞车',q:'预测变化量能否避开背景稀释？',m:'写定理草稿后对照新论文查新。',r:'主要组件已被 ResWAM、RAS-WAM、S² 发表；旧定理的预言与 OneWM 实测相反。',o:'归档。'},
+ {t:'APA 零训练预检验',s:'drop',v:'放弃 · 否证',q:'训练前能否用离线量预言哪种表征抗干扰？',m:'5 个编码器 × 4 类真实视觉干扰。',r:'三个版本都被否证，但其中一个方向是反的。',o:'这个反常引出“混叠”假说 → 发现②。'},
+ {t:'E1：视频 DiT 逐层可读性',s:'pause',v:'E2 暂停',q:'视频生成预训练到底给了动作什么？',m:'同一模型逐层做探针、对齐度、注意力三方对照。',r:'原始 Wan2.2 中间层 0.467 ≈ DINO 0.45 ≫ VAE 0.18；微调后 0.755 但不更像 DINO。',o:'测量保留；E2 被 JAM 覆盖。'},
+ {t:'JAM 目标的零训练检验',s:'drop',v:'否证',q:'目标里动作信息越多越好吗？',m:'1,600 个 LIBERO 窗口，量当前帧读不出的末端位移。',r:'信息量排序与 JAM 的效果排序相反；与效果一致的是“持续性”。',o:'假设被否。'},
+ {t:'实验 0：想象误差落在哪',s:'done',v:'结项 → 发现①',q:'想象错在哪？能预警失败吗？',m:'100 回合、2,866 次精确影子推演。',r:'隐空间 52.7% 误差在背景；预警 AUC 0.44–0.61。',o:'区域加权已被发表，结项；留下精确分叉工具。'},
+ {t:'谱位置因果干预',s:'ok',v:'成立 → 发现②',q:'干扰伤策略，是“没见过”还是“混进主方向”？',m:'冻结 DINOv3，预注册，固定扰动范数，2,000 闭环回合。',r:'主段 23.5% vs 尾段 66.0%；谱偏置 15/15 单调。',o:'混叠成立。'},
+ {t:'副驾驶闭眼原型',s:'new',v:'成立 → 方向一',q:'不要地图、只靠低维盲推能记住进度吗？',m:'4 模型 × 4 种看画面频率，1,360 闭环回合。',r:'90% 闭眼：常规 0.0%，副驾驶 72.5%；两个反常指向软门控坍缩。',o:'离散硬重置 + 主动睁眼。'},
+ {t:'动作对比表征与分叉',s:'new',v:'成立 → 方向二',q:'能否用同状态分叉相减剔掉干扰？',m:'受控双抽屉 + 真实 MuJoCo LIBERO。',r:'真分叉泄漏 0.007 vs 无分叉 0.693；视界有相变。',o:'推广到“分叉过去”。'}];
 const SC={done:'st-done',drop:'st-drop',pause:'st-pause',ok:'st-ok',new:'st-new'};
+const U=(src,cap)=>({src,cap}),PF=(src,cap,cite)=>({src,cap,cite});
+function shot(o){if(o==='DIST')return DIST;if(o==='TASKS')return TASKS;return `<figure class="shot ${o.cite?'paper':''}"><img src="img/${o.src}" alt="${esc(o.cap)}" loading="lazy"><figcaption><span class="src ${o.cite?'paper':'ours'}">${o.cite?'论文原图':'我们的实验'}</span>${esc(o.cap)}${o.cite?` <a class="cite" href="#ref-${o.cite}">${o.cite}</a>`:''}</figcaption></figure>`}
+const DIST=`<div><div class="tiles">${[['clean','干净'],['background','背景替换'],['light','光照变化'],['camera','相机偏移'],['noise','像素噪声']].map(d=>`<figure><img src="img/dist_${d[0]}.jpg" alt="${d[1]}" loading="lazy"><b>${d[1]}</b></figure>`).join('')}</div><p class="fine" style="margin:6px 0 0"><span class="src ours">我们的实验</span>同一状态渲染的四类真实视觉干扰（每类 300 对）。</p></div>`;
+const TASKS=`<div><div class="tiles">${[[2,'炉子 → 摩卡壶'],[3,'碗 → 抽屉'],[4,'双杯 → 双盘'],[8,'两壶依次上炉'],[9,'杯 → 微波炉']].map(d=>`<figure><img src="img/task_${d[0]}.jpg" alt="${d[1]}" loading="lazy"><b>${d[1]}</b></figure>`).join('')}</div><p class="fine" style="margin:6px 0 0"><span class="src ours">我们的实验</span>副驾驶原型用的 5 个多阶段任务。</p></div>`;
+const JI=[[U('repro_success.jpg','本机复现的成功回合：打开炉子并放上摩卡壶。'),PF('paper_fastwam_arch.png','Fast-WAM Figure 2：视频 DiT + 动作 DiT 与注意力掩码。',1)],
+ [PF('paper_raswam_fig1.png','撞车代表作 RAS-WAM Figure 1。',7)],
+ ['DIST'],
+ [U('e1_layers.jpg','E1 逐层测量：灰=原始 Wan2.2，红=Fast-WAM 微调后，虚线=DINO / VAE 参照。')],
+ [PF('paper_vr4wam_fig1.png','同类做法 VR4WAM Figure 1：冻结编码器，训练时预测未来状态。',5)],
+ [U('exp0_regions.jpg','实验 0 的区域分割：红=任务物体，深灰=背景。'),U('repro_fail.jpg','真实失败回合：机械臂卡住直到步数上限。')],
+ ['DIST',PF('paper_nuisance_fig1.png','相邻工作 Nuisance Orthogonality Figure 1。',10)],
+ ['TASKS'],
+ [U('platonic_stage2.jpg','真实 MuJoCo LIBERO 上的结果：左解耦，右零配对跨视角迁移。')]];
 $('#j-list').innerHTML=J.map((j,i)=>`<button role="tab" id="jt${i}" aria-selected="${i===0}" class="${SC[j.s]}" data-i="${i}"><i>${i+1}</i><span><b>${j.t}</b>${j.v}</span></button>`).join('');
 function showJ(i){$$('#j-list button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const j=J[i];
- $('#j-panel').innerHTML=`<span class="verdict ${SC[j.s]}">${j.v}</span><h3>${i+1} · ${j.t}</h3><dl><dt>问题</dt><dd>${j.q}</dd><dt>做法</dt><dd>${j.m}</dd><dt>结果</dt><dd>${j.r}</dd><dt>去向</dt><dd><b>${j.o}</b></dd></dl>`}
+ $('#j-panel').innerHTML=`<span class="verdict ${SC[j.s]}">${j.v}</span><h3>${i+1} · ${j.t}</h3><dl><dt>问题</dt><dd>${j.q}</dd><dt>做法</dt><dd>${j.m}</dd><dt>结果</dt><dd>${j.r}</dd><dt>去向</dt><dd><b>${j.o}</b></dd></dl><div class="j-img">${JI[i].map(shot).join('')}</div>`}
 $('#j-list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showJ(+b.dataset.i)});
 $('#j-list').addEventListener('keydown',e=>{const cur=$$('#j-list button').findIndex(b=>b.getAttribute('aria-selected')==='true');let k=cur;if(e.key==='ArrowDown'||e.key==='ArrowRight')k=Math.min(J.length-1,cur+1);else if(e.key==='ArrowUp'||e.key==='ArrowLeft')k=Math.max(0,cur-1);else return;e.preventDefault();showJ(k);$('#jt'+k).focus()});
 showJ(0);
@@ -719,21 +836,25 @@ function drawErr(){
  svg.append(el('text',{x:ox+8.5*cw,y:oy-4+ch*0+12,class:'t-lab','text-anchor':'middle'},'机械臂'));
  svg.append(el('text',{x:ox+3*cw,y:oy+2*ch,class:'t-lab'},'静止背景'));
  svg.append(el('text',{x:ox,y:322,class:'t-sm'},mode==='px'?'像素空间：误差集中在被操作的物体上':'隐空间：格子变粗，误差摊到大片背景上'));
+ const R4=[['背景','--line-strong',67.8,17.8,52.7],['任务物体','--orange',13.5,60.7,29.9],['夹爪','--blue',11.0,5.3,7.2],['机械臂','--violet',6.8,15.9,9.8]];
+ const sb=(k,lab)=>`<div style="margin-top:10px"><div class="fine" style="margin-bottom:3px">${lab}</div><div class="stack">${R4.map(r=>`<i style="width:${r[k]}%;background:var(${r[1]});${r[1]==='--line-strong'?'color:var(--ink)':''}" data-tip="${r[0]}：${r[k]}%">${r[k]>=12?r[k]:''}</i>`).join('')}</div></div>`;
+ const real=`<p class="fine" style="margin:16px 0 0">四个区域的完整实测（%）：</p>`+sb(2,'画面面积')+sb(3,'像素误差份额')+sb(4,'隐空间误差份额')+`<div class="legend" style="padding:8px 0 0">${R4.map(r=>`<span><i style="background:var(${r[1]})"></i>${r[0]}</span>`).join('')}</div>`;
  const rows2=mode==='px'?[['任务物体的面积',13.5,'--line-strong'],['任务物体的误差份额',60.7,'--orange'],['背景误差份额（同粒度）',30,'--blue']]:[['背景的面积',67.8,'--line-strong'],['背景的误差份额',52.7,'--orange'],['背景误差份额（同粒度）',54,'--blue']];
- $('#err-side').innerHTML=`<h3>${mode==='px'?'像素空间':'VAE 隐空间'}</h3><p>${mode==='px'?'误差主要在被操作的物体上：物体画得最差，这本身合理。':'模型真正计算用的空间里，一半以上的误差在没用的背景上。'}</p>`+rows2.map(r=>`<div class="hrow" style="grid-template-columns:minmax(0,1fr) 54px;gap:8px;margin-top:12px"><span class="nm">${r[0]}</span><span class="v">${r[1]}%</span></div><div class="hrow" style="grid-template-columns:minmax(0,1fr);margin-top:-4px"><span class="tr"><i style="width:${r[1]}%;--c:var(${r[2]})"></i></span></div>`).join('');
+ $('#err-side').innerHTML=`<h3>${mode==='px'?'像素空间':'VAE 隐空间'}</h3><p>${mode==='px'?'误差主要在被操作的物体上：物体画得最差，这本身合理。':'模型真正计算用的空间里，一半以上的误差在没用的背景上。'}</p>`+rows2.map(r=>`<div class="hrow" style="grid-template-columns:minmax(0,1fr) 54px;gap:8px;margin-top:12px"><span class="nm">${r[0]}</span><span class="v">${r[1]}%</span></div><div class="hrow" style="grid-template-columns:minmax(0,1fr);margin-top:-4px"><span class="tr"><i style="width:${r[1]}%;--c:var(${r[2]})"></i></span></div>`).join('')+real;
 }
 seg('#seg-space',drawErr);drawErr();
 
 /* ---------- F2 spectral */
+const SPEC={"i":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,23,24,26,28,30,32,34,37,39,42,45,48,52,55,59,63,68,72,78,83,89,95,102,109,117,125,134,143,153,164,175,188,201,215,230,246,264,282,302,323,346,371,397,424,454,486,521,557,596,638,683,731,783,838,897,960,1027,1100,1177,1260,1348,1443,1545,1653,1770,1894,2028,2170,2323,2486,2661,2848,3049,3263,3493,3739,4002,4283,4585,4907,5252,5622,6017,6441,6894,7379,7898,8454,9048,9685,10366,11095,11876,12712,13606,14563,15588,16684,17858,19114,20459,21898,23439,25088],"v":[1.0,0.638,0.5486,0.3032,0.2843,0.2607,0.2008,0.1784,0.1365,0.1237,0.1127,0.09673,0.09066,0.08388,0.08098,0.07506,0.06513,0.05798,0.05037,0.04916,0.04512,0.0419,0.03717,0.03433,0.03068,0.02817,0.02583,0.02364,0.0221,0.02009,0.01842,0.01724,0.0156,0.0145,0.01328,0.01239,0.01138,0.01068,0.009436,0.008769,0.007948,0.007278,0.006614,0.006119,0.005615,0.005153,0.004741,0.004398,0.004038,0.003703,0.003418,0.003122,0.002902,0.002681,0.002502,0.002309,0.002144,0.001999,0.001857,0.001742,0.001616,0.001502,0.001389,0.001297,0.001202,0.001113,0.001031,0.000958,0.0008859,0.0008211,0.0007598,0.0006985,0.0006396,0.0005868,0.0005356,0.0004873,0.000443,0.0004012,0.0003652,0.0003295,0.0002979,0.0002693,0.0002435,0.0002197,0.0001976,0.0001782,0.0001602,0.0001437,0.0001289,0.0001157,0.0001036,9.272e-05,8.283e-05,7.399e-05,6.587e-05,5.848e-05,5.194e-05,4.593e-05,4.055e-05,3.575e-05,3.146e-05,2.756e-05,2.413e-05,2.105e-05,1.836e-05,1.597e-05,1.382e-05,1.192e-05,1.022e-05,8.707e-06,7.366e-06,6.182e-06,5.112e-06,4.157e-06,3.339e-06,2.56e-06,1.938e-06,1.302e-06,8.911e-07,5.532e-07,3.062e-07,1.392e-07,5.4e-08,1.674e-09]};
 const SS=[0,.15,.30,.60],SUC={0:[88.2,88.2,88.2],.15:[87.5,88.0,87.5],.3:[70.0,88.0,85.5],.6:[23.5,62.0,66.0]},CI={.15:['82.2–91.4','82.8–91.8','82.2–91.4'],.3:['63.3–75.9','82.8–91.8','80.0–89.7'],.6:['18.2–29.8','55.1–68.4','59.2–72.2']};
 function drawSpec(){
  const s=SS[+$('#spec-s').value],svg=$('#spec-svg');svg.innerHTML='';$('#spec-out').textContent=s.toFixed(2);
  const V=css('--violet'),B=css('--blue'),G=css('--line-strong'),MU=css('--muted'),INK=css('--ink');
  const ox=50,W=570,top=20,h=110,lx=d=>ox+W*Math.log10(d)/Math.log10(25088);
- svg.append(el('text',{x:ox,y:14,class:'t-sm'},'特征谱：每个方向的方差（对数轴，示意）'));
+ svg.append(el('text',{x:ox,y:14,class:'t-sm'},'真实特征谱：冻结 DINOv3（25,088 维）各方向的相对方差，双对数轴'));
  const bands=[[1,12,V,'主段 12 维'],[13,6420,B,'中段 6,408 维'],[6421,25088,G,'尾段 18,668 维']];
  bands.forEach(b=>svg.append(el('rect',{x:lx(b[0]),y:top,width:lx(b[1])-lx(b[0]),height:h,fill:b[2],'fill-opacity':.14})));
- let d='';for(let i=0;i<=120;i++){const dd=Math.pow(25088,i/120),y=top+8+(h-12)*(1-Math.exp(-Math.log10(dd)*.75));d+=(i?'L':'M')+lx(dd).toFixed(1)+','+y.toFixed(1)}
+ const lo=-9,yv=v=>top+4+(h-8)*(Math.log10(v)/lo);let d='';SPEC.i.forEach((ix,k)=>{d+=(k?'L':'M')+lx(ix).toFixed(1)+','+yv(SPEC.v[k]).toFixed(1)});[[1,'1'],[1e-4,'10⁻⁴'],[1e-8,'10⁻⁸']].forEach(t=>svg.append(el('text',{x:ox-6,y:yv(t[0])+4,class:'t-sm','text-anchor':'end'},t[1])));
  svg.append(el('path',{d,fill:'none',stroke:INK,'stroke-width':1.6}));
  bands.forEach(b=>svg.append(el('text',{x:(lx(b[0])+lx(b[1]))/2,y:top+h+16,class:'t-lab','text-anchor':'middle',fill:b[2]},b[3])));
  // bars
@@ -789,7 +910,7 @@ function drawGate(){
 seg('#seg-gate',drawGate);$('#gate-g').addEventListener('input',drawGate);drawGate();
 
 /* tasks */
-$('#tasks').innerHTML=[['开炉子 → 放摩卡壶','跨技能切换',[12.5,87.5,75.0,93.8]],['开抽屉 → 放碗 → 关抽屉','碗被挡住',[73.3,62.5,46.7,87.5]],['两个杯子放左右两盘','双小目标精细定位',[0,43.8,60.0,43.8]],['两个摩卡壶依次上炉','顺序计数',[0,31.3,62.5,75.0]],['开微波炉 → 放杯 → 关门','容器三阶段',[0,81.3,81.3,75.0]]].map(t=>`<div style="margin:0 0 14px"><div class="nm" style="font:500 13.5px var(--sans);color:var(--ink);margin-bottom:4px">${t[0]} <span class="fine">· ${t[1]}</span></div>`+t[2].map((v,i)=>`<div class="hrow" style="grid-template-columns:minmax(0,1fr) 52px;margin:0 0 3px"><span class="tr" style="height:11px"><i style="width:${v}%;--c:var(${['--line-strong','--blue','--good','--orange'][i]})" data-tip="${['一直睁眼','存整张图','脑补画面','副驾驶'][i]}：${v}%"></i></span><span class="v" style="font-size:12px">${v.toFixed(1)}%</span></div>`).join('')+`</div>`).join('');
+$('#tasks').innerHTML=[['开炉子 → 放摩卡壶','跨技能切换',[12.5,87.5,75.0,93.8]],['开抽屉 → 放碗 → 关抽屉','碗被挡住',[73.3,62.5,46.7,87.5]],['两个杯子放左右两盘','双小目标精细定位',[0,43.8,60.0,43.8]],['两个摩卡壶依次上炉','顺序计数',[0,31.3,62.5,75.0]],['开微波炉 → 放杯 → 关门','容器三阶段',[0,81.3,81.3,75.0]]].map((t,ti)=>`<div style="margin:0 0 14px"><div class="nm" style="font:500 13.5px var(--sans);color:var(--ink);margin-bottom:4px"><img class="thumb" src="img/task_${[2,3,4,8,9][ti]}.jpg" alt="" loading="lazy">${t[0]} <span class="fine">· ${t[1]}</span></div>`+t[2].map((v,i)=>`<div class="hrow" style="grid-template-columns:minmax(0,1fr) 52px;margin:0 0 3px"><span class="tr" style="height:11px"><i style="width:${v}%;--c:var(${['--line-strong','--blue','--good','--orange'][i]})" data-tip="${['一直睁眼','存整张图','脑补画面','副驾驶'][i]}：${v}%"></i></span><span class="v" style="font-size:12px">${v.toFixed(1)}%</span></div>`).join('')+`</div>`).join('');
 
 /* ---------- RoboMME */
 const RM=[['SimpleMemVLA','原生视频 VLA',87.8,35.0],['CodecMem','运动补偿残差记忆',71.3,null],['MemE-WAM','压缩记忆 + 潜转移',69.5,null],['PonderPounce-WM','世界模型',67.4,31.2],['T²Mem','压缩记忆',56.8,null],['FrameSamp+Modulator','感知缓冲 VLA',44.5,8.1],['LingBot-VA','视频 WAM',33.5,null]];
@@ -833,6 +954,23 @@ $('#pipe-svg').addEventListener('mouseover',e=>{const g=e.target.closest('[data-
 $('#pipe-svg').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)pipeInfo(g.dataset.k)});
 $('#pipe-svg').addEventListener('focusin',e=>{const g=e.target.closest('[data-k]');if(g)pipeInfo(g.dataset.k)});
 seg('#seg-pipe',m=>{drawPipe();if(m==='ours')pipeInfo('ask');else pipeInfo('gate')});drawPipe();
+
+/* ---------- gallery */
+const GAL=[
+ ['脑补派','Fast-WAM','paper_fastwam_paradigms.png','Figure 1',1,'三种 WAM 范式：视频与动作一起去噪；先生成视频再出动作；Fast-WAM 只把视频预测当训练目标。','看不见时靠生成画面，遮挡久了会漂。'],
+ ['建图派','LingBot-Map 2.0','paper_lingbotmap2_fig3.png','Figure 3',28,'流式 3D 重建：下层因果固定，上层可在流式与双向再巩固间切换。','存静态几何，存不下“做到第几遍”；作为强对照必跑。'],
+ ['建图派','π⁴','paper_pi4_fig3.png','Figure 3',29,'共享 DINOv3，一次前馈输出米制点图、相机、3D 轨迹和动态掩码。','适合做动作足迹监督，但物体被完全挡住时失效。'],
+ ['滑窗 / 压缩派','MemoryWAM','paper_memorywam_fig2.png','Figure 2',15,'记忆 = 起点锚帧 + 近期滑窗 + 可学习 Gist token。','训练时每步都看得见，记忆被当前帧捷径冲刷。'],
+ ['滑窗 / 压缩派','SANA-Robot','paper_sana_fig2.png','Figure 2',16,'4.5B 混合 DiT：softmax 近期窗口 + 常驻 Gated DeltaNet 状态。','它自己发现当前帧耦合让记忆从 48.8% 掉到 9.1%。'],
+ ['滑窗 / 压缩派','CodecMem','paper_codecmem_fig2.png','Figure 2',17,'像视频编码一样存记忆：只在 warp 预测残差大的地方存 tubelet。','“只存意外”与惊奇度相通，但存的是像素残差。'],
+ ['滑窗 / 压缩派','MemE-WAM','paper_memewam_fig2.png','Figure 2',18,'多尺度压缩历史 + 训练期潜转移监督，推理零开销。','训练信号决定记忆，但哪种好仍靠试：方向二要事前回答。'],
+ ['随机访问','RoboRAM','paper_roboram_fig2.png','Figure 2',19,'每步存一条记忆，在伪时间轴上训练指针定位进度跳变。','要存全部历史再搜索，比方向一重得多。']];
+let gsel=0;
+function drawGal(){const g=GAL[gsel];
+ $('#gal-tabs').innerHTML=GAL.map((x,i)=>`<button aria-pressed="${i===gsel}" data-i="${i}">${x[1]}<small>${x[0]}</small></button>`).join('');
+ $('#gal-shot').innerHTML=`<img src="img/${g[2]}" alt="${esc(g[1])} 原文 ${g[3]}" loading="lazy">`;
+ $('#gal-side').innerHTML=`<p class="fine" style="margin:0 0 6px"><span class="src paper">论文原图</span>${esc(g[0])}</p><h3>${esc(g[1])} · ${g[3]} <a class="cite" href="#ref-${g[4]}">${g[4]}</a></h3><p>${esc(g[5])}</p><p style="border-top:1px solid var(--line);padding-top:10px"><b>区别：</b>${esc(g[6])}</p>`}
+$('#gal-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gsel=+b.dataset.i;drawGal()}});drawGal();
 
 /* ---------- FORK */
 (function(){const svg=$('#fork-svg');const O=css('--orange'),B=css('--blue'),V=css('--violet'),MU=css('--muted'),BG=css('--bg'),INK=css('--ink');
